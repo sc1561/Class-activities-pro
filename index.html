@@ -32,12 +32,15 @@ h1{font-size:clamp(34px,6.5vw,60px);font-weight:900;text-shadow:0 4px 0 rgba(0,0
 @keyframes shine{to{background-position:200%}}
 .sub{font-size:clamp(15px,2.6vw,20px);color:#ffe9a8;font-weight:800}
 .card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5);margin:16px 0;animation:rise .45s both}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0}to{opacity:1}}
 .card h2{color:var(--purple);margin-bottom:12px;font-size:clamp(22px,3.4vw,29px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px}
 label{font-weight:800;color:#444;display:block;margin:10px 0 6px}
 select,input[type=text],input[type=number],textarea{width:100%;padding:13px;border:2px solid #ddd;border-radius:13px;font-size:17px;font-family:inherit;background:#fff;color:#222}
 select:focus,input:focus,textarea:focus{outline:3px solid #b79cff;border-color:var(--purple)}
+/* حقول الكتابة: لمسها يفتح لوحة المفاتيح دائمًا ولا تغطيها طبقة */
+input,textarea,select{pointer-events:auto!important;-webkit-user-select:text!important;user-select:text!important;touch-action:manipulation;position:relative;z-index:2}
+input:not([type=checkbox]):not([type=file]),textarea{font-size:16px}
 .btn{border:0;cursor:pointer;font-family:inherit;font-weight:900;border-radius:15px;padding:14px 22px;font-size:18px;color:#fff;background:var(--purple);box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .12s,filter .12s;min-height:54px}
 .btn:hover{filter:brightness(1.16);transform:translateY(-2px)}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
@@ -199,7 +202,7 @@ th{background:#f0e9ff;color:var(--purple)}
 .dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.7)}
 .dots i.on{background:var(--gold);transform:scale(1.35)}
 .dots i.done{background:#22c55e}
-.lessonin{width:100%;font-size:20px;padding:15px;border:3px solid #e5e0ff;border-radius:16px;font-family:inherit;font-weight:800;text-align:center}
+.lessonin{width:100%;font-size:20px;padding:15px;border:3px solid #e5e0ff;border-radius:16px;font-family:inherit;font-weight:800;text-align:center;background:#fff;color:#222;min-height:60px}
 .promptsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:14px 0}
 .pstep{background:#faf8ff;border:2px solid #e5e0ff;border-radius:17px;padding:14px;line-height:1.75;font-weight:800;color:#3c2a63}
 .pstep .oic{font-size:34px;display:block}
@@ -689,7 +692,17 @@ let audioUnlocked=false;
 function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;
  try{MusabaqatiSoundLibrary.ensure()}catch(e){}}
 ["pointerdown","touchstart","click"].forEach(ev=>
- document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+ document.addEventListener(ev,e=>{if(e.target&&e.target.closest&&e.target.closest("input,textarea,select"))return;unlockAudio()},{capture:true,passive:true}));
+/* لمس أي حقل كتابة يركّزه صراحة حتى تفتح لوحة مفاتيح الهاتف */
+document.addEventListener("click",e=>{
+ const el=e.target&&e.target.closest&&e.target.closest("input,textarea,select");
+ if(el&&!el.readOnly&&!el.disabled&&el.type!=="file"&&el.type!=="checkbox"&&document.activeElement!==el){try{el.focus()}catch(x){}}
+});
+document.addEventListener("focusin",e=>{
+ const el=e.target;
+ if(el&&el.matches&&el.matches("input,textarea,select")&&el.type!=="file"&&el.type!=="checkbox")
+  setTimeout(()=>{if(document.activeElement===el){try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}}},350);
+});
 /* تفاعل فوري عند ضغط أي زر أو بطاقة: حركة + صوت ضغط خفيف */
 document.addEventListener("pointerdown",e=>{
  const el=e.target.closest&&e.target.closest("button,.mode,.optcard,.ans,.team,.chest,.mcard,.mem,.letter,.name,.choice");
@@ -1747,7 +1760,7 @@ function studentScreen(prefill){
  $ ("app").innerHTML=`<div class="card center">
   <span class="waitface">🎓</span><h2>انضم إلى مسابقة معلمك</h2>
   <p style="color:#555;line-height:1.9">اكتب رمز الانضمام المكوّن من 6 أرقام كما يظهر على شاشة المعلم.</p>
-  <input class="pinin" id="pinIn" inputmode="numeric" autocomplete="off" maxlength="6"
+  <input type="text" class="pinin" id="pinIn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" maxlength="6" enterkeyhint="go"
    placeholder="000000" value="${esc(prefill||"")}">
   <div class="rowbtns"><button class="btn big green" id="pinGo">🚀 دخول</button>
   <button class="btn gray" id="pinHome">أنا المعلم</button></div>
@@ -1775,7 +1788,7 @@ function studentPickName(pin,room){
  $ ("app").innerHTML=`<div class="card">
   <h2 class="center">👋 أهلًا بك في ${esc(room.section||"")}</h2>
   <p class="center" style="color:#555;line-height:1.9">اختر اسمك من القائمة:</p>
-  <input type="text" id="nameSearch" placeholder="🔎 ابحث عن اسمك…" style="margin:12px 0">
+  <input type="text" id="nameSearch" placeholder="🔎 ابحث عن اسمك…" style="margin:12px 0" autocomplete="off" autocorrect="off" enterkeyhint="search">
   <div class="names" id="pickNames" style="max-height:none"></div>
   <div id="pickMsg" class="note hidden"></div></div>`;
  const draw=q=>{
@@ -1924,7 +1937,7 @@ function wizardScreen(step){
   +`<div class="bigchoices">${SUBJECTS.map(([n,ic])=>`<button class="optcard ${n===cfg.subject?"sel":""}" data-sub="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b></button>`).join("")}</div>`;
  }else if(key==="lesson"){
   body=ask("📖","ما اسم الدرس؟","اختياري — سأضعه في برومبت الذكاء الاصطناعي. اكتبه ثم اضغط التالي، أو تخطَّه.")
-  +`<input class="lessonin" id="lessonIn" placeholder="مثال: الشبكات والإنترنت" value="${esc(cfg.lesson)}" enterkeyhint="next">
+  +`<input type="text" class="lessonin" id="lessonIn" placeholder="مثال: الشبكات والإنترنت" value="${esc(cfg.lesson)}" enterkeyhint="next" inputmode="text" autocomplete="off" autocorrect="off">
   <div class="choices">${["مراجعة عامة","درس اليوم","تحضير للاختبار"].map(t=>`<button class="choice" data-lessonchip="${t}">${t}</button>`).join("")}</div>`;
  }else if(key==="source"){
   const imp=window.__imported;
