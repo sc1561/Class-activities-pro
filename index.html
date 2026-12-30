@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مسابقاتي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -10,7 +10,7 @@ button,.mode,.name,.mcard,.mem,.flashin{touch-action:manipulation}
 .optcard>*{pointer-events:none}
 .optcard:active{transform:scale(.97);border-color:var(--gold);background:#fff3c4}
 :root{--red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--purple:#46178f;--gold:#ffc700;--ink:#221243}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;min-height:100vh;min-height:100dvh;overflow-x:hidden;
 background:linear-gradient(160deg,#1d0750,#46178f 45%,#7c1d9e 80%,#b5179e);background-size:220% 220%;animation:bgmove 22s ease infinite}
 @keyframes bgmove{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background:
@@ -93,7 +93,7 @@ table{width:100%;border-collapse:collapse;font-size:17px}
 th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}
 th{background:#f0e9ff;color:var(--purple)}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;max-height:330px;overflow:auto}
-.name{border:2px solid #eee;border-radius:12px;padding:10px;cursor:pointer;font-weight:700;background:#fff;color:#333}
+.name{border:2px solid #eee;border-radius:12px;padding:10px;cursor:pointer;font-weight:700;background:#fff;color:#333;font-family:inherit;text-align:right;width:100%}
 .name.absent{opacity:.4;text-decoration:line-through;background:#ffe9ec}
 .modal{position:fixed;inset:0;background:rgba(10,4,35,.8);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px}
 .modal.open{display:flex}
@@ -203,7 +203,84 @@ th{background:#f0e9ff;color:var(--purple)}
 .sumrow{display:flex;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid #eee;font-size:18px;font-weight:800;color:#444}
 .sumrow b{color:var(--purple)}
 .skipnote{color:#ffe9a8;font-weight:800;text-align:center}
-@media(max-width:640px){.answers{grid-template-columns:1fr}.ans{min-height:88px;padding:18px}.timer{width:70px;height:70px;font-size:29px}.lane .who{flex-basis:96px;font-size:15px}.pollbar .lab{flex-basis:110px}}
+.actionbar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(255,255,255,.96);border-radius:19px;padding:10px;box-shadow:0 14px 34px rgba(20,4,60,.45);margin:16px 0 4px}
+.actionbar .btn{flex:1 1 auto}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+.tablewrap table{min-width:560px}
+@media(hover:none){.btn:hover,.mode:hover,.optcard:hover,.choice:hover,.ans:hover,.chest:hover{transform:none;filter:none}}
+@media(max-width:640px){
+ .wrap{padding:8px 10px calc(86px + env(safe-area-inset-bottom))}
+ header.top{gap:9px;margin:2px 0 8px;flex-wrap:nowrap;justify-content:center}
+ header.top img{width:46px;height:46px;border-radius:14px;padding:4px}
+ h1{font-size:31px}.sub{display:none}
+ .card{padding:15px 13px;border-radius:20px;margin:10px 0}
+ .card h2{font-size:22px}
+ .flowbar{gap:5px;margin:8px 0;font-size:13px}
+ .flowbar .st{padding:5px 10px;border-width:1px}
+ .flowbar .arr{display:none}
+ .wizprog{height:11px}.dots{margin:6px 0}.dots i{width:10px;height:10px}
+ .qmeta{font-size:16px;margin:8px 0}
+ .assistant{gap:9px;padding:12px;font-size:16px;border-radius:16px;margin:8px 0}
+ .assistant .face{font-size:32px}
+ .qtitle{font-size:23px}.qsub{font-size:14.5px;line-height:1.65}
+ .bigchoices{grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+ .optcard{padding:15px 8px 12px;border-radius:18px;min-height:104px}
+ .optcard .oic{font-size:38px;margin-bottom:5px}
+ .optcard b{font-size:17px}.optcard small{font-size:13px}
+ .modes{grid-template-columns:1fr 1fr;gap:10px}
+ .mode{padding:14px 8px;border-radius:18px;border-width:3px}
+ .mode .ic{font-size:38px}.mode b{font-size:17px}.mode p{font-size:13px;line-height:1.55}
+ .mode .tag{font-size:12px;padding:1px 9px}
+ .grid,.howgrid,.shop,.matchgrid,.kpi{grid-template-columns:1fr 1fr;gap:10px}
+ .how{padding:12px;line-height:1.65;font-size:14.5px}
+ .previewHero .bigic{font-size:62px}
+ .demoBox{padding:14px;border-radius:18px;margin:12px 0}
+ .answers{grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+ .ans{min-height:96px;padding:14px 12px;font-size:18px;gap:9px;border-radius:16px}
+ .ans .shape{font-size:30px}.ans .votes{font-size:17px;padding:2px 10px}
+ .qhead{gap:9px;flex-wrap:nowrap}
+ .timer{width:64px;height:64px;font-size:27px;border-width:5px}
+ .qtext{font-size:23px;padding:17px 13px;border-radius:18px;line-height:1.45}
+ .btn{padding:13px 16px;font-size:17px;min-height:54px}
+ .btn.big{font-size:19px;padding:15px 18px}
+ .actionbar{bottom:calc(8px + env(safe-area-inset-bottom));padding:8px;gap:8px}
+ #muteBtn{width:48px;height:48px;font-size:22px;bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:10px;opacity:.92}
+ .names{grid-template-columns:1fr 1fr;gap:8px;max-height:none;overflow:visible}
+ .name{min-height:54px;padding:10px 9px;font-size:14.5px;line-height:1.45;display:flex;align-items:center}
+ .pin{font-size:56px;letter-spacing:5px;padding:14px;border-radius:20px}
+ .pin small{font-size:16px}
+ .chip{font-size:15.5px;padding:8px 13px}
+ .row{font-size:16.5px;padding:11px 13px;gap:10px}
+ .row .rank{width:40px;height:40px}
+ .podium{gap:8px}.pod{padding:12px 5px}.pod .medal{font-size:38px}.pod .score{font-size:17px}
+ .pod.p1{height:195px}.pod.p2{height:152px}.pod.p3{height:122px}
+ .chests{grid-template-columns:1fr 1fr;gap:10px}.chest{font-size:48px;padding:20px 8px}
+ .memgrid{grid-template-columns:repeat(3,1fr);gap:9px}.mem{min-height:88px;font-size:16px;padding:8px}
+ .mcard{min-height:82px;font-size:16.5px;padding:15px 8px}
+ .item{padding:13px}.item .ic{font-size:36px}.item b{font-size:16.5px}.item p{font-size:13.5px}
+ .mountain{height:270px}
+ .mountain .peak{border-left-width:42vw;border-right-width:42vw;border-bottom-width:245px}
+ .mountain .snow{bottom:188px;border-left-width:42px;border-right-width:42px;border-bottom-width:57px}
+ .climber{font-size:27px}
+ .lane .who{flex-basis:88px;font-size:14px}
+ .pollbar{font-size:16px;gap:8px}.pollbar .lab{flex-basis:96px}
+ .cloud{min-height:170px;padding:16px}
+ .letter{width:47px;height:50px;font-size:23px}
+ .slot{width:47px;height:52px;font-size:24px}
+ .flashin{min-height:250px}.face{padding:20px}.face .big{font-size:25px}
+ .promptsteps{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .pstep{padding:10px 8px;font-size:13.5px;line-height:1.6}
+ .pstep .oic{font-size:27px}
+ textarea{font-size:16px}
+ #wizPrompt{height:118px}#wizPaste{height:92px}
+ .sumrow{font-size:16px;flex-wrap:wrap;gap:4px 12px}
+ .modal{padding:10px}.modal .box{padding:16px 14px;border-radius:19px}
+ .team{font-size:16.5px;padding:11px 14px}
+ .count{font-size:120px}
+ .bigmsg{font-size:26px}
+ table{font-size:15px}th,td{padding:8px}
+ label{margin:8px 0 5px}
+}
 @media print{body{background:#fff;color:#000}body::before,#muteBtn,#stars,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
@@ -1414,7 +1491,7 @@ function previewScreen(){
    <div class="qmeta" id="demoMsg">اضغط إجابة لتجربة الشعور الحقيقي 👆</div>
   </div>
   <label style="text-align:center"><input type="checkbox" id="skipNext" style="width:auto;transform:scale(1.4);margin-inline-end:8px">لا تُظهر المعاينة مرة أخرى</label>
-  <div class="rowbtns">
+  <div class="rowbtns actionbar">
    <button class="btn big green" id="pvGo">✨ فهمت، هيّا نُعدّ اللعبة</button>
    <button class="btn big gold" id="pvSkip">⏭️ تخطَّ المعاينة</button>
    <button class="btn gray" id="pvBack">رجوع للأنشطة</button>
@@ -1435,9 +1512,9 @@ const DIFFS=[["سهلة","🌱","تذكّر وفهم مباشر — بداية �
 const QTYPES=[["اختيار من متعدد","🔤"],["صحيح / خطأ","✔️"],["إكمال الفراغ","✍️"],["مطابقة","🧩"],["مسائل تطبيقية","🧠"]];
 function wizardSteps(){
  const quiz=QUIZ_MODES.includes(selMode);
- const steps=["section","subject","source"];
+ const steps=["section","subject","lesson","source"];
  if(cfg.qSource==="ai")steps.push("difficulty","qtypes");
- steps.push("pace");
+ steps.push("qcount","qtime");
  if(quiz)steps.push("teams");
  steps.push("attendance");
  if(cfg.qSource==="ai")steps.push("prompt");
@@ -1489,9 +1566,12 @@ function wizardScreen(step){
   body=ask("👋","أيّ شعبة ستلعب اليوم؟","اختر شعبتك — أسماء الطلاب جاهزة عندي كلها، وسأجهّز الفرق تلقائيًا.")
   +`<div class="bigchoices">${sections.map(sec=>`<button class="optcard ${sec===cfg.section?"sel":""}" data-sec="${esc(sec)}"><span class="oic">${gradeIc(sec.split(" ")[0])}</span><b>${esc(sec)}</b><small>${STUDENTS[sec].length} طالبًا</small></button>`).join("")}</div>`;
  }else if(key==="subject"){
-  body=ask("📚","ما المادة؟ وما الدرس؟","اختر المادة، واكتب اسم الدرس إن أردت — سأضعه في برومبت الذكاء الاصطناعي.")
-  +`<div class="bigchoices">${SUBJECTS.map(([n,ic])=>`<button class="optcard ${n===cfg.subject?"sel":""}" data-sub="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b></button>`).join("")}</div>
-  <label>اسم الدرس (اختياري)</label><input class="lessonin" id="lessonIn" placeholder="مثال: الشبكات والإنترنت" value="${esc(cfg.lesson)}">`;
+  body=ask("📚","ما المادة؟","اضغط المادة فقط، وسأنتقل بك فورًا للسؤال التالي.")
+  +`<div class="bigchoices">${SUBJECTS.map(([n,ic])=>`<button class="optcard ${n===cfg.subject?"sel":""}" data-sub="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b></button>`).join("")}</div>`;
+ }else if(key==="lesson"){
+  body=ask("📖","ما اسم الدرس؟","اختياري — سأضعه في برومبت الذكاء الاصطناعي. اكتبه ثم اضغط التالي، أو تخطَّه.")
+  +`<input class="lessonin" id="lessonIn" placeholder="مثال: الشبكات والإنترنت" value="${esc(cfg.lesson)}" enterkeyhint="next">
+  <div class="choices">${["مراجعة عامة","درس اليوم","تحضير للاختبار"].map(t=>`<button class="choice" data-lessonchip="${t}">${t}</button>`).join("")}</div>`;
  }else if(key==="source"){
   const imp=window.__imported;
   body=ask("🤖","من أين آخذ الأسئلة؟","أنصحك بأسئلة درسك بالذكاء الاصطناعي: أبني لك برومبتًا احترافيًا من إجاباتك، تلصقه في أي نموذج ذكاء مع صفحات الكتاب، ثم تلصق النتيجة أو ترفع ملفها هنا.")
@@ -1505,16 +1585,18 @@ function wizardScreen(step){
  }else if(key==="qtypes"){
   body=ask("🧩","ما أنواع الأسئلة؟","اختر نوعًا أو أكثر — كلها ستتحول لصيغة اللعبة بأربعة خيارات.")
   +`<div class="bigchoices">${QTYPES.map(([n,ic])=>`<button class="optcard ${cfg.qtypes.includes(n)?"sel":""}" data-qt2="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b></button>`).join("")}</div>
-  <p class="qsub">المختار الآن: <b>${esc(cfg.qtypes.join("، ")||"لا شيء — اختر واحدًا على الأقل")}</b></p>`;
- }else if(key==="pace"){
-  body=ask("⏱️","كم سؤالًا؟ وكم وقتًا لكل سؤال؟","لحصة نموذجية أنصح بـ10 أسئلة و20 ثانية — إيقاع سريع دون استعجال.")
-  +`<label>عدد الأسئلة</label><div class="bigchoices">${[5,10,15,20,30].map(n=>`<button class="optcard ${n===cfg.qCount?"sel":""}" data-qc="${n}"><span class="oic">${n<=5?"🐣":n<=10?"⭐":n<=15?"🎯":n<=20?"🔥":"🏆"}</span><b>${n} أسئلة</b>${n===10?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>
-  <label>وقت كل سؤال</label><div class="bigchoices">${[10,20,30,45,60].map(n=>`<button class="optcard ${n===cfg.qTime?"sel":""}" data-qt="${n}"><span class="oic">${n<=10?"⚡":n<=20?"⏱️":n<=30?"🕐":"🐢"}</span><b>${n} ثانية</b>${n===20?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>`;
+  <p class="qsub">المختار الآن: <b id="qtSel">${esc(cfg.qtypes.join("، ")||"لا شيء — اختر واحدًا على الأقل")}</b></p>`;
+ }else if(key==="qcount"){
+  body=ask("🔢","كم سؤالًا؟","لحصة نموذجية أنصح بـ10 أسئلة — اضغط العدد وسأنتقل فورًا.")
+  +`<div class="bigchoices">${[5,10,15,20,30].map(n=>`<button class="optcard ${n===cfg.qCount?"sel":""}" data-qc="${n}"><span class="oic">${n<=5?"🐣":n<=10?"⭐":n<=15?"🎯":n<=20?"🔥":"🏆"}</span><b>${n} أسئلة</b>${n===10?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>`;
+ }else if(key==="qtime"){
+  body=ask("⏱️","كم وقتًا لكل سؤال؟","20 ثانية إيقاع سريع دون استعجال — اضغط الوقت وسأنتقل فورًا.")
+  +`<div class="bigchoices">${[10,20,30,45,60].map(n=>`<button class="optcard ${n===cfg.qTime?"sel":""}" data-qt="${n}"><span class="oic">${n<=10?"⚡":n<=20?"⏱️":n<=30?"🕐":"🐢"}</span><b>${n} ثانية</b>${n===20?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>`;
  }else if(key==="teams"){
   body=ask("👥","كم فريقًا؟",`سأوزّع ${present.length} حاضرًا على فرق متوازنة تلقائيًا. أربعة فرق توازن جميل بين الحماس والإدارة.`)
   +`<div class="bigchoices">${[2,3,4,5,6,8].map(n=>`<button class="optcard ${n===cfg.teamCount?"sel":""}" data-tc="${n}"><span class="oic">${TEAM_ICONS[n-2]||"🏅"}</span><b>${n} فرق</b><small>نحو ${Math.ceil(present.length/n)} في كل فريق${n===4?" ⭐":""}</small></button>`).join("")}</div>`;
  }else if(key==="attendance"){
-  body=ask("🙋","من الغائب اليوم؟",`في ${esc(cfg.section)} — اضغط اسم الغائب فقط وسأستبعده من اللعبة كلها. الحاضرون الآن: ${present.length}`)
+  body=ask("🙋","من الغائب اليوم؟",`في ${esc(cfg.section)} — اضغط اسم الغائب فقط وسأستبعده من اللعبة كلها. الحاضرون الآن: <b id="presentCount">${present.length}</b>`)
   +`<div class="names" id="namesBox"></div>`;
  }else if(key==="prompt"){
   const imp=window.__imported;
@@ -1546,27 +1628,37 @@ function wizardScreen(step){
   ${QUIZ_MODES.includes(selMode)?`<div class="sumrow"><span>الفرق</span><b>${cfg.teamCount} فرق متوازنة تلقائيًا</b></div>`:""}`;
  }
  const last=wizStep===steps.length-1;
- const autoNext=["section","source","difficulty"].includes(key);
- $("app").innerHTML=`${head}<div class="card"><h2>✨ إعداد ذكي — ${m.name}</h2>${body}
-  <div class="rowbtns">
+ const autoNext=["section","subject","source","difficulty","qcount","qtime","teams"].includes(key);
+ $("app").innerHTML=`${head}<div class="card">${body}
+  <div class="rowbtns actionbar">
    ${wizStep>0?`<button class="btn gray" id="wizBack">◀ السابق</button>`:`<button class="btn gray" id="wizBack">◀ الأنشطة</button>`}
-   ${last?`<button class="btn big green" id="wizStart">🚀 ابدأ اللعبة الآن</button>`:`<button class="btn big green" id="wizNext">التالي ▶</button>`}
+   ${last?`<button class="btn big green" id="wizStart">🚀 ابدأ اللعبة الآن</button>`:`<button class="btn big green" id="wizNext">${key==="lesson"?"التالي ▶":"التالي ▶"}</button>`}
   </div></div>`;
- const rerender=()=>wizardScreen(wizStep);
- const advance=()=>{if(autoNext)setTimeout(()=>wizardScreen(wizStep+1),260);else rerender()};
- document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{cfg.section=b.dataset.sec;absent.clear();SFX.select();rerender();advance()});
- document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{cfg.subject=b.dataset.sub;SFX.select();rerender()});
- const li=$("lessonIn");if(li)li.oninput=()=>{cfg.lesson=li.value};
- document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{cfg.qSource=b.dataset.src;SFX.select();rerender();advance()});
- document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{cfg.difficulty=b.dataset.diff;SFX.select();rerender();advance()});
+ const advance=()=>setTimeout(()=>wizardScreen(wizStep+1),300);
+ const pick=(b,fn)=>{b.parentElement.querySelectorAll(".optcard").forEach(x=>x.classList.remove("sel"));
+   b.classList.add("sel");fn();SFX.select();advance()};
+ document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.section=b.dataset.sec;absent.clear()}));
+ document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.subject=b.dataset.sub}));
+ const li=$("lessonIn");
+ if(li){li.oninput=()=>{cfg.lesson=li.value};
+   li.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();SFX.select();wizardScreen(wizStep+1)}}}
+ document.querySelectorAll("[data-lessonchip]").forEach(b=>b.onclick=()=>{cfg.lesson=b.dataset.lessonchip;SFX.select();wizardScreen(wizStep+1)});
+ document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.qSource=b.dataset.src}));
+ document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.difficulty=b.dataset.diff}));
  document.querySelectorAll("[data-qt2]").forEach(b=>b.onclick=()=>{const t=b.dataset.qt2;
-   cfg.qtypes=cfg.qtypes.includes(t)?cfg.qtypes.filter(x=>x!==t):[...cfg.qtypes,t];SFX.select();rerender()});
- document.querySelectorAll("[data-qc]").forEach(b=>b.onclick=()=>{cfg.qCount=Number(b.dataset.qc);SFX.select();rerender()});
- document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{cfg.qTime=Number(b.dataset.qt);SFX.select();rerender()});
- document.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{cfg.teamCount=Number(b.dataset.tc);SFX.select();rerender()});
+   cfg.qtypes=cfg.qtypes.includes(t)?cfg.qtypes.filter(x=>x!==t):[...cfg.qtypes,t];
+   b.classList.toggle("sel",cfg.qtypes.includes(t));SFX.select();
+   const el=$("qtSel");if(el)el.textContent=cfg.qtypes.join("، ")||"لا شيء — اختر واحدًا على الأقل"});
+ document.querySelectorAll("[data-qc]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.qCount=Number(b.dataset.qc)}));
+ document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.qTime=Number(b.dataset.qt)}));
+ document.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.teamCount=Number(b.dataset.tc)}));
  const nb=$("namesBox");
- if(nb){nb.innerHTML=STUDENTS[cfg.section].map(n=>`<div class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</div>`).join("");
-   nb.querySelectorAll(".name").forEach(el=>el.onclick=()=>{const n=el.dataset.n;absent.has(n)?absent.delete(n):absent.add(n);SFX.click();wizardScreen(wizStep)})}
+ if(nb){nb.innerHTML=STUDENTS[cfg.section].map(n=>`<button class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</button>`).join("");
+   nb.querySelectorAll(".name").forEach(el=>el.onclick=()=>{const n=el.dataset.n;
+     absent.has(n)?absent.delete(n):absent.add(n);SFX.click();
+     el.classList.toggle("absent",absent.has(n));
+     el.textContent=(absent.has(n)?"🚫 ":"✅ ")+n;
+     const pc=$("presentCount");if(pc)pc.textContent=STUDENTS[cfg.section].length-absent.size})}
  const wizMsg=(t,ok)=>{const el=$("wizMsg");if(!el)return;el.classList.remove("hidden");el.textContent=t;
    el.style.background=ok?"#dcfce7":"#ffe9ec";el.style.borderColor=ok?"#86efac":"#fda4af"};
  const wizImport=text=>{try{const parsed=Core.parseQuestions(text);window.__imported=parsed;cfg.qSource="imported";
@@ -1881,12 +1973,12 @@ function reportScreen(){
    <div><b>${totalQ}</b><span>سؤال</span></div>
    <div><b>${rows.length?rows[0].name:"—"}</b><span>البطل</span></div>
   </div>
-  <table><tr><th>الترتيب</th><th>الفريق</th><th>النقاط</th><th>صحيحة</th><th>الدقة</th><th>أعضاء الفريق</th></tr>
+  <div class="tablewrap"><table><tr><th>الترتيب</th><th>الفريق</th><th>النقاط</th><th>صحيحة</th><th>الدقة</th><th>أعضاء الفريق</th></tr>
   ${rows.map(r=>{const p=G.players.find(x=>x.name===r.name);return `<tr>
    <td>${r.rank}</td><td><b>${esc(r.name)}</b></td><td>${r.score}</td>
    <td>${r.correct}/${r.answered}</td><td>${r.accuracy}%</td>
    <td style="font-size:14px;line-height:1.7">${p.members.map(esc).join("، ")}</td></tr>`}).join("")}
-  </table>
+  </table></div>
   ${G.absentList.length?`<div class="note">🚫 الغائبون: ${G.absentList.map(esc).join("، ")}</div>`:""}
   <div class="rowbtns noprint">
    <button class="btn blue" id="csvBtn">⬇️ تنزيل CSV</button>
