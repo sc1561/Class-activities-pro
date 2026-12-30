@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مسابقاتي</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,.mode,.name,.mcard,.mem,.flashin{touch-action:manipulation}
+.optcard>*{pointer-events:none}
+.optcard:active{transform:scale(.97);border-color:var(--gold);background:#fff3c4}
 :root{--red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--purple:#46178f;--gold:#ffc700;--ink:#221243}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
 background:linear-gradient(160deg,#1d0750,#46178f 45%,#7c1d9e 80%,#b5179e);background-size:220% 220%;animation:bgmove 22s ease infinite}
@@ -383,22 +386,22 @@ loadEngine();
 
 /* مدير صوت واحد: لا يتداخل صوتان أبدًا، والموسيقى تنخفض عند المؤثر */
 const SOUND_BASE="https://sc1561.github.io/Class-activities-/assets/media/sounds/";
-const Sound={muted:localStorage.getItem("kz_muted")==="1",cur:null,curPri:0,music:null,last:{},
- play(name,pri){pri=pri||1;if(this.muted)return;const now=Date.now();
+const Sound={muted:(()=>{try{return localStorage.getItem("kz_muted")==="1"}catch(e){return false}})(),cur:null,curPri:0,music:null,last:{},
+ play(name,pri){try{pri=pri||1;if(this.muted)return;const now=Date.now();
   if(this.last[name]&&now-this.last[name]<160)return;this.last[name]=now;
   if(this.cur&&!this.cur.paused&&pri<this.curPri)return;
   this.stopFx();const a=new Audio(SOUND_BASE+name);a.volume=.95;this.cur=a;this.curPri=pri;
   if(this.music)this.music.volume=.06;
   a.onended=()=>{if(this.music&&!this.muted)this.music.volume=.2};
-  a.play().catch(()=>{this.tone(pri)});},
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{this.tone(pri)});}catch(e){try{this.tone(pri||1)}catch(e2){}}},
  tone(pri){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
   this.ctx=this.ctx||new C();const o=this.ctx.createOscillator(),g=this.ctx.createGain();
   o.frequency.value=pri>=3?880:pri===2?660:440;g.gain.setValueAtTime(.16,this.ctx.currentTime);
   g.gain.exponentialRampToValueAtTime(.001,this.ctx.currentTime+.35);
   o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.36)}catch(e){}},
  stopFx(){if(this.cur){try{this.cur.pause();this.cur.currentTime=0}catch(e){}this.cur=null;this.curPri=0}},
- startMusic(){if(this.muted||this.music)return;const m=new Audio(SOUND_BASE+"adventure-theme.mp3");
-  m.loop=true;m.volume=.2;this.music=m;m.play().catch(()=>{this.music=null})},
+ startMusic(){try{if(this.muted||this.music)return;const m=new Audio(SOUND_BASE+"adventure-theme.mp3");
+  m.loop=true;m.volume=.2;this.music=m;const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{this.music=null})}catch(e){this.music=null}},
  stopMusic(){if(this.music){try{this.music.pause()}catch(e){}this.music=null}},
  toggle(){this.muted=!this.muted;try{localStorage.setItem("kz_muted",this.muted?"1":"0")}catch(e){}
   if(this.muted){this.stopFx();this.stopMusic()}return this.muted}};
@@ -1471,7 +1474,7 @@ function buildPrompt(){
 النتيجة الثانية (ملف للرفع): نفس JSON بالضبط في ملف اسمه musabaqati-questions.json أرفقه لي كملف قابل للتنزيل إن استطعت إنشاء الملفات، حتى أرفعه في منصة مسابقاتي. وإن لم تستطع إرفاق ملف، اكتب JSON نفسه داخل كتلة كود وقل لي: احفظه باسم musabaqati-questions.json ثم ارفعه.`;
 }
 function wizardScreen(step){
- inWizard=true;wizStep=Math.max(0,Math.min(step,wizardSteps().length-1));
+ inWizard=true;try{window.scrollTo(0,0)}catch(e){}wizStep=Math.max(0,Math.min(step,wizardSteps().length-1));
  Sound.stopMusic();
  const steps=wizardSteps(),key=steps[wizStep],m=MODES.find(x=>x.id===selMode);
  const sections=Object.keys(STUDENTS);
@@ -1550,7 +1553,7 @@ function wizardScreen(step){
    ${last?`<button class="btn big green" id="wizStart">🚀 ابدأ اللعبة الآن</button>`:`<button class="btn big green" id="wizNext">التالي ▶</button>`}
   </div></div>`;
  const rerender=()=>wizardScreen(wizStep);
- const advance=()=>{if(autoNext)setTimeout(()=>wizardScreen(wizStep+1),380);else rerender()};
+ const advance=()=>{if(autoNext)setTimeout(()=>wizardScreen(wizStep+1),260);else rerender()};
  document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{cfg.section=b.dataset.sec;absent.clear();SFX.select();rerender();advance()});
  document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{cfg.subject=b.dataset.sub;SFX.select();rerender()});
  const li=$("lessonIn");if(li)li.oninput=()=>{cfg.lesson=li.value};
