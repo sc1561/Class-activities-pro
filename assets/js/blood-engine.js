@@ -56,7 +56,7 @@ function beautify(){try{
  const path=location.pathname;
  const inSub=/\/(activities|smart-cards|new)\//.test(path);
  const logo=(inSub?"../":"")+"assets/media/images/school-logo.svg";
- const isHome=/(^|\/)(index\.html|main\.html)?$/.test(path);
+ const isHome=/(^|\/)(index\.html|main\.html)?$/.test(path)&&!document.getElementById("bloodHomeV2");
  if(document.body&&!document.getElementById("bloodRibbon")){
   const r=document.createElement("div");r.id="bloodRibbon";
   r.textContent="🩸 النسخة المطوّرة بمحرك Blood — نفس الأنشطة والأسماء، هوية وصوت جديدان ✨";

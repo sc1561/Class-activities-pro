@@ -21,6 +21,11 @@ canvas{width:100%;height:90px;display:block}
 <p>دراسة تربوية: تقويم تكويني، تعلّم تعاوني، تفكير ناقد — بمحرك Blood 🩸 والمؤثرات الصوتية 🔊</p>
 <canvas id="particles" width="1000" height="90"></canvas>
 <div class="grid">
+<section class="card" style="grid-column:1/-1"><h2>📥 استورد أسئلة درسك (.classact)</h2>
+<p class="why">أي ملف صنعته بالذكاء من مركز إعداد الأنشطة يعمل هنا أيضًا: أسئلتك تغذي بطاقة الخروج وصيّاد الأخطاء والأسئلة السقراطية.</p>
+<input type="file" id="impFile" accept=".classact,.json,application/json">
+<div class="out" id="impOut">لم يُستورد ملف بعد — تعمل الأسئلة الجاهزة.</div></section>
+
 
 <section class="card"><h2>🎫 بطاقة الخروج + إشارة المرور</h2>
 <p class="why">تقويم تكويني ختامي: سؤال واحد يكشف الفهم قبل نهاية الحصة، وتقييم ذاتي بالألوان.</p>
@@ -115,6 +120,20 @@ function socratic(){socOut.textContent="❓ "+pick(soc);S().story&&S().story()}
 let branches=[];
 function addBranch(){if(branch.value.trim())branches.push(branch.value.trim());branch.value="";
  mapOut.innerHTML=`<b>${concept.value||"المفهوم"}</b><br>`+branches.map(b=>"↳ "+b).join("<br>");S().click&&S().click()}
+
+/* استيراد .classact: أسئلة المعلم تغذي الأنشطة المبتكرة */
+let importedQs=[];
+function applyPack(pack){if(!pack||!Array.isArray(pack.questions)||!pack.questions.length)return false;
+ importedQs=pack.questions.map(q=>({q:q.question||q.q||"",a:q.answer||(q.o?q.o[q.a]:"")||""})).filter(x=>x.q);
+ if(!importedQs.length)return false;
+ exits.splice(0,exits.length,...importedQs.map(x=>x.q));
+ errors.splice(0,errors.length,...importedQs.map(x=>[x.q,x.a]));
+ soc.splice(0,soc.length,...importedQs.map(x=>"ناقش وبرّر: "+x.q));
+ impOut.textContent="✅ استُورد «"+(pack.metadata?.title||"نشاط")+"»: "+importedQs.length+" سؤالًا من درسك تعمل الآن في بطاقة الخروج وصيّاد الأخطاء والسقراطية.";
+ S().win&&S().win();return true}
+impFile.onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{if(!applyPack(JSON.parse(await f.text())))throw 0}catch(_){impOut.textContent="❌ ملف غير صالح. اصنعه من مركز إعداد الأنشطة بالبرومبت والقالب.";S().wrong&&S().wrong()}};
+try{const p=JSON.parse(localStorage.getItem("classact_pending_pack")||"null");if(p)applyPack(p)}catch(_){}
 // جسيمات Blood
 (function(){const c=document.getElementById("particles"),x=c.getContext("2d");let t=0;
  (function draw(){t+=0.03;x.clearRect(0,0,c.width,c.height);
