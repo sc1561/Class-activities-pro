@@ -6,9 +6,14 @@
 <title>مسابقاتي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-button,.mode,.name,.mcard,.mem,.flashin{touch-action:manipulation}
-.optcard>*{pointer-events:none}
-.optcard:active{transform:scale(.97);border-color:var(--gold);background:#fff3c4}
+button,.mode,.name,.mcard,.mem,.flashin,.optcard,.ans,.team,.chest,.letter,.choice{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.optcard>*,.mode>*,.ans>*,.team>*,.chest>*,.mcard>*,.mem>*,.name>*,.btn>*,.choice>*{pointer-events:none}
+.optcard:active,.mode:active{transform:scale(.96);border-color:var(--gold);background:#fff3c4}
+.ans:active,.team:active,.chest:active,.mcard:active,.mem:active,.letter:active{transform:scale(.95);filter:brightness(1.25)}
+.name:active{transform:scale(.97);background:#fff3c4}
+.btn:active{transform:translateY(3px) scale(.98)}
+.pressed{animation:presspop .28s ease}
+@keyframes presspop{0%{transform:scale(1)}40%{transform:scale(.93)}100%{transform:scale(1)}}
 :root{--red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--purple:#46178f;--gold:#ffc700;--ink:#221243}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;min-height:100vh;min-height:100dvh;overflow-x:hidden;
 background:linear-gradient(160deg,#1d0750,#46178f 45%,#7c1d9e 80%,#b5179e);background-size:220% 220%;animation:bgmove 22s ease infinite}
@@ -41,7 +46,7 @@ select:focus,input:focus,textarea:focus{outline:3px solid #b79cff;border-color:v
 .btn.gold{background:linear-gradient(180deg,#ffb300,#d89e00)}.btn.gray{background:#666}.btn.light{background:#eee;color:#333}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
-.mode{border:4px solid #eee;border-radius:21px;padding:18px 14px;cursor:pointer;text-align:center;background:linear-gradient(180deg,#fff,#f6f1ff);transition:.16s;position:relative;overflow:hidden}
+.mode{font-family:inherit;width:100%;border:4px solid #eee;border-radius:21px;padding:18px 14px;cursor:pointer;text-align:center;background:linear-gradient(180deg,#fff,#f6f1ff);transition:.16s;position:relative;overflow:hidden}
 .mode:hover{transform:translateY(-4px)}
 .mode .ic{font-size:48px;display:block;animation:floaty 3s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -465,9 +470,9 @@ loadEngine();
 const SOUND_BASE="https://sc1561.github.io/Class-activities-/assets/media/sounds/";
 const Sound={muted:(()=>{try{return localStorage.getItem("kz_muted")==="1"}catch(e){return false}})(),cur:null,curPri:0,music:null,last:{},
  play(name,pri){try{pri=pri||1;if(this.muted)return;const now=Date.now();
-  if(this.last[name]&&now-this.last[name]<160)return;this.last[name]=now;
-  if(this.cur&&!this.cur.paused&&pri<this.curPri)return;
-  this.stopFx();const a=new Audio(SOUND_BASE+name);a.volume=.95;this.cur=a;this.curPri=pri;
+  if(this.last[name]&&now-this.last[name]<90)return;this.last[name]=now;
+  if(this.cur&&!this.cur.paused&&pri<this.curPri&&now-(this.curAt||0)<1200)return;
+  this.stopFx();const a=new Audio(SOUND_BASE+name);a.volume=.95;this.cur=a;this.curPri=pri;this.curAt=now;
   if(this.music)this.music.volume=.06;
   a.onended=()=>{if(this.music&&!this.muted)this.music.volume=.2};
   const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{this.tone(pri)});}catch(e){try{this.tone(pri||1)}catch(e2){}}},
@@ -477,17 +482,35 @@ const Sound={muted:(()=>{try{return localStorage.getItem("kz_muted")==="1"}catch
   g.gain.exponentialRampToValueAtTime(.001,this.ctx.currentTime+.35);
   o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.36)}catch(e){}},
  stopFx(){if(this.cur){try{this.cur.pause();this.cur.currentTime=0}catch(e){}this.cur=null;this.curPri=0}},
- startMusic(){try{if(this.muted||this.music)return;const m=new Audio(SOUND_BASE+"adventure-theme.mp3");
+ startMusic(){try{if(this.muted||this.music)return;const m=new Audio(SOUND_BASE+"kingdom-sounds/adventure-theme.mp3");
   m.loop=true;m.volume=.2;this.music=m;const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{this.music=null})}catch(e){this.music=null}},
  stopMusic(){if(this.music){try{this.music.pause()}catch(e){}this.music=null}},
  toggle(){this.muted=!this.muted;try{localStorage.setItem("kz_muted",this.muted?"1":"0")}catch(e){}
   if(this.muted){this.stopFx();this.stopMusic()}return this.muted}};
 const SFX={click:()=>Sound.play("Click.mp3",1),select:()=>Sound.play("select.mp3",1),
  right:()=>Sound.play("clap.mp3",2),wrong:()=>Sound.play("wrong_answer.mp3",2),
- win:()=>Sound.play("win.mp3",3),fanfare:()=>Sound.play("epic-victory.mp3",3),
- horn:()=>Sound.play("battle-horn.mp3",3),beep:()=>Sound.play("countdown-beep.mp3",2),
- bonus:()=>Sound.play("bonus-collect.mp3",2),crown:()=>Sound.play("crown-ceremony.mp3",3),
- chest:()=>Sound.play("bonus-collect.mp3",3),coin:()=>Sound.play("select.mp3",2)};
+ win:()=>Sound.play("win.mp3",3),fanfare:()=>Sound.play("kingdom-sounds/epic-victory.mp3",3),
+ horn:()=>Sound.play("kingdom-sounds/battle-horn.mp3",3),beep:()=>Sound.play("countdown-beep.mp3",2),
+ bonus:()=>Sound.play("kingdom-sounds/bonus-collect.mp3",2),crown:()=>Sound.play("kingdom-sounds/crown-ceremony.mp3",3),
+ chest:()=>Sound.play("kingdom-sounds/bonus-collect.mp3",3),coin:()=>Sound.play("kingdom-sounds/crystal-ping.mp3",2),
+ start:()=>Sound.play("start-timer.mp3",2),end:()=>Sound.play("end-timer.mp3",2),
+ notify:()=>Sound.play("Notification.mp3",2)};
+/* فتح الصوت بأول لمسة على الهاتف وتحميل الأصوات الأساسية مسبقًا */
+let audioUnlocked=false;
+function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;
+ try{const C=window.AudioContext||window.webkitAudioContext;
+  if(C){Sound.ctx=Sound.ctx||new C();if(Sound.ctx.resume)Sound.ctx.resume()}}catch(e){}
+ ["Click.mp3","select.mp3","clap.mp3","wrong_answer.mp3","countdown-beep.mp3"].forEach(n=>{
+  try{const a=new Audio(SOUND_BASE+n);a.preload="auto";a.load()}catch(e){}})}
+["pointerdown","touchstart","click"].forEach(ev=>
+ document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+/* تفاعل فوري عند ضغط أي زر أو بطاقة: حركة + صوت ضغط خفيف */
+document.addEventListener("pointerdown",e=>{
+ const el=e.target.closest&&e.target.closest("button,.mode,.optcard,.ans,.team,.chest,.mcard,.mem,.letter,.name,.choice");
+ if(!el||el.disabled)return;
+ el.classList.remove("pressed");void el.offsetWidth;el.classList.add("pressed");
+ if(el.id!=="muteBtn"&&!el.classList.contains("optcard")&&!el.classList.contains("mode"))SFX.click();
+},{passive:true});
 function syncMute(){document.getElementById("muteBtn").textContent=Sound.muted?"🔇":"🔊"}
 document.getElementById("muteBtn").onclick=()=>{Sound.toggle();syncMute();if(!Sound.muted)SFX.click()};
 syncMute();
@@ -1464,7 +1487,7 @@ function setupScreen(){
  <div class="card"><h2>🎮 اختر نشاطك</h2>
   <p style="color:#555;line-height:1.8;margin-bottom:12px">اضغط أي نشاط لترى معاينة تدريبية كاملة قبل الإعداد — أو تخطَّها إن كنت تعرفه. الأسماء جاهزة: ${total} طالبًا في ${sections.length} شعبة.</p>
   <div class="modes">${MODES.map(m=>`
-   <div class="mode" data-m="${m.id}"><span class="ic">${m.ic}</span><b>${m.name}</b><p>${m.desc}</p><span class="tag">${m.tag}</span></div>`).join("")}
+   <button type="button" class="mode" data-m="${m.id}"><span class="ic">${m.ic}</span><b>${m.name}</b><p>${m.desc}</p><span class="tag">${m.tag}</span></button>`).join("")}
   </div></div>`;
  document.querySelectorAll(".mode").forEach(el=>el.onclick=()=>{
    selMode=el.dataset.m;SFX.select();
