@@ -40,9 +40,23 @@ function badge(text,fallback){try{
   (document.body||document.documentElement).appendChild(el)}
  el.textContent=text;if(fallback)el.style.background="rgba(120,80,10,.9)";}catch(e){}}
 function beautify(){try{
- const st=document.createElement("style");st.id="bloodBeautify";
- st.textContent="body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 15% 0%,rgba(0,188,212,.20),transparent 60%),radial-gradient(55% 45% at 85% 10%,rgba(156,39,176,.18),transparent 60%),radial-gradient(50% 40% at 50% 110%,rgba(255,87,34,.16),transparent 60%);animation:bloodAurora 14s ease-in-out infinite alternate}@keyframes bloodAurora{from{filter:hue-rotate(0deg);opacity:.75}to{filter:hue-rotate(35deg);opacity:1}}a,button{transition:transform .18s ease,box-shadow .18s ease}a:hover,button:hover{transform:translateY(-2px)}img[src*='school-logo']{filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}";
- (document.head||document.documentElement).appendChild(st);}catch(e){}}
+ const st=document.createElement("style");st.id="bloodTheme2026";
+ st.textContent="\n:root{--blood:#e11d48;--gold:#f5c451;--violet:#7c3aed;--cyan:#22d3ee}\nhtml{background:#070b1e!important}\nbody{background:linear-gradient(160deg,#070b1e 0%,#141038 45%,#3b0a2a 100%)!important;background-attachment:fixed!important;color:#f4f6ff!important;font-family:Cairo,Tahoma,sans-serif!important}\nbody::before{content:'';position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(45% 35% at 15% 10%,rgba(124,58,237,.55),transparent 65%),radial-gradient(40% 32% at 85% 15%,rgba(225,29,72,.45),transparent 65%),radial-gradient(50% 40% at 50% 105%,rgba(34,211,238,.35),transparent 65%);animation:bloodAurora 12s ease-in-out infinite alternate}\nbody::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.6px),radial-gradient(rgba(245,196,81,.5) 1px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,45px 70px;animation:bloodStars 22s linear infinite;opacity:.5}\n@keyframes bloodAurora{from{transform:translate(0,0) rotate(0) scale(1)}to{transform:translate(4%,3%) rotate(4deg) scale(1.12)}}\n@keyframes bloodStars{from{background-position:0 0,45px 70px}to{background-position:0 -360px,0 -420px}}\n@keyframes bloodIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}\n@keyframes bloodShine{from{background-position:0% 50%}to{background-position:200% 50%}}\nh1,h2,h3{color:#fff!important;text-shadow:0 3px 18px rgba(124,58,237,.65)}\nh1{background:linear-gradient(90deg,#fff,#f5c451,#fb7185,#a78bfa,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:bloodShine 6s linear infinite}\np,li,span,label,td,th,div{color:inherit}\n[class*=card],[class*=Card],[class*=activity],[class*=Activity],[class*=panel],[class*=box],[class*=container] section,section,article,.glass{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:22px!important;box-shadow:0 18px 45px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);color:#f4f6ff!important;animation:bloodIn .7s ease both}\nbutton,.btn,a[class*=btn],input[type=button],input[type=submit]{background:linear-gradient(135deg,#e11d48,#7c3aed)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:16px!important;box-shadow:0 10px 26px rgba(225,29,72,.45)!important;font-family:Cairo,Tahoma,sans-serif!important;font-weight:800!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important}\nbutton:hover,.btn:hover,a[class*=btn]:hover{transform:translateY(-3px) scale(1.03)!important;filter:brightness(1.18);box-shadow:0 16px 36px rgba(124,58,237,.6)!important}\nbutton:active{transform:scale(.96)!important}\na{color:#fda4af!important}\ninput,select,textarea{background:rgba(10,14,40,.85)!important;color:#fff!important;border:1.5px solid rgba(167,139,250,.65)!important;border-radius:14px!important;font-family:Cairo,Tahoma,sans-serif!important}\ninput:focus,select:focus,textarea:focus{outline:2px solid #f5c451!important;box-shadow:0 0 0 5px rgba(245,196,81,.25)!important}\ntable{background:rgba(255,255,255,.07)!important;color:#fff!important;border-radius:16px;overflow:hidden}\nth{background:linear-gradient(135deg,#7c3aed,#e11d48)!important;color:#fff!important}\ntd{border-color:rgba(255,255,255,.18)!important;color:#f4f6ff!important}\nimg[src*='school-logo']{filter:drop-shadow(0 10px 24px rgba(245,196,81,.55));animation:bloodIn .8s ease both}\n::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#e11d48,#7c3aed);border-radius:99px}::-webkit-scrollbar-track{background:#0b1029}\n#bloodHero{position:relative;z-index:5;width:min(1100px,96vw);margin:14px auto 22px;padding:26px 20px;text-align:center;border-radius:30px;background:linear-gradient(135deg,rgba(225,29,72,.28),rgba(124,58,237,.30),rgba(34,211,238,.20));border:1.5px solid rgba(245,196,81,.65);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(16px);animation:bloodIn .8s ease both;overflow:hidden}\n#bloodHero img{width:104px;height:104px;object-fit:contain;border-radius:24px;background:rgba(255,255,255,.92);padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.5)}\n#bloodHero .bh-title{font-size:clamp(28px,6vw,52px);font-weight:900;line-height:1.25;margin:12px 0 4px;background:linear-gradient(90deg,#fff,#f5c451,#fb7185,#a78bfa,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:bloodShine 6s linear infinite}\n#bloodHero .bh-sub{font-size:clamp(15px,3vw,20px);color:#ffe9a8;font-weight:700}\n#bloodHero .bh-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}\n#bloodHero .bh-badges span{background:rgba(7,11,30,.65);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-weight:800;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35)}\n#bloodRibbon{position:sticky;top:0;z-index:9998;text-align:center;padding:8px 12px;font:800 14px Cairo,Tahoma,sans-serif;color:#fff;background:linear-gradient(90deg,#e11d48,#7c3aed,#0891b2,#e11d48);background-size:200% auto;animation:bloodShine 8s linear infinite;box-shadow:0 8px 24px rgba(0,0,0,.45)}\n@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}\n";
+ (document.head||document.documentElement).appendChild(st);
+ const path=location.pathname;
+ const inSub=/\/(activities|smart-cards|new)\//.test(path);
+ const logo=(inSub?"../":"")+"assets/media/images/school-logo.svg";
+ const isHome=/(^|\/)(index\.html|main\.html)?$/.test(path);
+ if(document.body&&!document.getElementById("bloodRibbon")){
+  const r=document.createElement("div");r.id="bloodRibbon";
+  r.textContent="🩸 النسخة المطوّرة بمحرك Blood — نفس الأنشطة والأسماء، هوية وصوت جديدان ✨";
+  document.body.insertBefore(r,document.body.firstChild);}
+ if(isHome&&document.body&&!document.getElementById("bloodHero")){
+  const h=document.createElement("div");h.id="bloodHero";
+  h.innerHTML='<img src="'+logo+'" alt="شعار المدرسة"><div class="bh-title">برنامج الأنشطة الصفية التفاعلية</div><div class="bh-sub">مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5-9)</div><div class="bh-badges"><span>🎯 23 نشاطًا</span><span>👥 842 طالبًا • 22 شعبة</span><span>🩸 محرك Blood WebAssembly</span><span>🔊 مؤثرات صوتية</span></div>';
+  const rib=document.getElementById("bloodRibbon");
+  if(rib&&rib.nextSibling)document.body.insertBefore(h,rib.nextSibling);else document.body.appendChild(h);}
+}catch(e){}}
 async function loadBlood(){
  badge("⚙️ المحرك العامل: احتياطي JS — جارٍ تجربة Blood…",true);
  try{
@@ -76,7 +90,7 @@ function tone(freq,dur,type,vol,when,slideTo){if(muted)return;const c=ac();if(!c
  const t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();
  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
- g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.02);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.22,t+0.02);
  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05)}
 function noise(dur,vol,when){if(muted)return;const c=ac();if(!c)return;
@@ -88,7 +102,7 @@ function noise(dur,vol,when){if(muted)return;const c=ac();if(!c)return;
  const g=c.createGain();g.gain.value=vol||0.12;
  src.connect(f);f.connect(g);g.connect(c.destination);src.start(t)}
 const S={
- click:function(){tone(660,0.08,"triangle",0.10,0,880)},
+ click:function(){tone(660,0.10,"triangle",0.22,0,990);tone(1320,0.08,"sine",0.10,0.03)},
  hover:function(){tone(520,0.05,"sine",0.04)},
  correct:function(){[523,659,784].forEach(function(f,i){tone(f,0.22,"triangle",0.16,i*0.09)})},
  wrong:function(){tone(220,0.35,"sawtooth",0.10,0,140);tone(185,0.4,"sawtooth",0.08,0.08,110)},
@@ -116,11 +130,18 @@ function button(){try{
   try{localStorage.setItem("blood_sound_muted",muted?"1":"0")}catch(e){}
   b.textContent=muted?"🔇 الصوت: مكتوم":"🔊 الصوت: يعمل";if(!muted)S.click()};
  (document.body||document.documentElement).appendChild(b);}catch(e){}}
+document.addEventListener("pointerdown",function(){ac()},{once:true});
 document.addEventListener("click",function(ev){
  const el=ev.target&&ev.target.closest?ev.target.closest("button,a,[onclick]"):null;
  if(!el||el.id==="bloodSoundBtn")return;
  const txt=(el.textContent||"")+" "+(el.className||"");
- if(/قرعة|اختر|عشوائي|draw|random/i.test(txt))S.draw();
+ if(/صحيح|أحسنت|correct/i.test(txt))S.correct();
+ else if(/خطأ|wrong/i.test(txt))S.wrong();
+ else if(/فائز|الفائز|win/i.test(txt))S.win();
+ else if(/قنبلة|bomb/i.test(txt))S.bomb();
+ else if(/مؤقت|ابدأ العد|timer|countdown/i.test(txt))S.countdown();
+ else if(/اقلب|بطاقة|flip/i.test(txt))S.flip();
+ else if(/قرعة|اختر|عشوائي|draw|random/i.test(txt))S.draw();
  else if(/نرد|dice/i.test(txt))S.dice();
  else if(/صوّت|تصويت|vote/i.test(txt))S.vote();
  else if(/قصة|story/i.test(txt))S.story();
