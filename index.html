@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برنامج الأنشطة الصفية التفاعلية — نسخة Blood 🩸</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5c451;--teal:#14e0c8;--violet:#8b5cf6;--rose:#fb7185;--ink:#eef2ff}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:#070b1e}
+#bg{position:fixed;inset:0;z-index:0}
+.aurora{position:fixed;inset:-40%;z-index:0;pointer-events:none;background:
+ radial-gradient(38% 30% at 78% 12%,rgba(139,92,246,.5),transparent 70%),
+ radial-gradient(34% 28% at 12% 22%,rgba(20,224,200,.34),transparent 70%),
+ radial-gradient(40% 34% at 55% 92%,rgba(251,113,133,.3),transparent 70%),
+ radial-gradient(26% 22% at 92% 78%,rgba(245,196,81,.28),transparent 70%);
+ filter:blur(30px);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(-3%,4%) rotate(4deg)}}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:auto;padding:18px 16px 70px}
+header{text-align:center;padding:34px 10px 8px}
+.badge{display:inline-block;padding:6px 16px;border:1px solid rgba(245,196,81,.55);border-radius:999px;color:var(--gold);background:rgba(245,196,81,.09);font-weight:700;letter-spacing:.4px;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,.35)}50%{box-shadow:0 0 0 12px rgba(245,196,81,0)}}
+h1{font-size:clamp(34px,7vw,68px);line-height:1.25;margin:14px 0 6px;background:linear-gradient(90deg,#fff,var(--gold),var(--rose),var(--violet),var(--teal),#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.sub{font-size:clamp(15px,2.6vw,20px);color:#c7d2fe}
+.school{margin-top:8px;color:var(--gold);font-weight:700}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:18px;padding:12px 20px;min-width:128px}
+.stat b{font-size:26px;color:var(--teal);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px;margin-top:26px}
+.card{cursor:pointer;border-radius:22px;padding:22px 18px;min-height:158px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03));backdrop-filter:blur(12px);transition:.28s;animation:rise .7s both}
+.card:nth-child(3n){animation-delay:.07s}.card:nth-child(3n+1){animation-delay:.14s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-7px) scale(1.02);border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 26px rgba(245,196,81,.22)}
+.card .ic{font-size:44px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:float 3.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.card h3{margin:10px 0 5px;font-size:20px}
+.card p{color:#cbd5e1;font-size:14px;line-height:1.7}
+.card .tag{position:absolute;top:12px;left:12px;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(20,224,200,.16);color:var(--teal);border:1px solid rgba(20,224,200,.4)}
+.panel{display:none;margin-top:26px;border-radius:26px;padding:26px 22px;background:rgba(10,14,38,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5);animation:rise .5s both}
+.panel.on{display:block}
+.panel h2{font-size:clamp(24px,4.5vw,36px);margin-bottom:8px}
+.hint{color:#c7d2fe;line-height:1.9;margin-bottom:16px}
+.btn{cursor:pointer;border:0;border-radius:14px;padding:13px 24px;font-size:17px;font-weight:800;color:#10142e;background:linear-gradient(90deg,var(--gold),#ffd97a);transition:.2s;margin:4px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(245,196,81,.35)}
+.btn.alt{background:linear-gradient(90deg,var(--teal),#7df0df)}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+.big{font-size:clamp(30px,6vw,54px);font-weight:900;text-align:center;padding:26px 10px;color:var(--gold);text-shadow:0 0 34px rgba(245,196,81,.45)}
+textarea,input,select{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:var(--ink);padding:13px;font-size:16px;font-family:inherit}
+select option{color:#111}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin:16px 0}
+.letter{cursor:pointer;text-align:center;font-size:26px;font-weight:900;padding:15px 0;border-radius:16px;background:linear-gradient(150deg,rgba(139,92,246,.5),rgba(20,224,200,.28));border:1px solid rgba(255,255,255,.25);transition:.2s}
+.letter:hover{transform:scale(1.1) rotate(-2deg)}
+.letter.done{opacity:.28;pointer-events:none;transform:scale(.92)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{cursor:pointer;padding:17px;border-radius:16px;font-size:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.opt:hover{border-color:var(--teal);transform:translateY(-2px)}
+.opt.right{background:rgba(34,197,94,.35);border-color:#22c55e}
+.opt.wrong{background:rgba(239,68,68,.35);border-color:#ef4444}
+.bar{height:20px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--rose));transition:width .35s}
+.scoreboard{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.team{flex:1;min-width:140px;text-align:center;padding:16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.team b{font-size:34px;display:block;color:var(--gold)}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin:16px 0}
+.flip{cursor:pointer;height:104px;perspective:700px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border-radius:18px;backface-visibility:hidden;font-weight:800}
+.front{background:linear-gradient(150deg,var(--violet),#4c1d95);font-size:34px}
+.back{background:linear-gradient(150deg,var(--gold),#f59e0b);color:#231a02;transform:rotateY(180deg);font-size:17px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
+.cell{min-height:74px;border-radius:14px;padding:8px;font-size:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);position:relative}
+.cell.here{border-color:var(--gold);box-shadow:0 0 20px rgba(245,196,81,.5)}
+.cell .pawn{position:absolute;bottom:5px;left:8px;font-size:24px}
+.dice{font-size:84px;text-align:center;animation:float 2s infinite}
+.bomb{font-size:110px;text-align:center}
+.bomb.danger{animation:shake .16s infinite}
+@keyframes shake{0%{transform:translate(2px,0) rotate(2deg)}50%{transform:translate(-3px,2px) rotate(-2deg)}100%{transform:translate(2px,-2px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti i{position:absolute;top:-4vh;width:11px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+footer{text-align:center;color:#94a3b8;margin-top:44px;line-height:2}
+code{background:rgba(255,255,255,.1);padding:2px 8px;border-radius:8px;color:var(--teal)}
+.err{display:none;background:rgba(239,68,68,.18);border:1px solid #ef4444;border-radius:16px;padding:16px;margin:18px 0}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="aurora"></div>
+<div class="wrap">
+<header>
+<span class="badge">🩸 نسخة Blood — منطق الأنشطة يعمل بـ WebAssembly حقيقي</span>
+<h1>برنامج الأنشطة الصفية التفاعلية</h1>
+<p class="sub">قرعة • مسابقات • ممالك معرفة • مؤقتات • تصويت — كلها بمحرك Blood واحد سريع</p>
+<p class="school">مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5–9)</p>
+<div class="stats">
+<div class="stat"><b id="stActs">٢٣</b>نشاطًا</div>
+<div class="stat"><b>١٥٠</b>سؤالًا (٥–٩)</div>
+<div class="stat"><b id="stWasm">…</b>حجم محرك Blood</div>
+<div class="stat"><b>٠</b>بيانات طلاب منشورة</div>
+</div>
+<div class="err" id="wasmErr">تعذّر تشغيل محرك Blood في هذا المتصفح، جرّب متصفحًا حديثًا.</div>
+</header>
+<main>
+<div class="grid" id="cards"></div>
+<section class="panel" id="panel"></section>
+</main>
+<footer>الأصلي باقٍ كما هو على رابطه، وهذه نسخة جديدة موازية بلغة Blood 0.0.27 (تجريبية pre-alpha).<br>
+أسماء الطلاب هنا تجريبية؛ الصق أسماء شعبتك في «مركز إعداد الأنشطة» وتبقى في جهازك فقط.</footer>
+</div>
+<script>
+"use strict";
+const BANK={"الخامس":[["ما الكوكب الأقرب إلى الشمس؟",["المريخ","الزهرة","عطارد","الأرض"],2],["كم عدد أيام الأسبوع؟",["6","7","8","5"],1],["ما اسم الجهاز الذي نسمع به؟",["الأنف","الأذن","اللسان","العين"],1],["ما الغاز الذي نتنفسه؟",["ثاني أكسيد الكربون","الأكسجين","الهيدروجين","النيتروجين"],1],["أين تعيش الأسماك؟",["في البر","في الصحراء","في الماء","في الهواء"],2],["كم عدد ألوان قوس قزح؟",["5","6","7","8"],2],["ما اسم أضخم حيوان على وجه الأرض؟",["الحوت الأزرق","الفيل","الزرافة","فرس النهر"],0],["كم عدد أرجل العنكبوت؟",["6","8","10","12"],1],["ما اسم الكوكب الذي نعيش عليه؟",["المشتري","زحل","الأرض","عطارد"],2],["ما اسم المادة التي تعطي النباتات لونها الأخضر؟",["الكلوروفيل","الأكسجين","الماء","النشا"],0],["ما اسم الجهاز الذي يضخ الدم في جسم الإنسان؟",["القلب","الرئة","المعدة","الكلية"],0],["ما اسم القارة التي نعيش فيها؟",["آسيا","أوروبا","أفريقيا","أستراليا"],0],["كم إصبع في اليد الواحدة؟",["4","5","6","7"],1],["ما اسم أصغر عظمة في جسم الإنسان؟",["عظمة الفخذ","عظمة الساق","عظمة الركاب","الجمجمة"],2],["ما اسم الكوكب الأحمر؟",["المريخ","زحل","عطارد","نبتون"],0],["كم ساعة في اليوم؟",["20","22","24","26"],2],["ما اسم الغاز الذي يحتاجه النبات ليصنع غذاءه؟",["الأكسجين","ثاني أكسيد الكربون","الهيدروجين","الهيليوم"],1],["ما اسم الجهاز الذي نكتب به على الحاسوب؟",["الشاشة","الفأرة","لوحة المفاتيح","الطابعة"],2],["ما اسم الحيوان الذي يسمى سفينة الصحراء؟",["الفيل","الحصان","الجمل","الغزال"],2],["ما اسم الكوكب الأكبر حجماً؟",["الأرض","المشتري","زحل","أورانوس"],1],["كم عدد قارات العالم؟",["5","6","7","8"],2],["ما اسم الحيوان الذي يبيض؟",["القطة","الكلب","الدجاجة","الحصان"],2],["ما اسم الشيء الذي يعطي الأرض ضوءاً ليلاً?",["القمر","الشمس","النجوم","السحاب"],0],["ما اسم الجهاز الذي نصور به؟",["الهاتف","الكاميرا","الميكروفون","الكمبيوتر"],1],["ما اسم العظم الذي يحمي الدماغ؟",["العمود الفقري","الحوض","الجمجمة","القفص الصدري"],2],["ما اسم العضو المسؤول عن الرؤية؟",["الأنف","الأذن","العين","اللسان"],2],["ما اسم أكبر محيط في العالم؟",["الأطلسي","الهادئ","الهندي","المتجمد الشمالي"],1],["ما اسم العضو الذي نشم به؟",["اللسان","الأنف","الأذن","العين"],1],["ما اسم الشيء الذي يقيس درجة الحرارة؟",["المسطرة","الميزان","الترمومتر","الساعة"],2],["ما اسم الطائر الذي يرمز للسلام؟",["النسر","الغراب","الحمامة","الطاووس"],2]],"السادس":[["ما اسم العملية التي يصنع فيها النبات غذاءه؟",["البناء الضوئي","التنفس","التكاثر","الاحتراق"],0],["ما الغاز الناتج عن عملية التنفس؟",["الأكسجين","ثاني أكسيد الكربون","النيتروجين","بخار الماء"],1],["كم عدد عظام جسم الإنسان البالغ تقريباً؟",["206","300","180","250"],0],["ما اسم الكوكب الذي يملك حلقات بارزة؟",["المريخ","زحل","عطارد","المشتري"],1],["ما اسم الوحدة التي نقيس بها الكتلة؟",["المتر","الكيلوغرام","اللتر","الجرام"],1],["ما اسم أول إنسان صعد إلى القمر؟",["يوري جاجارين","نيل آرمسترونغ","مايكل كولينز","باز ألدرين"],1],["ما اسم العالم الذي اكتشف الجاذبية؟",["أينشتاين","نيوتن","جاليليو","أرخميدس"],1],["ما اسم العملية التي يتحول فيها الماء إلى بخار؟",["التكثف","التبخر","التجمد","الانصهار"],1],["ما اسم أكبر قارة في العالم؟",["أفريقيا","أوروبا","آسيا","أمريكا"],2],["ما اسم العصب المسؤول عن السمع؟",["البصري","السمعي","الشمي","الحركي"],1],["ما اسم أصغر كوكب في المجموعة الشمسية؟",["عطارد","المريخ","بلوتو","الزهرة"],0],["كم لتر تقريباً يحتوي جسم الإنسان من الدم؟",["1-2 لتر","3-4 لتر","5-6 لتر","8-9 لتر"],2],["ما اسم أقوى عضلة في جسم الإنسان؟",["القلب","الفخذ","اللسان","الكتف"],2],["ما اسم المادة التي تحمل صفات الكائن الحي؟",["RNA","DNA","بروتين","إنزيم"],1],["ما اسم العملية التي تعيد فيها النباتات ثاني أكسيد الكربون إلى الأكسجين؟",["البناء الضوئي","التنفس","الاحتراق","التكاثر"],0],["ما اسم الجهاز المسؤول عن تنقية الدم في جسم الإنسان؟",["الكبد","الرئة","الكلية","الطحال"],2],["ما اسم أول عالم عربي برع في علم البصريات؟",["ابن الهيثم","جابر بن حيان","الخوارزمي","الفارابي"],0],["ما اسم أسرع طائر في العالم؟",["النسر","الصقر","النعامة","الطاووس"],1],["كم عدد أسنان الإنسان البالغ؟",["28","30","32","36"],2],["ما اسم الكوكب الذي يعرف بكوكب الجليد؟",["أورانوس","نبتون","المريخ","زحل"],0],["ما اسم أكبر عضو في جسم الإنسان؟",["القلب","الجلد","الدماغ","الكبد"],1],["ما اسم أول دولة استخدمت الورق؟",["الهند","الصين","مصر","العراق"],1],["ما اسم الغاز الذي يطفئ الحريق؟",["الأكسجين","ثاني أكسيد الكربون","الهيدروجين","النيتروجين"],1],["ما اسم أسرع حيوان بري؟",["الفهد","الحصان","الذئب","الكلب"],0],["ما اسم الجهاز الذي يستخدم لقياس ضغط الدم؟",["الترمومتر","المانومتر","السماعة","البارومتر"],1],["ما اسم العملية التي يتحول فيها الجليد إلى ماء؟",["الانصهار","التبخر","التكثف","التجمد"],0],["ما اسم الجهاز المسؤول عن نقل الغذاء في النبات؟",["الخشب","اللحاء","الجذر","الساق"],1],["ما اسم العالم الذي اكتشف البنسلين؟",["باستير","فليمنغ","كوري","نيوتن"],1],["ما اسم الكوكب الذي يدور حوله القمر؟",["المريخ","الأرض","المشتري","عطارد"],1],["ما اسم الوحدة التي نقيس بها القوة؟",["المتر","النيوتن","الكيلوغرام","الجول"],1]],"السابع":[["ما اسم أصغر وحدة في المادة؟",["الخلية","الذرة","الجزيء","البروتون"],1],["ما اسم العالم الذي اكتشف قانون الطفو؟",["نيوتن","أرخميدس","جاليليو","باستير"],1],["ما اسم الكوكب الذي يعرف بالكوكب الأزرق؟",["المشتري","الأرض","نبتون","أورانوس"],1],["ما اسم العضو الذي يربط بين الفم والمعدة؟",["القصبة الهوائية","الأمعاء","المريء","البلعوم"],2],["ما اسم الغاز الذي يشكل أكبر نسبة في الهواء؟",["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيليوم"],1],["ما اسم العالم الذي اكتشف دوران الأرض حول الشمس؟",["كوبرنيكوس","نيوتن","أرسطو","جاليليو"],0],["ما اسم العملية التي تتحول فيها اليرقة إلى فراشة؟",["الانقسام","التحول الكامل","التحول الناقص","التكاثر"],1],["ما اسم الطبقة الخارجية للأرض؟",["النواة","الوشاح","القشرة الأرضية","اللب"],2],["ما اسم العالم الذي يُنسب إليه قانون الحركة؟",["أرخميدس","جاليليو","نيوتن","داروين"],2],["ما اسم العنصر الذي يرمز له بالرمز (Fe)?",["الفضة","الحديد","الفسفور","الفلور"],1],["ما اسم الجهاز الذي يقيس شدة الزلازل؟",["البارومتر","السيزموجراف","الترمومتر","البوصلة"],1],["ما اسم الكائن الذي يصنع غذاءه بنفسه؟",["الإنسان","النبات","الحيوان","الفطر"],1],["ما اسم العضو الذي يضخ الدم إلى الرئتين؟",["الكبد","القلب","الطحال","الشرايين"],1],["كم يساوي نصف قطر الدائرة إذا كان قطرها 10 سم؟",["2 سم","3 سم","5 سم","10 سم"],2],["ما اسم العملية التي يتحول فيها بخار الماء إلى سائل؟",["التبخر","الانصهار","التكثف","الاحتراق"],2],["ما اسم الغاز الذي يستخدم في إطفاء الحرائق؟",["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],1],["ما اسم الجهاز المسؤول عن التحكم بجسم الإنسان وحركاته؟",["القلب","الدماغ","الرئة","الكلية"],1],["ما اسم المادة التي تمنح الدم لونه الأحمر؟",["البلازما","الصفائح الدموية","هيموجلوبين","الكريات البيضاء"],2],["ما اسم الظاهرة التي تفسر تكون الفصول الأربعة؟",["دوران القمر حول الأرض","دوران الأرض حول محورها","دوران الأرض حول الشمس","المد والجزر"],2],["ما اسم الكوكب الذي لديه اليوم الأطول؟",["عطارد","المشتري","الزهرة","زحل"],2],["ما اسم العملية التي تتحول فيها البذور إلى نباتات؟",["التكاثر","الإخصاب","الإنبات","البناء الضوئي"],2],["ما اسم أصغر عظمة في الأذن؟",["المطرقة","الركاب","السندان","القوقعة"],1],["ما اسم الدولة التي اخترعت الورق؟",["الصين","مصر","العراق","الهند"],0],["ما اسم الوحدة التي نقيس بها الطاقة؟",["الجول","النيوتن","الكيلوغرام","المتر"],0],["ما اسم الكوكب الذي يملك أكبر عدد من الأقمار؟",["زحل","المشتري","أورانوس","نبتون"],1],["ما اسم الجهاز الذي يقيس الضغط الجوي؟",["السيزموجراف","البارومتر","الترمومتر","المانومتر"],1],["ما اسم الجهاز الذي ينقل الإشارات العصبية في الجسم؟",["العظام","الأعصاب","العضلات","الأوعية"],1],["ما اسم العالم الذي وضع نظرية النشوء والارتقاء؟",["نيوتن","داروين","باستير","ماندل"],1],["ما اسم الكائن الحي الذي يمكن أن يعيش في البر والبحر؟",["البرمائيات","الأسماك","الطيور","الزواحف"],0],["ما اسم العملية التي تنقسم فيها الخلايا للنمو؟",["الانقسام المنصف","الانقسام المتساوي","البناء الضوئي","الإخصاب"],1]],"الثامن":[["ما اسم القانون الذي يصف العلاقة بين القوة والكتلة والتسارع؟",["قانون الطاقة","قانون نيوتن الثاني","قانون نيوتن الأول","قانون بقاء الكتلة"],1],["ما اسم العالم الذي اكتشف دوران الكواكب في مدارات بيضاوية؟",["كوبرنيكوس","كبلر","جاليليو","نيوتن"],1],["ما اسم العملية التي ينتج عنها بخار الماء من أوراق النبات؟",["التبخر","النتح","التكاثف","البناء الضوئي"],1],["ما اسم الجهاز الذي يستخدم لقياس شدة التيار الكهربائي؟",["الفولتميتر","الأميتر","الأومتر","الجلفانومتر"],1],["ما اسم العنصر الذي يرمز له بالرمز (Na)?",["النيتروجين","الصوديوم","النيكل","النيون"],1],["ما اسم الظاهرة التي تسبب انكسار الضوء؟",["الانعكاس","الانكسار","التشتت","الحيود"],1],["ما اسم العضو الذي يخزن الصفراء؟",["الكبد","المرارة","المعدة","الطحال"],1],["ما اسم العملية التي يتحول فيها السائل إلى غاز عند أي درجة حرارة؟",["الغليان","التبخر","الانصهار","التكثف"],1],["ما اسم الكوكب الذي ليس له أقمار؟",["المريخ","عطارد","نبتون","أورانوس"],1],["ما اسم القوة التي تجعل الأجسام تنجذب نحو الأرض؟",["الاحتكاك","الدفع","الجاذبية","الطفو"],2],["ما اسم الجزء المسؤول عن التفكير في الدماغ؟",["المخيخ","النخاع المستطيل","المخ","الحبل الشوكي"],2],["ما اسم العملية التي يتكون فيها المطر؟",["الانصهار","التبخر","التكاثف","الترسيب"],2],["ما اسم وحدة قياس شدة الصوت؟",["الجول","الديسيبل","النيوتن","الهرتز"],1],["ما اسم العضو المسؤول عن ترشيح البول؟",["الكبد","الكلية","المثانة","الطحال"],1],["ما اسم الكوكب الذي يدور بسرعة أكبر؟",["المريخ","المشتري","عطارد","زحل"],2],["ما اسم العالم الذي اكتشف قوانين الوراثة؟",["مندليف","ماندل","باستير","كبلر"],1],["ما اسم الجهاز الذي يقيس شدة الضوء؟",["السيزموجراف","الفولتميتر","الفوتومتر","البارومتر"],2],["ما اسم الغاز الذي يحمينا من الأشعة فوق البنفسجية؟",["الأكسجين","الأوزون","ثاني أكسيد الكربون","النيتروجين"],1],["ما اسم المادة التي تكون معظم كتلة الذرة؟",["الإلكترونات","النواة","البروتونات والنيوترونات","الغلاف الإلكتروني"],2],["ما اسم الكوكب الذي يعرف بالكوكب العملاق؟",["زحل","المشتري","أورانوس","نبتون"],1],["ما اسم الظاهرة التي تفسر صدى الصوت؟",["الحيود","الانعكاس","الانكسار","التداخل"],1],["ما اسم العنصر الذي يرمز له بالرمز (K)?",["الكالسيوم","الكلور","البوتاسيوم","الكروم"],2],["ما اسم أصغر عظمة في جسم الإنسان؟",["السندان","الركاب","المطرقة","لوح الكتف"],1],["ما اسم القانون الذي يفسر طفو الأجسام على السوائل؟",["قانون نيوتن","قانون أرخميدس","قانون كبلر","قانون بقاء الطاقة"],1],["ما اسم عملية نقل حبوب اللقاح؟",["الإخصاب","التلقيح","الإنبات","البناء الضوئي"],1],["ما اسم العالم الذي اكتشف البكتيريا؟",["باستير","لوينهوك","فليمنغ","داروين"],1],["ما اسم الكوكب الذي يملك أكبر عاصفة في النظام الشمسي؟",["زحل","المشتري","أورانوس","نبتون"],1],["ما اسم العملية التي يتضاعف فيها عدد الكروموسومات؟",["الانقسام المتساوي","الانقسام المنصف","البناء الضوئي","النتح"],0],["ما اسم الجهاز الذي يستخدم لقياس الزمن بدقة عالية؟",["البارومتر","الكرونومتر","الأميتر","البوصلة"],1],["ما اسم الكائنات الحية التي تصنع غذاءها بنفسها؟",["المستهلكات","المنتجات","المحللات","الطفيليات"],1]],"التاسع":[["ما اسم القانون الذي يربط بين الجهد والتيار والمقاومة؟",["قانون نيوتن","قانون أوم","قانون كبلر","قانون هوك"],1],["ما اسم العملية التي تنتج الطاقة في الخلايا؟",["البناء الضوئي","التنفس الخلوي","الانقسام المنصف","التخمير"],1],["ما اسم العالم الذي وضع الجدول الدوري للعناصر؟",["دالتون","مندليف","بور","رذرفورد"],1],["ما اسم العملية التي تنقسم فيها الخلية لتكوين الأمشاج؟",["الانقسام المتساوي","الانقسام المنصف","الإخصاب","النتح"],1],["ما اسم الوحدة التي نقيس بها شدة التيار الكهربائي؟",["الفولت","الأمبير","الأوم","الواط"],1],["ما اسم الظاهرة التي تفسر انحراف الضوء عند مروره في وسطين؟",["الانعكاس","الانكسار","الحيود","التداخل"],1],["ما اسم العالم الذي اكتشف النواة؟",["دالتون","رذرفورد","طومسون","بور"],1],["ما اسم الغاز الذي يستخدم في تعبئة البالونات الطائرة؟",["الهيليوم","الهيدروجين","الأكسجين","ثاني أكسيد الكربون"],0],["ما اسم العضو الذي يفرز الأنسولين؟",["المعدة","البنكرياس","الكبد","الطحال"],1],["ما اسم القوة التي تقاوم حركة الجسم؟",["الجاذبية","الاحتكاك","الشد","الدفع"],1],["ما اسم الكوكب الذي يدور حول محوره بشكل مائل؟",["زحل","أورانوس","المريخ","نبتون"],1],["ما اسم الجسيم المسؤول عن الشحنة السالبة؟",["البروتون","الإلكترون","النيوترون","الفوتون"],1],["ما اسم أكبر غدة في جسم الإنسان؟",["البنكرياس","الكبد","الغدة الدرقية","الغدة النخامية"],1],["ما اسم القانون الذي يصف العلاقة بين الضغط والحجم عند ثبوت درجة الحرارة؟",["قانون أوم","قانون بويل","قانون شارل","قانون هوك"],1],["ما اسم العملية التي ينتج عنها غاز ثاني أكسيد الكربون في التنفس؟",["التنفس الهوائي","التنفس اللاهوائي","البناء الضوئي","النتح"],0],["ما اسم العالم الذي وضع نموذج الذرة الكوكبي؟",["طومسون","رذرفورد","بور","شادويك"],2],["ما اسم الوحدة التي تقيس القدرة الكهربائية؟",["الجول","الأمبير","الواط","الفولت"],2],["ما اسم العضو المسؤول عن تخزين البول؟",["الكلية","المثانة","الحالب","الكبد"],1],["ما اسم الطبقة التي تحتوي على الأوزون في الغلاف الجوي؟",["التروبوسفير","الستراتوسفير","الميزوسفير","الإكسوسفير"],1],["ما اسم العملية التي تنتقل بها الحرارة في الفراغ؟",["التوصيل","الحمل","الإشعاع","التبخر"],2],["ما اسم القوة التي تحفظ الكواكب في مداراتها؟",["القوة النووية","الجاذبية","القوة الكهرومغناطيسية","الاحتكاك"],1],["ما اسم العنصر الذي يرمز له بالرمز (Ca)?",["الكربون","الكالسيوم","الكوبالت","الكروم"],1],["ما اسم العملية التي يتكون فيها الأمشاج المذكرة والمؤنثة؟",["الإخصاب","الانقسام المنصف","الانقسام المتساوي","التلقيح"],1],["ما اسم الوحدة التي تقيس التردد؟",["الهرتز","الجول","النيوتن","الأمبير"],0],["ما اسم الغاز الذي يحترق لإنتاج الماء؟",["الأكسجين","الهيدروجين","الهيليوم","النيتروجين"],1],["ما اسم الظاهرة التي تجعل السماء زرقاء؟",["الانعكاس","التشتت","الانكسار","الحيود"],1],["ما اسم العملية التي يحدث فيها نسخ للمادة الوراثية؟",["النسخ","الترجمة","الانقسام","الطفرة"],0],["ما اسم الجهاز الذي يقيس فرق الجهد الكهربائي؟",["الأميتر","الفولتميتر","الأومتر","الجلفانومتر"],1],["ما اسم القوة التي تعمل عمودياً على سطح الجسم؟",["قوة الشد","القوة العمودية","قوة الاحتكاك","قوة الطفو"],1],["ما اسم أول خلية تتكون بعد الإخصاب؟",["المشيج","الجنين","الزيجوت","البويضة"],2]]};
+let B=null,seed=(Date.now()>>>0)||12345;
+const $=s=>document.querySelector(s);
+function rnd(){seed=B.ca_rng(seed>>>0)>>>0;return seed}
+function pick(n){seed=B.ca_rng(seed>>>0)>>>0;return B.ca_pick(seed,n)}
+function shuffle(a){return a.map((v,i)=>[B.ca_shuffle_key(rnd(),i),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+let names=JSON.parse(localStorage.getItem("ca_names")||"null")||Array.from({length:12},(_,i)=>"طالب تجريبي "+(i+1));
+const ACTS=[
+["⚙️","مركز إعداد الأنشطة","الصق أسماء شعبتك، تبقى في جهازك فقط","settings"],
+["🃏","البطاقات الذكية","بطاقات أسماء تنقلب بمفاجأة","cards"],
+["⛓️","تحدي سلاسل المعرفة","أسئلة متسلسلة ونقاط سلسلة","quiz"],
+["🎲","الاسم العشوائي","اختيار عادل بمولّد Blood","random"],
+["🎴","بطاقات الأسماء الذكية","اخلط واكشف الأسماء","cards"],
+["⏱️","المؤقت التفاعلي","عدّ تنازلي بمستويات خطر","timer"],
+["🔤","مسابقة الحروف","٣٠ حرفًا وفريقان يتنافسان","letters"],
+["💣","القنبلة المؤقتة","مرّرها قبل أن تنفجر!","bomb"],
+["👑","مملكة التحديات الذكية","تحديات ونقاط ومكافآت سلسلة","quiz"],
+["🤝","تحدي الفرق الكلاسيكي","سباق فرق نحو القمة","race"],
+["🧠","تحدي المحاور الذكية","أسئلة من بنك الصفوف ٥–٩","quiz"],
+["📖","كوّن قصة","بدايات قصص عشوائية للإبداع","story"],
+["🗳️","صوّت وقرر","تصويت فوري ونسب محسوبة بـ Blood","vote"],
+["🕵️","من هو؟","تلميحات واسم مخفي","whois"],
+["🎟️","قرعة الأسماء الذكية","قرعة بدون تكرار","random"],
+["🎯","قرعة التحدي الذكية","اسم + تحدٍّ في ضغطة","challenge"],
+["🇴🇲","مونوبولي عُمان","نرد Blood وجولة في مدن عُمان","monopoly"],
+["🏁","سباق المعرفة","تقدّم فريقك بإجابات صحيحة","race"],
+["🗼","برج الأسماء","ابنِ البرج اسمًا فوق اسم","cards"],
+["🔺","هرم المعرفة","اصعد الهرم سؤالًا بعد سؤال","quiz"],
+["❓","اختبر معلوماتك","١٥٠ سؤالًا من بنك الأسئلة","quiz"],
+["✅","صح أم خطأ","حكم سريع ونقاط سرعة","tf"],
+["⚡","مملكة البرق","إجابات خاطفة ضد الوقت","quiz"]];
+$("#cards").innerHTML=ACTS.map((a,i)=>`<article class="card" onclick="openAct('${a[3]}','${a[1]}')"><span class="tag">Blood</span><span class="ic">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p></article>`).join("");
+function panel(html){const p=$("#panel");p.innerHTML=html;p.classList.add("on");p.scrollIntoView({behavior:"smooth"})}
+function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#f5c451","#14e0c8","#8b5cf6","#fb7185","#fff"];
+for(let i=0;i<90;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=cols[i%5];e.style.animationDuration=(1.6+Math.random()*1.8)+"s";e.style.animationDelay=(Math.random()*.5)+"s";c.appendChild(e)}
+document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
+let pool=[],timerInt=null;
+function openAct(kind,title){
+ clearInterval(timerInt);
+ if(kind==="settings")return panel(`<h2>⚙️ ${title}</h2><p class="hint">اسم في كل سطر. تُحفظ في متصفح هذا الجهاز فقط (localStorage) ولا تُنشر في أي مكان.</p><textarea id="namesBox" rows="10">${names.join("\n")}</textarea><br><button class="btn" onclick="saveNames()">حفظ الأسماء</button><button class="btn ghost" onclick="demoNames()">أسماء تجريبية</button><div class="big" id="namesMsg"></div>`);
+ if(kind==="random"||kind==="challenge"){pool=shuffle([...names]);
+  return panel(`<h2>🎲 ${title}</h2><p class="hint">الاختيار والخلط من مولّد Blood العشوائي، وبدون تكرار حتى تنتهي القائمة (${names.length} اسمًا).</p><div class="big" id="pickOut">جاهز؟</div><div style="text-align:center"><button class="btn" onclick="doPick(${kind==="challenge"})">اختر اسمًا</button><button class="btn ghost" onclick="openAct('${kind}','${title}')">خلط من جديد</button></div>`)}
+ if(kind==="cards"){const cs=shuffle([...names]);
+  return panel(`<h2>🃏 ${title}</h2><p class="hint">اضغط بطاقة لقلبها وكشف الاسم. الترتيب مخلوط بـ Blood.</p><div class="flipgrid">${cs.map(n=>`<div class="flip" onclick="this.classList.toggle('open')"><div class="in"><div class="face front">؟</div><div class="face back">${n}</div></div></div>`).join("")}</div>`)}
+ if(kind==="quiz"||kind==="tf")return quizPanel(title,kind==="tf");
+ if(kind==="letters")return lettersPanel(title);
+ if(kind==="timer"||kind==="bomb")return timerPanel(title,kind==="bomb");
+ if(kind==="vote")return votePanel(title);
+ if(kind==="race")return racePanel(title);
+ if(kind==="monopoly")return monopolyPanel(title);
+ if(kind==="story"){const starts=["في صباحٍ غائم فوق جبال الحجر، وجد بطلنا بابًا صغيرًا يلمع...","وصلت رسالة غامضة إلى المدرسة مكتوب عليها: لا تفتح إلا وقت الفسحة...","استيقظ الروبوت الصغير في مختبر الحاسوب وقرر أن يتعلم كلمة عربية جديدة...","على شاطئ السيب، عثر صياد صغير على خريطة داخل زجاجة...","في مكتبة المدرسة، تحرك كتاب وحده وسقطت منه مفتاح ذهبي...","قررت نجمة صغيرة أن تنزل إلى صفنا لتتعلم تقنية المعلومات..."];
+  window._starts=starts;return panel(`<h2>📖 ${title}</h2><p class="hint">بداية قصة يختارها Blood، وأكملها بصوتك أو مع فريقك.</p><div class="big" style="font-size:clamp(20px,3.6vw,32px)" id="storyOut">اضغط الزر</div><div style="text-align:center"><button class="btn" onclick="document.getElementById('storyOut').textContent=_starts[pick(_starts.length)];confetti()">بداية جديدة</button></div>`)}
+ if(kind==="whois"){const who=[["أنا لغة برمجة جديدة سريعة، وُلدت في ديسمبر ٢٠٢٦","Blood"],["أنا جهاز يدخل البيانات إلى الحاسوب بلوحات ومفاتيح","لوحة المفاتيح"],["أنا عاصمة سلطنة عُمان","مسقط"],["أنا وحدة قياس سرعة المعالج","الهرتز"],["أنا برنامج لكتابة النصوص وتنسيقها","معالج النصوص"],["أنا شبكة تربط حواسيب العالم","الإنترنت"]];
+  window._who=who;window._whoI=0;return panel(`<h2>🕵️ ${title}</h2><p class="hint">اقرأ التلميح وخمّن، ثم اكشف الإجابة.</p><div class="big" style="font-size:clamp(20px,3.6vw,32px)" id="whoOut">اضغط «تلميح جديد»</div><div style="text-align:center"><button class="btn" onclick="_whoI=pick(_who.length);document.getElementById('whoOut').textContent=_who[_whoI][0]">تلميح جديد</button><button class="btn alt" onclick="document.getElementById('whoOut').textContent=_who[_whoI][1];confetti()">اكشف الإجابة</button></div>`)}
+}
+function saveNames(){names=document.getElementById("namesBox").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ localStorage.setItem("ca_names",JSON.stringify(names));document.getElementById("namesMsg").textContent="حُفظ "+names.length+" اسمًا في هذا الجهاز ✅";confetti()}
+function demoNames(){names=Array.from({length:12},(_,i)=>"طالب تجريبي "+(i+1));localStorage.setItem("ca_names",JSON.stringify(names));openAct("settings","مركز إعداد الأنشطة")}
+const CH=["اشرح مصطلحًا من درس اليوم في ٣٠ ثانية","اذكر ثلاثة أمثلة من حياتك","ارسم الفكرة على السبورة","اسأل زميلك سؤالًا من الدرس","لخّص الدرس في جملة واحدة","مثّل المصطلح بدون كلام"];
+function doPick(withCh){const out=document.getElementById("pickOut");
+ if(!pool.length){out.textContent="انتهت القائمة 🎉 اخلط من جديد";confetti();return}
+ let spins=0;const iv=setInterval(()=>{out.textContent=names[pick(names.length)];if(++spins>14){clearInterval(iv);
+  const chosen=pool.splice(pick(pool.length),1)[0];
+  out.innerHTML="🎉 "+chosen+(withCh?`<div style="font-size:22px;color:#14e0c8;margin-top:12px">التحدي: ${CH[pick(CH.length)]}</div>`:"")+`<div style="font-size:16px;color:#c7d2fe;margin-top:10px">تبقّى ${pool.length} اسمًا</div>`;confetti()}},70)}
+let Q={list:[],i:0,score:0,streak:0,t0:0,tf:false,max:0};
+function quizPanel(title,tf){
+ panel(`<h2>❓ ${title}</h2><p class="hint">اختر الصف، والأسئلة من بنك المشروع الأصلي (٣٠ سؤالًا لكل صف). النقاط ومكافأة السرعة والسلسلة يحسبها Blood.</p>
+ <div class="row"><select id="grade">${Object.keys(BANK).map(g=>`<option>${g}</option>`).join("")}</select>
+ <button class="btn" onclick="startQuiz(${tf})">ابدأ المسابقة</button></div><div id="quizBox"></div>`)}
+function startQuiz(tf){const g=document.getElementById("grade").value;
+ Q={list:shuffle([...BANK[g]]).slice(0,10),i:0,score:0,streak:0,t0:Date.now(),tf,max:0};showQ()}
+function showQ(){const box=document.getElementById("quizBox");
+ if(Q.i>=Q.list.length){const pct=B.ca_grade_permille(Q.score,Math.max(Q.max,1))/10;
+  box.innerHTML=`<div class="big">انتهت المسابقة 🏆<br>${Q.score} نقطة (${pct.toFixed(0)}٪)</div>`;confetti();return}
+ const q=Q.list[Q.i];Q.t0=Date.now();
+ if(Q.tf){const truth=pick(2)===0;const shown=truth?q[1][q[2]]:q[1][(q[2]+1+pick(3))%4];Q.answer=truth?0:1;
+  box.innerHTML=`<p class="hint">السؤال ${Q.i+1} من ${Q.list.length} — النقاط ${Q.score} — سلسلة ${Q.streak} 🔥</p>
+  <div class="big" style="font-size:clamp(20px,3.8vw,32px)">${q[0]}<br><span style="color:#14e0c8">الإجابة: ${shown}</span></div>
+  <div class="opts"><div class="opt" onclick="answerQ(0,this)">✅ صح</div><div class="opt" onclick="answerQ(1,this)">❌ خطأ</div></div>`;return}
+ Q.answer=q[2];
+ box.innerHTML=`<p class="hint">السؤال ${Q.i+1} من ${Q.list.length} — النقاط ${Q.score} — سلسلة ${Q.streak} 🔥</p>
+ <div class="big" style="font-size:clamp(20px,3.8vw,32px)">${q[0]}</div>
+ <div class="opts">${q[1].map((o,i)=>`<div class="opt" onclick="answerQ(${i},this)">${"أبجد"[i]}. ${o}</div>`).join("")}</div>`}
+function answerQ(i,el){const left=Math.max(0,20-Math.floor((Date.now()-Q.t0)/1000));
+ const right=i===Q.answer;Q.streak=right?Q.streak+1:0;
+ const pts=B.ca_score(right?1:0,left,Q.streak);Q.score+=pts;Q.max+=B.ca_score(1,20,5);
+ el.classList.add(right?"right":"wrong");
+ if(right)confetti();
+ setTimeout(()=>{Q.i++;showQ()},950)}
+let L={turn:0,scores:[0,0]};
+function lettersPanel(title){L={turn:0,scores:[0,0]};
+ const letters="ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
+ panel(`<h2>🔤 ${title}</h2><p class="hint">فريقان يتناوبان اختيار حرف، والمعلم يطرح سؤالًا يبدأ به. اضغط الحرف بعد الإجابة الصحيحة لمنح النقاط (يحسبها Blood مع مكافأة السلسلة).</p>
+ <div class="scoreboard"><div class="team">الفريق الأول<b id="ls0">0</b></div><div class="team">الدور الآن<b id="lturn" style="font-size:22px">الفريق الأول</b></div><div class="team">الفريق الثاني<b id="ls1">0</b></div></div>
+ <div class="letters">${letters.map(c=>`<div class="letter" onclick="takeLetter(this)">${c}</div>`).join("")}</div>`)}
+function takeLetter(el){el.classList.add("done");L.scores[L.turn]+=B.ca_score(1,5,2);
+ document.getElementById("ls"+L.turn).textContent=L.scores[L.turn];
+ L.turn=1-L.turn;document.getElementById("lturn").textContent=L.turn?"الفريق الثاني":"الفريق الأول";confetti()}
+function timerPanel(title,bomb){
+ panel(`<h2>${bomb?"💣":"⏱️"} ${title}</h2><p class="hint">${bomb?"ابدأ القنبلة ومرّر السؤال بين الطلاب، من تنفجر عنده يخسر! الوقت العشوائي من Blood.":"مؤقت صفي واضح للسبورة، ومستوى الخطر يحسبه Blood."}</p>
+ <div class="${bomb?"bomb":"big"}" id="tFace">${bomb?"💣":"00:00"}</div>
+ <div class="big" id="tOut" style="padding:4px">جاهز</div><div class="bar"><i id="tBar"></i></div>
+ <div class="row"><select id="tSecs">${bomb?'<option value="0">وقت عشوائي مفاجئ</option>':""}<option>30</option><option selected>60</option><option>120</option><option>300</option></select>
+ <button class="btn" onclick="startTimer(${bomb})">ابدأ</button><button class="btn ghost" onclick="clearInterval(timerInt)">إيقاف</button></div>`)}
+function startTimer(bomb){clearInterval(timerInt);
+ let total=+document.getElementById("tSecs").value;if(!total)total=20+pick(41);
+ const end=Date.now()+total*1000;
+ timerInt=setInterval(()=>{const rem=Math.max(0,end-Date.now());
+  const s=Math.ceil(rem/1000);document.getElementById("tOut").textContent=
+   String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  document.getElementById("tBar").style.width=(B.ca_timer_permille(rem,total*1000)/10)+"%";
+  const lvl=B.ca_timer_level(rem,total*1000);const face=document.getElementById("tFace");
+  if(bomb){face.textContent=lvl===3?"💥":lvl===2?"🧨":"💣";face.classList.toggle("danger",lvl===2)}
+  if(rem<=0){clearInterval(timerInt);document.getElementById("tOut").textContent=bomb?"انفجرت القنبلة! 💥":"انتهى الوقت ⏰";confetti()}},100)}
+let V=[0,0,0,0];
+function votePanel(title){V=[0,0,0,0];
+ panel(`<h2>🗳️ ${title}</h2><p class="hint">اكتب الخيارات، وكل طالب يضغط خياره. النسب يحسبها Blood لحظيًا.</p>
+ <div class="row">${[0,1,2,3].map(i=>`<input id="vo${i}" value="${["أوافق","لا أوافق","أحتاج وقتًا","فكرة أخرى"][i]}">`).join("")}</div>
+ <div id="voteBox" style="margin-top:16px"></div>`);drawVotes()}
+function drawVotes(){const total=V.reduce((a,b)=>a+b,0);
+ document.getElementById("voteBox").innerHTML=V.map((v,i)=>{const label=document.getElementById("vo"+i).value;
+  const pct=B.ca_vote_permille(v,total)/10;
+  return `<div class="row" style="align-items:center"><button class="btn alt" onclick="V[${i}]++;drawVotes()">${label}</button><div><div class="bar"><i style="width:${pct}%"></i></div></div><b>${v} (${pct.toFixed(0)}٪)</b></div>`}).join("")+
+  `<p class="hint">مجموع الأصوات: ${total}</p>`}
+let R=[0,0];
+function racePanel(title){R=[0,0];
+ panel(`<h2>🏁 ${title}</h2><p class="hint">كل إجابة صحيحة تقدّم الفريق خطوات يحددها Blood (نرد + مكافأة). أول فريق يصل ١٠٠ يفوز.</p>
+ <div id="raceBox"></div><div style="text-align:center">
+ <button class="btn" onclick="raceStep(0)">إجابة صحيحة: الفريق الأول</button>
+ <button class="btn alt" onclick="raceStep(1)">إجابة صحيحة: الفريق الثاني</button></div>`);drawRace()}
+function drawRace(){document.getElementById("raceBox").innerHTML=R.map((v,i)=>
+ `<div class="team" style="margin:10px 0;text-align:right">🏎️ الفريق ${i?"الثاني":"الأول"} — ${v}٪<div class="bar"><i style="width:${v}%"></i></div></div>`).join("")}
+function raceStep(i){R[i]=Math.min(100,R[i]+B.ca_dice(rnd())+4);drawRace();
+ if(R[i]>=100){confetti();document.getElementById("raceBox").innerHTML+=`<div class="big">🏆 فاز الفريق ${i?"الثاني":"الأول"}!</div>`}}
+const CITIES=["البداية 🏁","مسقط","السيب","مطرح","نزوى","صحار","صلالة","عبري","الرستاق","صور","إبراء","خصب","البريمي","بهلاء","الحمراء","مصيرة","الدقم","شناص","لوى","السويق","بركاء","نخل","وادي المعاول","الفوز 🏆"];
+let M={pos:0,coins:1500};
+function monopolyPanel(title){M={pos:0,coins:1500};
+ panel(`<h2>🇴🇲 ${title}</h2><p class="hint">جولة في مدن عُمان: النرد والحركة من Blood، وكل مدينة تمنح أو تأخذ عملات.</p>
+ <div class="dice" id="diceFace">🎲</div><div class="big" id="monoOut" style="font-size:26px;padding:6px">عملاتك: 1500 🪙</div>
+ <div class="board" id="monoBoard"></div>
+ <div style="text-align:center"><button class="btn" onclick="rollMono()">ارمِ النرد</button></div>`);drawMono()}
+function drawMono(){document.getElementById("monoBoard").innerHTML=CITIES.map((c,i)=>
+ `<div class="cell ${i===M.pos?"here":""}">${c}${i===M.pos?'<span class="pawn">♟️</span>':""}</div>`).join("")}
+function rollMono(){const roll=B.ca_dice(rnd());
+ document.getElementById("diceFace").textContent="⚀⚁⚂⚃⚄⚅"[roll-1];
+ M.pos=B.ca_move(M.pos,roll,CITIES.length);
+ const gain=(B.ca_hash(rnd())%9-3)*50;M.coins+=gain;
+ document.getElementById("monoOut").textContent=`رميت ${roll} ووصلت ${CITIES[M.pos]} — ${gain>=0?"ربحت":"دفعت"} ${Math.abs(gain)} 🪙 — عملاتك: ${M.coins}`;
+ drawMono();if(M.pos===CITIES.length-1)confetti()}
+// خلفية جسيمات وموجات بمحرك Blood
+function bgLoop(){const cv=document.getElementById("bg"),ctx=cv.getContext("2d");
+ let W,H;const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};resize();addEventListener("resize",resize);
+ const P=Array.from({length:110},(_,i)=>{const h=B.ca_hash(i*7919+13);
+  return{x:(h%1000)/1000,y:((h>>10)%1000)/1000,r:1+(h%3),s:.0004+(h%7)*.00012,c:["#f5c451","#14e0c8","#8b5cf6","#fb7185"][h%4]}});
+ let t=0;(function frame(){t+=.016;ctx.clearRect(0,0,W,H);
+  for(let k=0;k<3;k++){ctx.beginPath();ctx.strokeStyle=["rgba(20,224,200,.16)","rgba(139,92,246,.16)","rgba(245,196,81,.13)"][k];ctx.lineWidth=2;
+   for(let x=0;x<=W;x+=14){const y=H*(.72+k*.09)+B.ca_wave(x*.008+k*2,t*(1+k*.4))*46;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+  for(const p of P){p.y-=p.s;if(p.y<0)p.y=1;const x=p.x*W+B.ca_wave(p.y*7,t)*22;
+   ctx.beginPath();ctx.arc(x,p.y*H,p.r,0,7);ctx.fillStyle=p.c;ctx.globalAlpha=.75;ctx.fill();ctx.globalAlpha=1}
+  requestAnimationFrame(frame)})()}
+const wasmBytes=Uint8Array.from(atob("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"),c=>c.charCodeAt(0));
+WebAssembly.instantiate(wasmBytes,{}).then(({instance})=>{B=instance.exports;
+ document.getElementById("stWasm").textContent=(wasmBytes.length/1024).toFixed(1)+"KB";bgLoop()})
+ .catch(()=>{document.getElementById("wasmErr").style.display="block"});
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+namespace classact_blood
+
+// برنامج الأنشطة الصفية التفاعلية — نسخة Blood
+// كل منطق الأنشطة هنا: القرعة، الخلط، النقاط، المؤقت، التصويت، النرد،
+// ومؤثرات الخلفية. الجافاسكربت في الصفحة يرسم فقط.
+
+@export("ca_rng")
+@overflow(wrap)
+pub fn ca_rng(state: u32) -> u32 {
+    // xorshift32 — مولّد عشوائي حقيقي للقرعة واختيار الأسماء
+    let x: u32 = if state == 0 { 2463534242 } else { state }
+    x = x ^ (x << 13)
+    x = x ^ (x >> 17)
+    x = x ^ (x << 5)
+    x
+}
+
+@export("ca_pick")
+pub fn ca_pick(seed: u32, n: u32) -> u32 {
+    if n == 0 { return 0 }
+    ca_rng(seed) % n
+}
+
+@export("ca_shuffle_key")
+@overflow(wrap)
+pub fn ca_shuffle_key(seed: u32, i: u32) -> u32 {
+    // مفتاح خلط لكل عنصر: ترتيب البطاقات/الأسئلة يأتي من Blood
+    ca_rng(seed ^ (i * 2654435761 + 1013904223))
+}
+
+@export("ca_streak_bonus")
+pub fn ca_streak_bonus(streak: u32) -> u32 {
+    if streak >= 5 { return 50 }
+    if streak >= 3 { return 25 }
+    if streak >= 2 { return 10 }
+    0
+}
+
+@export("ca_score")
+pub fn ca_score(correct: u32, seconds_left: u32, streak: u32) -> u32 {
+    // نقاط الإجابة: أساس + مكافأة سرعة + مكافأة سلسلة
+    if correct == 0 { return 0 }
+    100 + seconds_left * 5 + ca_streak_bonus(streak)
+}
+
+@export("ca_timer_permille")
+pub fn ca_timer_permille(remaining_ms: u32, total_ms: u32) -> u32 {
+    if total_ms == 0 { return 0 }
+    if remaining_ms >= total_ms { return 1000 }
+    remaining_ms * 1000 / total_ms
+}
+
+@export("ca_timer_level")
+pub fn ca_timer_level(remaining_ms: u32, total_ms: u32) -> u32 {
+    // 0 آمن، 1 تنبيه، 2 خطر، 3 انتهى — للقنبلة المؤقتة والمؤقت الصفي
+    if remaining_ms == 0 { return 3 }
+    let p = ca_timer_permille(remaining_ms, total_ms)
+    if p <= 150 { return 2 }
+    if p <= 400 { return 1 }
+    0
+}
+
+@export("ca_vote_permille")
+pub fn ca_vote_permille(votes: u32, total: u32) -> u32 {
+    if total == 0 { return 0 }
+    votes * 1000 / total
+}
+
+@export("ca_dice")
+pub fn ca_dice(seed: u32) -> u32 {
+    ca_rng(seed) % 6 + 1
+}
+
+@export("ca_move")
+pub fn ca_move(pos: u32, roll: u32, board: u32) -> u32 {
+    if board == 0 { return 0 }
+    (pos + roll) % board
+}
+
+@export("ca_grade_permille")
+pub fn ca_grade_permille(score: u32, max_score: u32) -> u32 {
+    if max_score == 0 { return 0 }
+    if score >= max_score { return 1000 }
+    score * 1000 / max_score
+}
+
+@export("ca_hash")
+@overflow(wrap)
+pub fn ca_hash(seed: u32) -> u32 {
+    let h: u32 = seed
+    h = h ^ (h >> 16)
+    h = h * 2246822519
+    h = h ^ (h >> 13)
+    h = h * 3266489917
+    h = h ^ (h >> 16)
+    h
+}
+
+@export("ca_wave")
+pub fn ca_wave(x: f64, t: f64) -> f64 {
+    let v = x + t
+    let w = v - (v / 6.283185307179586).to_i64().to_f64() * 6.283185307179586
+    let s = if w > 3.141592653589793 { w - 6.283185307179586 } else { w }
+    s - s * s * s / 6.0 + s * s * s * s * s / 120.0
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("الأنشطة الصفية — Blood\n")?
+}
+
+test "class activities logic" {
+    assert ca_pick(42, 1) == 0
+    assert ca_score(1, 10, 0) == 150
+    assert ca_score(0, 10, 5) == 0
+    assert ca_score(1, 0, 5) == 150
+    assert ca_timer_level(0, 60000) == 3
+    assert ca_timer_level(60000, 60000) == 0
+    assert ca_timer_permille(30000, 60000) == 500
+    assert ca_vote_permille(1, 4) == 250
+    assert ca_move(22, 5, 24) == 3
+    assert ca_dice(7) >= 1
+    assert ca_dice(7) <= 6
+    assert ca_grade_permille(50, 100) == 500
+}

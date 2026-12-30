@@ -1,0 +1,6 @@
+Package {
+    name: "classact_blood"
+    version: "1.0.0"
+    entry: "classact_blood.main"
+    ffi: Ffi { symbols: ["ca_rng", "ca_pick", "ca_shuffle_key", "ca_score", "ca_timer_permille", "ca_timer_level", "ca_vote_permille", "ca_dice", "ca_move", "ca_hash", "ca_wave", "ca_grade_permille", "ca_streak_bonus"] }
+}
