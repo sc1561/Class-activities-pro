@@ -101,7 +101,7 @@ table{width:100%;border-collapse:collapse;font-size:17px}
 th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}
 th{background:#f0e9ff;color:var(--purple)}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;max-height:330px;overflow:auto}
-.name{border:2px solid #eee;border-radius:12px;padding:10px;cursor:pointer;font-weight:700;background:#fff;color:#333;font-family:inherit;text-align:right;width:100%}
+.names{position:relative;z-index:2}.name{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;border:2px solid #eee;border-radius:12px;padding:10px;cursor:pointer;font-weight:700;background:#fff;color:#333;font-family:inherit;text-align:right;width:100%}
 .name.absent{opacity:.4;text-decoration:line-through;background:#ffe9ec}
 .modal{position:fixed;inset:0;background:rgba(10,4,35,.8);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px}
 .modal.open{display:flex}
@@ -252,7 +252,7 @@ th{background:#f0e9ff;color:var(--purple)}
  .btn{padding:13px 16px;font-size:17px;min-height:54px}
  .btn.big{font-size:19px;padding:15px 18px}
  .actionbar{bottom:calc(8px + env(safe-area-inset-bottom));padding:8px;gap:8px}
- #muteBtn{width:48px;height:48px;font-size:22px;bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:10px;opacity:.92}
+ #muteBtn{width:44px;height:44px;font-size:20px;bottom:auto;top:calc(8px + env(safe-area-inset-top));inset-inline-end:8px;opacity:.92}
  .names{grid-template-columns:1fr 1fr;gap:8px;max-height:none;overflow:visible}
  .name{min-height:54px;padding:10px 9px;font-size:14.5px;line-height:1.45;display:flex;align-items:center}
  .pin{font-size:56px;letter-spacing:5px;padding:14px;border-radius:20px}
@@ -2020,12 +2020,26 @@ function wizardScreen(step){
  document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.qTime=Number(b.dataset.qt)}));
  document.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.teamCount=Number(b.dataset.tc)}));
  const nb=$("namesBox");
- if(nb){nb.innerHTML=STUDENTS[cfg.section].map(n=>`<button class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</button>`).join("");
-   nb.querySelectorAll(".name").forEach(el=>el.onclick=()=>{const n=el.dataset.n;
+ if(nb){nb.innerHTML=STUDENTS[cfg.section].map(n=>`<button type="button" class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}" aria-pressed="${absent.has(n)}"><span>${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</span></button>`).join("");
+   /* تبديل الغياب عند رفع الإصبع مباشرة: متصفحات الهاتف الداخلية قد تلغي click
+      بعد لمسة على قائمة طويلة قابلة للتمرير، فلا نعتمد على click وحده */
+   let tapStart=null,lastToggle=0;
+   const toggleAbsent=el=>{const now=Date.now();if(now-lastToggle<250)return;lastToggle=now;
+     const n=el.dataset.n;
      absent.has(n)?absent.delete(n):absent.add(n);SFX.click();
      el.classList.toggle("absent",absent.has(n));
-     el.textContent=(absent.has(n)?"🚫 ":"✅ ")+n;
-     const pc=$("presentCount");if(pc)pc.textContent=STUDENTS[cfg.section].length-absent.size})}
+     el.setAttribute("aria-pressed",absent.has(n));
+     el.innerHTML="<span>"+(absent.has(n)?"🚫 ":"✅ ")+esc(n)+"</span>";
+     const pc=$("presentCount");if(pc)pc.textContent=STUDENTS[cfg.section].length-absent.size};
+   nb.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(".name");
+     tapStart=el?{el,x:e.clientX||0,y:e.clientY||0,t:Date.now()}:null});
+   nb.addEventListener("pointerup",e=>{const el=e.target.closest&&e.target.closest(".name");
+     if(!el||!tapStart||tapStart.el!==el)return;
+     const moved=Math.hypot((e.clientX||0)-tapStart.x,(e.clientY||0)-tapStart.y),dt=Date.now()-tapStart.t;
+     tapStart=null;
+     if(moved<14&&dt<800)toggleAbsent(el)});
+   nb.addEventListener("pointercancel",()=>{tapStart=null});
+   nb.querySelectorAll(".name").forEach(el=>el.onclick=()=>toggleAbsent(el))}
  const wizMsg=(t,ok)=>{const el=$("wizMsg");if(!el)return;el.classList.remove("hidden");el.textContent=t;
    el.style.background=ok?"#dcfce7":"#ffe9ec";el.style.borderColor=ok?"#86efac":"#fda4af"};
  const wizImport=text=>{try{const parsed=Core.parseQuestions(text);window.__imported=parsed;cfg.qSource="imported";
