@@ -2089,7 +2089,7 @@ function wizardScreen(step){
   body=ask("📚","ما المادة؟","اضغط المادة فقط، وسأنتقل بك فورًا للسؤال التالي.")
   +`<div class="bigchoices">${SUBJECTS.map(([n,ic])=>`<button class="optcard ${n===cfg.subject?"sel":""}" data-sub="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b></button>`).join("")}</div>`;
  }else if(key==="lesson"){
-  body=ask("📖","ما اسم الدرس؟","اختياري — سأضعه في برومبت الذكاء الاصطناعي. اكتبه ثم اضغط التالي، أو تخطَّه.")
+  body=ask("📖","ما اسم الدرس؟","اختياري — سأضعه في برومبت الذكاء الاصطناعي. اكتبه ثم اضغط التالي، أو اضغط اختصارًا أسفله فيملأ الاسم ويتقدم بك فورًا.")
   +`<input type="text" class="lessonin" id="lessonIn" placeholder="مثال: الشبكات والإنترنت" value="${esc(cfg.lesson)}" enterkeyhint="next" inputmode="text" autocomplete="off" autocorrect="off">
   <div class="choices">${["مراجعة عامة","درس اليوم","تحضير للاختبار"].map(t=>`<button class="choice" data-lessonchip="${t}">${t}</button>`).join("")}</div>`;
  }else if(key==="source"){
@@ -2162,7 +2162,22 @@ function wizardScreen(step){
  const li=$("lessonIn");
  if(li){li.oninput=()=>{cfg.lesson=li.value};
    li.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();SFX.select();wizardScreen(wizStep+1)}}}
- document.querySelectorAll("[data-lessonchip]").forEach(b=>b.onclick=()=>{cfg.lesson=b.dataset.lessonchip;SFX.select();wizardScreen(wizStep+1)});
+ /* اختصارات الدرس عند رفع الإصبع مباشرة مثل الغياب: click وحده قد يُلغى
+    في متصفح الهاتف الداخلي. اللمس يملأ الحقل أمام المعلم ثم يتقدم */
+ let chipDone=false;
+ const useChip=b=>{if(chipDone)return;chipDone=true;
+   cfg.lesson=b.dataset.lessonchip;
+   document.querySelectorAll("[data-lessonchip]").forEach(x=>x.classList.toggle("sel",x===b));
+   const inp=$("lessonIn");if(inp)inp.value=cfg.lesson;
+   SFX.select();setTimeout(()=>wizardScreen(wizStep+1),450)};
+ document.querySelectorAll("[data-lessonchip]").forEach(b=>{
+   let tap=null;
+   b.addEventListener("pointerdown",e=>{tap={x:e.clientX||0,y:e.clientY||0,t:Date.now()}});
+   b.addEventListener("pointerup",e=>{if(!tap)return;
+     const moved=Math.hypot((e.clientX||0)-tap.x,(e.clientY||0)-tap.y),dt=Date.now()-tap.t;tap=null;
+     if(moved<14&&dt<800)useChip(b)});
+   b.addEventListener("pointercancel",()=>{tap=null});
+   b.onclick=()=>useChip(b)});
  document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.qSource=b.dataset.src}));
  document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>pick(b,()=>{cfg.difficulty=b.dataset.diff}));
  document.querySelectorAll("[data-qt2]").forEach(b=>b.onclick=()=>{const t=b.dataset.qt2;
