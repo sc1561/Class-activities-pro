@@ -212,6 +212,7 @@ th{background:#f0e9ff;color:var(--purple)}
 .pstep .pnum{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;box-shadow:0 5px 14px rgba(124,58,237,.4)}
 .pstep .oic{flex:0 0 auto;font-size:27px}
 .pstep small{display:block;color:#6b5b95;font-weight:700;font-size:14px}
+.copybig.copied{background:linear-gradient(135deg,#22c55e,#15803d)!important;box-shadow:0 12px 28px rgba(34,197,94,.5)}
 .copybig{width:100%;font-size:21px!important;padding:17px!important;border-radius:17px!important;background:linear-gradient(135deg,#2563eb,#7c3aed)!important;box-shadow:0 12px 28px rgba(37,99,235,.45)}
 .promptlabel{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#3c2a63;margin:16px 0 7px;font-size:16.5px}
 .promptlabel small{color:#8a7bb8;font-weight:700}
@@ -797,6 +798,32 @@ document.addEventListener("pointerdown",e=>{
  el.classList.remove("pressed");void el.offsetWidth;el.classList.add("pressed");
  if(el.id!=="muteBtn"&&!el.classList.contains("optcard")&&!el.classList.contains("mode"))SFX.click();
 },{passive:true});
+/* كل الأزرار تستجيب عند رفع الإصبع: بعض متصفحات الهاتف الداخلية
+   تلغي click بعد اللمسة فتبدو الأزرار ميتة. نولّد click عند touchend
+   (لمسة قصيرة دون سحب تمرير) ونبتلع click الحقيقي اللاحق على نفس
+   العنصر حتى لا يتكرر الفعل. */
+(function(){
+ let ts=null;const swallowed=new WeakMap();
+ document.addEventListener("touchstart",e=>{
+  const t=e.changedTouches&&e.changedTouches[0];
+  ts=t?{x:t.clientX,y:t.clientY,t:Date.now()}:null},{passive:true,capture:true});
+ document.addEventListener("touchend",e=>{
+  const el=e.target&&e.target.closest&&e.target.closest("button");
+  if(!el||el.disabled||el.hasAttribute("ontouchend"))return;
+  const t=e.changedTouches&&e.changedTouches[0];
+  if(!ts||!t)return;
+  const moved=Math.hypot(t.clientX-ts.x,t.clientY-ts.y),dt=Date.now()-ts.t;ts=null;
+  if(moved>=14||dt>=800)return;
+  swallowed.set(el,Date.now());
+  try{el.click()}catch(x){}
+ },{passive:true,capture:true});
+ document.addEventListener("click",e=>{
+  const el=e.target&&e.target.closest&&e.target.closest("button");
+  if(!el)return;
+  const when=swallowed.get(el);
+  if(when&&Date.now()-when<800&&e.isTrusted){e.stopPropagation();e.preventDefault();swallowed.delete(el)}
+ },true);
+})();
 function syncMute(){document.getElementById("muteBtn").textContent=Sound.muted?"🔇":"🔊"}
 document.getElementById("muteBtn").onclick=()=>{Sound.toggle();syncMute();if(!Sound.muted)SFX.click()};
 syncMute();
@@ -1740,6 +1767,23 @@ const $=id=>document.getElementById(id);
    لا ندّعي النجاح إلا إذا نجحت طريقة فعلًا. */
 async function copyTextRobust(text,previewEl){
  text=String(text==null?"":text);
+ /* الأهم: النسخ المتزامن أولًا داخل لمسة المستخدم نفسها.
+    execCommand لا يعمل إلا أثناء تفعيل المستخدم؛ أي await قبله
+    (مثل محاولة clipboard API أولًا) يُنهي التفعيل فيفشل النسخ
+    في متصفحات الهاتف الداخلية. لذلك لا await قبل هذه الخطوة. */
+ try{
+  let ta=null,temp=false;
+  if(previewEl&&previewEl.tagName==="TEXTAREA"){ta=previewEl}
+  else{ta=document.createElement("textarea");temp=true;ta.value=text;ta.setAttribute("readonly","");
+   ta.style.cssText="position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;box-shadow:none;background:transparent;font-size:16px;opacity:.01;z-index:9999";
+   document.body.appendChild(ta)}
+  ta.focus({preventScroll:true});ta.select();
+  try{ta.setSelectionRange(0,ta.value.length)}catch(e){}
+  let done=false;
+  try{done=document.execCommand("copy")===true}catch(e){done=false}
+  if(temp)ta.remove();
+  if(done)return {ok:true,method:"execCommand"};
+ }catch(e){}
  if(navigator.clipboard&&navigator.clipboard.writeText){
   try{
    await Promise.race([navigator.clipboard.writeText(text),
@@ -1747,18 +1791,6 @@ async function copyTextRobust(text,previewEl){
    return {ok:true,method:"clipboard"};
   }catch(e){}
  }
- try{
-  const ta=document.createElement("textarea");
-  ta.value=text;ta.setAttribute("readonly","");
-  ta.style.cssText="position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;box-shadow:none;background:transparent;font-size:16px;opacity:.01;z-index:9999";
-  document.body.appendChild(ta);
-  ta.focus({preventScroll:true});ta.select();
-  try{ta.setSelectionRange(0,text.length)}catch(e){}
-  let done=false;
-  try{done=document.execCommand("copy")===true}catch(e){done=false}
-  ta.remove();
-  if(done)return {ok:true,method:"execCommand"};
- }catch(e){}
  if(previewEl){
   try{
    previewEl.focus({preventScroll:false});
@@ -1799,10 +1831,11 @@ async function copyPromptTap(btn){
  let r={ok:false};
  try{r=await copyTextRobust(txt,document.getElementById("wizPrompt"))}catch(e){}
  if(btn){btn.style.filter="";
-  btn.textContent=r.ok?"✅ تم النسخ! الصقه في نموذج الذكاء":"👆 اضغط «فتح للنسخ اليدوي» أو «تنزيل البرومبت» أسفله";
-  setTimeout(()=>{if(btn.isConnected)btn.textContent="📋 نسخ البرومبت الآن"},5000)}
- if(r.ok){wizMsgNow("📋 نُسخ البرومبت. الصقه في أحد نماذج الذكاء الاصطناعي وأرفق صور صفحات الكتاب، ثم ارجع بالنتيجة نصًّا أو ملفًا.",true);try{SFX.select()}catch(e){}}
- else{wizMsgNow("⚠️ متصفحك حظر النسخ التلقائي. استخدم أحد الزرين أسفل زر النسخ: «فتح البرومبت للنسخ اليدوي» أو «تنزيل البرومبت كملف نصي».",false);try{SFX.wrong()}catch(e){}}
+  if(r.ok){btn.textContent="✅ تم النسخ";btn.classList.add("copied");btn.style.color="#fff"}
+  else{btn.textContent="❌ لم يتم النسخ — اضغط مطوّلًا على نص البرومبت واختر نسخ"}
+  setTimeout(()=>{if(btn.isConnected){btn.textContent="📋 نسخ البرومبت الآن";btn.classList.remove("copied");btn.style.color=""}},6000)}
+ if(r.ok){wizMsgNow("✅ تم النسخ! البرومبت الآن في الحافظة — الصقه في أحد نماذج الذكاء الاصطناعي وأرفق صور صفحات الكتاب، ثم ارجع بالنتيجة نصًّا أو ملفًا.",true);try{SFX.right()}catch(e){}}
+ else{wizMsgNow("⚠️ متصفحك حظر النسخ التلقائي، فحدّدتُ نص البرومبت كاملًا أسفله: اضغط عليه مطوّلًا واختر «نسخ».",false);try{SFX.wrong()}catch(e){}}
  return false;
 }
 function downloadPromptTap(btn){
@@ -2239,11 +2272,7 @@ function wizardScreen(step){
     <div class="pstep"><span class="pnum">٣</span><span class="oic">📥</span><span>ارجع هنا بالنتيجة<small>الصق النص أو ارفع ملف الأسئلة</small></span></div>
    </div>
    <button type="button" class="btn big copybig" id="wizCopy" onclick="return copyPromptTap(this)" ontouchend="return copyPromptTap(this)">📋 نسخ البرومبت الآن</button>
-   <div class="importstack">
-    <button type="button" class="btn big gold" id="wizOpenManual" onclick="return openPromptManual()" ontouchend="return openPromptManual()">👁️ فتح البرومبت للنسخ اليدوي</button>
-    <button type="button" class="btn big blue" id="wizDownloadPrompt" onclick="return downloadPromptTap(this)" ontouchend="return downloadPromptTap(this)">⬇️ تنزيل البرومبت كملف نصي</button>
-   </div>
-   <p class="qsub" style="text-align:center;opacity:.75">إصدار النسخ ٢ — إن لم ترَ هذا السطر فصفحتك مخزنة قديمة، أعد فتح الرابط</p>
+   <p class="qsub" style="text-align:center;opacity:.75">إصدار النسخ ٣ — إن لم ترَ هذا السطر فصفحتك مخزنة قديمة، أعد فتح الرابط</p>
    <div class="promptlabel"><span>👀 معاينة البرومبت</span><small>يطلب نتيجتين: نصًّا وملفًا</small></div>
    <textarea id="wizPrompt" readonly aria-label="نص البرومبت">${esc(buildPrompt())}</textarea>
    <div class="promptlabel"><span>📥 النتيجة الأولى: الصق النص هنا</span></div>
