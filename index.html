@@ -176,6 +176,25 @@ th{background:#f0e9ff;color:var(--purple)}
 .choice small{display:block;font-weight:700;color:#666;font-size:14px}
 .choice:hover{transform:translateY(-3px)}
 .choice.sel{border-color:var(--gold);background:#fff8db;transform:scale(1.04);box-shadow:0 12px 26px rgba(70,23,143,.3)}
+
+.bigchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:16px 0}
+.optcard{position:relative;border:3px solid #e5e0ff;background:linear-gradient(165deg,#fff,#faf8ff);border-radius:22px;padding:20px 12px 16px;font-family:inherit;cursor:pointer;transition:.18s;text-align:center;color:var(--ink)}
+.optcard .oic{display:block;font-size:52px;line-height:1.15;margin-bottom:8px;animation:floaty 3.4s ease-in-out infinite}
+.optcard b{font-size:19px;display:block;line-height:1.5}
+.optcard small{display:block;color:#666;font-weight:700;font-size:14px;margin-top:4px;line-height:1.6}
+.optcard:hover{transform:translateY(-4px) scale(1.02)}
+.optcard.sel{border-color:var(--gold);background:linear-gradient(165deg,#fff8db,#fff3c4);box-shadow:0 14px 30px rgba(70,23,143,.32);transform:scale(1.04)}
+.optcard.sel::after{content:"✅";position:absolute;top:8px;inset-inline-end:10px;font-size:22px}
+.qtitle{font-size:29px;font-weight:900;color:var(--purple);text-align:center;line-height:1.6;margin:8px 0 2px}
+.qsub{text-align:center;color:#666;font-weight:700;line-height:1.8}
+.dots{display:flex;gap:7px;justify-content:center;margin:10px 0}
+.dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.7)}
+.dots i.on{background:var(--gold);transform:scale(1.35)}
+.dots i.done{background:#22c55e}
+.lessonin{width:100%;font-size:20px;padding:15px;border:3px solid #e5e0ff;border-radius:16px;font-family:inherit;font-weight:800;text-align:center}
+.promptsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:14px 0}
+.pstep{background:#faf8ff;border:2px solid #e5e0ff;border-radius:17px;padding:14px;line-height:1.75;font-weight:800;color:#3c2a63}
+.pstep .oic{font-size:34px;display:block}
 .wizprog{height:16px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:8px 0 4px}
 .wizprog>i{display:block;height:100%;background:linear-gradient(90deg,#00c2ff,#ffc700,#ff5c8a);border-radius:99px;transition:width .5s cubic-bezier(.2,1.2,.4,1)}
 .sumrow{display:flex;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid #eee;font-size:18px;font-weight:800;color:#444}
@@ -230,7 +249,10 @@ const Core={
  makeTeams(names,count,seed,engine){const sh=Core.shuffle(names.slice(),seed,engine);const t=Array.from({length:count},()=>[]);
    sh.forEach((n,i)=>t[i%count].push(n));return t},
  parseQuestions(text){
-   let data;try{data=JSON.parse(text)}catch(e){throw new Error("النص ليس JSON صالحًا")}
+   let data;const raw=String(text||"").replace(/```(?:json)?/gi,"").trim();
+   try{data=JSON.parse(raw)}catch(e){const a=raw.indexOf("{"),b=raw.lastIndexOf("}");
+     if(a<0||b<=a)throw new Error("النص ليس JSON صالحًا");
+     try{data=JSON.parse(raw.slice(a,b+1))}catch(e2){throw new Error("النص ليس JSON صالحًا")}}
    let qs=data.questions||data.items||data;
    if(!Array.isArray(qs))throw new Error("لا توجد قائمة أسئلة");
    const out=[];
@@ -1348,7 +1370,7 @@ const PREVIEW={
  cloud:{goal:"سحابة كلمات حية وتصويت صفّي فوري.",how:["اكتب كلمات الطلاب فتكبر في السحابة بالتكرار.","ثم تصويت بأشرطة ونسب متحركة.","مثالي لبداية درس أو قياس رأي."],teacher:"اجمع كلمات الصف بصوت عالٍ وأدخلها تباعًا.",win:"لا فائز واحد؛ النتيجة صورة حيّة لأفكار الصف."},
  memory:{goal:"بطاقات ذاكرة مقلوبة وترتيب حروف.",how:["اقلب بطاقتين وابحث عن زوج سؤال وإجابته.","ثم رتّب حروف الكلمة الصحيحة.","يقوّي الذاكرة والتهجئة معًا."],teacher:"دع طالبًا يختار البطاقة التالية كل مرة.",win:"يفوز من يجمع الأزواج ويرتّب الكلمة أسرع."},
  flash:{goal:"بطاقات إتقان تنقلب، وفرز ما أُتقن عمّا يحتاج مراجعة.",how:["تظهر بطاقة سؤال، اضغطها فتنقلب للإجابة.","صنّفها: أتقنّاها أو تحتاج مراجعة.","في النهاية قائمة واضحة بما يحتاج إعادة."],teacher:"اسأل الصف قبل قلب البطاقة، ثم صوّتوا على التصنيف.",win:"الهدف قائمة مراجعة دقيقة لدرس اليوم."}};
-let cfg={section:Object.keys(STUDENTS)[0],teamCount:4,qCount:10,qTime:20,qSource:"bank"};
+let cfg={section:Object.keys(STUDENTS)[0],teamCount:4,qCount:10,qTime:20,qSource:"ai",subject:"تقنية المعلومات",lesson:"",difficulty:"متدرجة",qtypes:["اختيار من متعدد"]};
 let wizStep=0,inWizard=false;
 function flowBar(stage){
  const st=["١ اختر النشاط","٢ عاين وتدرّب","٣ إعداد ذكي","٤ العب"];
@@ -1404,12 +1426,49 @@ function previewScreen(){
    ok?SFX.right():SFX.wrong();
  });
 }
+
+const SUBJECTS=[["تقنية المعلومات","💻"],["الرياضيات","➗"],["اللغة العربية","📖"],["العلوم","🔬"],["اللغة الإنجليزية","🌍"],["التربية الإسلامية","🕌"],["الدراسات الاجتماعية","🗺️"],["مادة أخرى","✏️"]];
+const DIFFS=[["سهلة","🌱","تذكّر وفهم مباشر — بداية لطيفة"],["متوسطة","⚖️","فهم وتطبيق متوازن"],["متدرجة","📈","من السهل إلى الأصعب ⭐ أنصح بها"],["تحدٍّ عالٍ","🔥","تحليل ومسائل ذكية للمتفوقين"]];
+const QTYPES=[["اختيار من متعدد","🔤"],["صحيح / خطأ","✔️"],["إكمال الفراغ","✍️"],["مطابقة","🧩"],["مسائل تطبيقية","🧠"]];
 function wizardSteps(){
  const quiz=QUIZ_MODES.includes(selMode);
- const steps=["section","source","pace"];
+ const steps=["section","subject","source"];
+ if(cfg.qSource==="ai")steps.push("difficulty","qtypes");
+ steps.push("pace");
  if(quiz)steps.push("teams");
- steps.push("attendance","summary");
+ steps.push("attendance");
+ if(cfg.qSource==="ai")steps.push("prompt");
+ steps.push("summary");
  return steps;
+}
+function buildPrompt(){
+ const m=MODES.find(x=>x.id===selMode);
+ const lesson=cfg.lesson.trim()||"الدرس الذي سأرفق صفحاته";
+ return `أنت خبير تربوي مبدع في صناعة المسابقات الصفية التفاعلية.
+
+معلومات المسابقة:
+- النشاط: ${m.name} (${m.desc})
+- الصف / الشعبة: ${cfg.section}
+- المادة: ${cfg.subject}
+- الدرس: ${lesson}
+- عدد الأسئلة المطلوب: ${cfg.qCount} سؤالًا بالضبط
+- مستوى الصعوبة: ${cfg.difficulty}
+- أنواع الأسئلة: ${cfg.qtypes.join("، ")}
+- وقت كل سؤال في اللعبة: ${cfg.qTime} ثانية (اجعل السؤال قصيرًا يُقرأ ويُجاب في هذا الوقت)
+
+المهمة:
+سأرفق صور صفحات من كتابي المدرسي (أو ملف الدرس). اصنع الأسئلة من محتوى الصفحات المرفقة فقط، ولا تضف معلومات من خارجها.
+- لكل سؤال 4 خيارات بالضبط، وإجابة صحيحة واحدة فقط، وخيارات خاطئة معقولة وقريبة من الصحيحة.
+- حوّل أنواع الأسئلة المطلوبة كلها إلى صيغة اختيار من متعدد بأربعة خيارات (مثال صحيح/خطأ: اجعل الخيارات: صحيح، خطأ، وخيارين قريبين).
+- رتّب الأسئلة حسب مستوى الصعوبة المطلوب، ونوّع مستويات بلوم: تذكّر، فهم، تطبيق، تحليل.
+- اكتب في حقل why شرحًا قصيرًا لسبب صحة الإجابة يتعلم منه الطالب.
+- اجعل عنوان النتيجة title هو اسم الدرس.
+
+أريد منك نتيجتين لنفس الأسئلة بالضبط:
+النتيجة الأولى (نص للنسخ واللصق): أعطني JSON فقط بهذا الشكل بالضبط، دون أي نص قبله أو بعده، حتى ألصقه مباشرة في منصة مسابقاتي:
+{"title":"${lesson}","questions":[{"q":"نص السؤال؟","options":["خيار1","خيار2","خيار3","خيار4"],"answer":0,"why":"شرح الإجابة"}]}
+حيث answer رقم الخيار الصحيح بدءًا من 0.
+النتيجة الثانية (ملف للرفع): نفس JSON بالضبط في ملف اسمه musabaqati-questions.json أرفقه لي كملف قابل للتنزيل إن استطعت إنشاء الملفات، حتى أرفعه في منصة مسابقاتي. وإن لم تستطع إرفاق ملف، اكتب JSON نفسه داخل كتلة كود وقل لي: احفظه باسم musabaqati-questions.json ثم ارفعه.`;
 }
 function wizardScreen(step){
  inWizard=true;wizStep=Math.max(0,Math.min(step,wizardSteps().length-1));
@@ -1418,62 +1477,113 @@ function wizardScreen(step){
  const sections=Object.keys(STUDENTS);
  const present=STUDENTS[cfg.section].filter(n=>!absent.has(n));
  const head=`${flowBar(2)}<div class="wizprog"><i style="width:${(wizStep+1)/steps.length*100}%"></i></div>
- <div class="qmeta">${m.ic} ${m.name} • خطوة ${wizStep+1} من ${steps.length}</div>`;
+ <div class="dots">${steps.map((_,i)=>`<i class="${i===wizStep?"on":i<wizStep?"done":""}"></i>`).join("")}</div>
+ <div class="qmeta">${m.ic} ${m.name} • سؤال ${wizStep+1} من ${steps.length}</div>`;
+ const ask=(face,q,sub)=>`<div class="assistant"><span class="face">${face}</span><div><div class="qtitle">${q}</div><div class="qsub">${sub}</div></div></div>`;
  let body="";
  if(key==="section"){
-  body=`<div class="assistant"><span class="face">🤖</span><div>أهلًا! أنا مساعد الإعداد. سأسألك أسئلة قصيرة وأجهّز لعبتك. <b>أي شعبة ستلعب اليوم؟</b> الأسماء جاهزة عندي كلها.</div></div>
-  <div class="choices">${sections.map(s=>`<button class="choice ${s===cfg.section?"sel":""}" data-sec="${esc(s)}">${esc(s)}<small>${STUDENTS[s].length} طالبًا</small></button>`).join("")}</div>`;
+  const gradeIc=g=>({"الخامس":"🌟","السادس":"🚀","السابع":"🦁","الثامن":"🦅","التاسع":"👑"}[g]||"🎒");
+  body=ask("👋","أيّ شعبة ستلعب اليوم؟","اختر شعبتك — أسماء الطلاب جاهزة عندي كلها، وسأجهّز الفرق تلقائيًا.")
+  +`<div class="bigchoices">${sections.map(sec=>`<button class="optcard ${sec===cfg.section?"sel":""}" data-sec="${esc(sec)}"><span class="oic">${gradeIc(sec.split(" ")[0])}</span><b>${esc(sec)}</b><small>${STUDENTS[sec].length} طالبًا</small></button>`).join("")}</div>`;
+ }else if(key==="subject"){
+  body=ask("📚","ما المادة؟ وما الدرس؟","اختر المادة، واكتب اسم الدرس إن أردت — سأضعه في برومبت الذكاء الاصطناعي.")
+  +`<div class="bigchoices">${SUBJECTS.map(([n,ic])=>`<button class="optcard ${n===cfg.subject?"sel":""}" data-sub="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b></button>`).join("")}</div>
+  <label>اسم الدرس (اختياري)</label><input class="lessonin" id="lessonIn" placeholder="مثال: الشبكات والإنترنت" value="${esc(cfg.lesson)}">`;
  }else if(key==="source"){
   const imp=window.__imported;
-  body=`<div class="assistant"><span class="face">🤖</span><div><b>من أين آخذ الأسئلة؟</b> أنصحك بأسئلة درسك: انسخ البرومبت، الصقه في أي ذكاء اصطناعي مع صور صفحات الكتاب، ثم الصق النتيجة هنا — تدخل فورًا في اللعبة.</div></div>
-  <div class="choices">
-   <button class="choice ${cfg.qSource==="bank"?"sel":""}" data-src="bank">📚 بنك جاهز<small>${BANK.length} سؤالًا — ابدأ فورًا</small></button>
-   <button class="choice ${cfg.qSource==="imported"?"sel":""}" data-src="imported" ${imp?"":"disabled style='opacity:.45'"}>✨ أسئلة درسي${imp?`<small>${esc(imp.title)} — ${imp.questions.length} سؤالًا</small>`:"<small>لم تُستورد بعد</small>"}</button>
-  </div>
-  <div class="rowbtns"><button class="btn big blue" id="wizFactory">🤖 اصنع أسئلة درسي بالذكاء</button></div>
-  <p class="skipnote" style="color:#777">يعمل مع أي منصة ذكاء بالبرومبت والاستيراد — دون مفاتيح أو حسابات داخل المنصة.</p>`;
+  body=ask("🤖","من أين آخذ الأسئلة؟","أنصحك بأسئلة درسك بالذكاء الاصطناعي: أبني لك برومبتًا احترافيًا من إجاباتك، تلصقه في أي نموذج ذكاء مع صفحات الكتاب، ثم تلصق النتيجة أو ترفع ملفها هنا.")
+  +`<div class="bigchoices">
+   <button class="optcard ${cfg.qSource==="ai"?"sel":""}" data-src="ai"><span class="oic">✨</span><b>أسئلة درسي بالذكاء</b><small>برومبت جاهز من إجاباتك ⭐ أنصح به${imp?" • مستوردة: "+esc(imp.title):""}</small></button>
+   <button class="optcard ${cfg.qSource==="bank"?"sel":""}" data-src="bank"><span class="oic">📚</span><b>بنك جاهز</b><small>${BANK.length} سؤالًا — ابدأ فورًا</small></button>
+  </div>`;
+ }else if(key==="difficulty"){
+  body=ask("🎚️","ما مستوى الصعوبة؟","سأكتبه في البرومبت حتى يصنع الذكاء أسئلة تناسب طلابك.")
+  +`<div class="bigchoices">${DIFFS.map(([n,ic,d])=>`<button class="optcard ${n===cfg.difficulty?"sel":""}" data-diff="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b><small>${d}</small></button>`).join("")}</div>`;
+ }else if(key==="qtypes"){
+  body=ask("🧩","ما أنواع الأسئلة؟","اختر نوعًا أو أكثر — كلها ستتحول لصيغة اللعبة بأربعة خيارات.")
+  +`<div class="bigchoices">${QTYPES.map(([n,ic])=>`<button class="optcard ${cfg.qtypes.includes(n)?"sel":""}" data-qt2="${esc(n)}"><span class="oic">${ic}</span><b>${esc(n)}</b></button>`).join("")}</div>
+  <p class="qsub">المختار الآن: <b>${esc(cfg.qtypes.join("، ")||"لا شيء — اختر واحدًا على الأقل")}</b></p>`;
  }else if(key==="pace"){
-  body=`<div class="assistant"><span class="face">🤖</span><div><b>كم سؤالًا وكم وقتًا لكل سؤال؟</b> لحصة نموذجية أنصح بـ10 أسئلة و20 ثانية — إيقاع سريع دون استعجال.</div></div>
-  <label>عدد الأسئلة</label><div class="choices">${[5,10,15,20,30].map(n=>`<button class="choice ${n===cfg.qCount?"sel":""}" data-qc="${n}">${n} أسئلة${n===10?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>
-  <label>وقت كل سؤال</label><div class="choices">${[10,20,30,45,60].map(n=>`<button class="choice ${n===cfg.qTime?"sel":""}" data-qt="${n}">${n} ثانية${n===20?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>`;
+  body=ask("⏱️","كم سؤالًا؟ وكم وقتًا لكل سؤال؟","لحصة نموذجية أنصح بـ10 أسئلة و20 ثانية — إيقاع سريع دون استعجال.")
+  +`<label>عدد الأسئلة</label><div class="bigchoices">${[5,10,15,20,30].map(n=>`<button class="optcard ${n===cfg.qCount?"sel":""}" data-qc="${n}"><span class="oic">${n<=5?"🐣":n<=10?"⭐":n<=15?"🎯":n<=20?"🔥":"🏆"}</span><b>${n} أسئلة</b>${n===10?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>
+  <label>وقت كل سؤال</label><div class="bigchoices">${[10,20,30,45,60].map(n=>`<button class="optcard ${n===cfg.qTime?"sel":""}" data-qt="${n}"><span class="oic">${n<=10?"⚡":n<=20?"⏱️":n<=30?"🕐":"🐢"}</span><b>${n} ثانية</b>${n===20?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>`;
  }else if(key==="teams"){
-  body=`<div class="assistant"><span class="face">🤖</span><div><b>كم فريقًا؟</b> سأوزّع ${present.length} حاضرًا على فرق متوازنة تلقائيًا. أربعة فرق توازن جميل بين الحماس والإدارة.</div></div>
-  <div class="choices">${[2,3,4,5,6,8].map(n=>`<button class="choice ${n===cfg.teamCount?"sel":""}" data-tc="${n}">${n} فرق<small>نحو ${Math.ceil(present.length/n)} في كل فريق${n===4?" ⭐":""}</small></button>`).join("")}</div>`;
+  body=ask("👥","كم فريقًا؟",`سأوزّع ${present.length} حاضرًا على فرق متوازنة تلقائيًا. أربعة فرق توازن جميل بين الحماس والإدارة.`)
+  +`<div class="bigchoices">${[2,3,4,5,6,8].map(n=>`<button class="optcard ${n===cfg.teamCount?"sel":""}" data-tc="${n}"><span class="oic">${TEAM_ICONS[n-2]||"🏅"}</span><b>${n} فرق</b><small>نحو ${Math.ceil(present.length/n)} في كل فريق${n===4?" ⭐":""}</small></button>`).join("")}</div>`;
  }else if(key==="attendance"){
-  body=`<div class="assistant"><span class="face">🤖</span><div><b>من الغائب اليوم في ${esc(cfg.section)}؟</b> اضغط اسم الغائب فقط، وسأستبعده من اللعبة كلها. الحاضرون الآن: <b>${present.length}</b></div></div>
-  <div class="names" id="namesBox"></div>`;
+  body=ask("🙋","من الغائب اليوم؟",`في ${esc(cfg.section)} — اضغط اسم الغائب فقط وسأستبعده من اللعبة كلها. الحاضرون الآن: ${present.length}`)
+  +`<div class="names" id="namesBox"></div>`;
+ }else if(key==="prompt"){
+  const imp=window.__imported;
+  body=ask("🪄","برومبتك الاحترافي جاهز!",imp?`استوردت «${esc(imp.title)}» (${imp.questions.length} سؤالًا) ✅ يمكنك المتابعة، أو إعادة التوليد ببرومبت جديد.`:"بنيتُه من إجاباتك. اتبع الخطوات الثلاث، ثم الصق النتيجة أو ارفع ملفها.")
+  +`<div class="promptsteps">
+    <div class="pstep"><span class="oic">📋</span>١) انسخ البرومبت</div>
+    <div class="pstep"><span class="oic">🤖</span>٢) الصقه في أحد نماذج الذكاء الاصطناعي (Astra أو غيره) وأرفق صور صفحات الكتاب</div>
+    <div class="pstep"><span class="oic">📥</span>٣) ارجع هنا: الصق النتيجة النصية أو ارفع ملف musabaqati-questions.json</div>
+   </div>
+   <label>البرومبت المبني من إجاباتك — يطلب نتيجتين: نصًّا للصق وملفًا للرفع</label>
+   <textarea id="wizPrompt" rows="11" readonly>${esc(buildPrompt())}</textarea>
+   <div class="rowbtns"><button class="btn big blue" id="wizCopy">📋 نسخ البرومبت</button></div>
+   <label>النتيجة الأولى: الصق نص JSON هنا</label>
+   <textarea id="wizPaste" rows="6" placeholder='{"title":"اسم الدرس","questions":[{"q":"السؤال؟","options":["أ","ب","ج","د"],"answer":0,"why":"شرح الإجابة"}]}'></textarea>
+   <div class="rowbtns">
+    <button class="btn big green" id="wizImportPaste">✅ استيراد النص الملصق</button>
+    <label class="btn big blue" style="margin:0">📂 النتيجة الثانية: ارفع الملف<input type="file" id="wizImportFile" accept=".json,.classact,.txt" hidden></label>
+   </div>
+   <div id="wizMsg" class="note hidden"></div>`;
  }else{
-  const src=cfg.qSource==="imported"&&window.__imported?("أسئلة درسي: "+window.__imported.title):("البنك الجاهز ("+BANK.length+" سؤالًا)");
-  body=`<div class="assistant"><span class="face">🤖</span><div>🎉 <b>كل شيء جاهز!</b> راجع الملخص واضغط ابدأ، وستظهر ردهة الانضمام لطلابك.</div></div>
-  <div class="sumrow"><span>النشاط</span><b>${m.ic} ${m.name}</b></div>
+  const src=cfg.qSource==="ai"&&window.__imported?("أسئلة درسي: "+window.__imported.title+" ("+window.__imported.questions.length+" سؤالًا)"):(cfg.qSource==="ai"?"لم تُستورد أسئلة بعد — ارجع لخطوة البرومبت":"البنك الجاهز ("+BANK.length+" سؤالًا)");
+  body=ask("🎉","كل شيء جاهز!","راجع الملخص واضغط ابدأ، وستظهر ردهة الانضمام لطلابك.")
+  +`<div class="sumrow"><span>النشاط</span><b>${m.ic} ${m.name}</b></div>
   <div class="sumrow"><span>الشعبة</span><b>${esc(cfg.section)} — ${present.length} حاضرًا${absent.size?" • "+absent.size+" غائب":""}</b></div>
+  <div class="sumrow"><span>المادة والدرس</span><b>${esc(cfg.subject)}${cfg.lesson.trim()?" • "+esc(cfg.lesson.trim()):""}</b></div>
   <div class="sumrow"><span>الأسئلة</span><b>${cfg.qCount} سؤالًا • ${cfg.qTime} ثانية لكل سؤال</b></div>
+  ${cfg.qSource==="ai"?`<div class="sumrow"><span>الصعوبة والأنواع</span><b>${esc(cfg.difficulty)} • ${esc(cfg.qtypes.join("، "))}</b></div>`:""}
   <div class="sumrow"><span>المصدر</span><b>${esc(src)}</b></div>
   ${QUIZ_MODES.includes(selMode)?`<div class="sumrow"><span>الفرق</span><b>${cfg.teamCount} فرق متوازنة تلقائيًا</b></div>`:""}`;
  }
  const last=wizStep===steps.length-1;
+ const autoNext=["section","source","difficulty"].includes(key);
  $("app").innerHTML=`${head}<div class="card"><h2>✨ إعداد ذكي — ${m.name}</h2>${body}
   <div class="rowbtns">
    ${wizStep>0?`<button class="btn gray" id="wizBack">◀ السابق</button>`:`<button class="btn gray" id="wizBack">◀ الأنشطة</button>`}
    ${last?`<button class="btn big green" id="wizStart">🚀 ابدأ اللعبة الآن</button>`:`<button class="btn big green" id="wizNext">التالي ▶</button>`}
   </div></div>`;
  const rerender=()=>wizardScreen(wizStep);
- document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{cfg.section=b.dataset.sec;absent.clear();SFX.select();rerender()});
- document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{if(b.disabled)return;cfg.qSource=b.dataset.src;SFX.select();rerender()});
+ const advance=()=>{if(autoNext)setTimeout(()=>wizardScreen(wizStep+1),380);else rerender()};
+ document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{cfg.section=b.dataset.sec;absent.clear();SFX.select();rerender();advance()});
+ document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{cfg.subject=b.dataset.sub;SFX.select();rerender()});
+ const li=$("lessonIn");if(li)li.oninput=()=>{cfg.lesson=li.value};
+ document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{cfg.qSource=b.dataset.src;SFX.select();rerender();advance()});
+ document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{cfg.difficulty=b.dataset.diff;SFX.select();rerender();advance()});
+ document.querySelectorAll("[data-qt2]").forEach(b=>b.onclick=()=>{const t=b.dataset.qt2;
+   cfg.qtypes=cfg.qtypes.includes(t)?cfg.qtypes.filter(x=>x!==t):[...cfg.qtypes,t];SFX.select();rerender()});
  document.querySelectorAll("[data-qc]").forEach(b=>b.onclick=()=>{cfg.qCount=Number(b.dataset.qc);SFX.select();rerender()});
  document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{cfg.qTime=Number(b.dataset.qt);SFX.select();rerender()});
  document.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{cfg.teamCount=Number(b.dataset.tc);SFX.select();rerender()});
- const wf=$("wizFactory");if(wf)wf.onclick=()=>{SFX.click();openFactory()};
  const nb=$("namesBox");
- if(nb){const renderNames=()=>{nb.innerHTML=STUDENTS[cfg.section].map(n=>`<div class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</div>`).join("");
-   nb.querySelectorAll(".name").forEach(el=>el.onclick=()=>{const n=el.dataset.n;absent.has(n)?absent.delete(n):absent.add(n);SFX.click();wizardScreen(wizStep)})};renderNames()}
+ if(nb){nb.innerHTML=STUDENTS[cfg.section].map(n=>`<div class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</div>`).join("");
+   nb.querySelectorAll(".name").forEach(el=>el.onclick=()=>{const n=el.dataset.n;absent.has(n)?absent.delete(n):absent.add(n);SFX.click();wizardScreen(wizStep)})}
+ const wizMsg=(t,ok)=>{const el=$("wizMsg");if(!el)return;el.classList.remove("hidden");el.textContent=t;
+   el.style.background=ok?"#dcfce7":"#ffe9ec";el.style.borderColor=ok?"#86efac":"#fda4af"};
+ const wizImport=text=>{try{const parsed=Core.parseQuestions(text);window.__imported=parsed;cfg.qSource="imported";
+   wizMsg("✅ تم استيراد "+parsed.questions.length+" سؤالًا من «"+parsed.title+"» — ننتقل للملخص…",true);SFX.right();
+   setTimeout(()=>wizardScreen(wizStep+1),900);
+  }catch(e){wizMsg("❌ "+e.message+" — تأكد أن النتيجة JSON كما طلب البرومبت.",false);SFX.wrong()}};
+ const wc=$("wizCopy");
+ if(wc)wc.onclick=async()=>{const txt=buildPrompt();
+   try{await navigator.clipboard.writeText(txt)}catch(e){$("wizPrompt").select();document.execCommand("copy")}
+   wizMsg("📋 نُسخ البرومبت. الصقه في أحد نماذج الذكاء الاصطناعي وأرفق صور صفحات الكتاب، ثم ارجع بالنتيجة نصًّا أو ملفًا.",true);SFX.select()};
+ const wp=$("wizImportPaste");if(wp)wp.onclick=()=>wizImport($("wizPaste").value);
+ const wf2=$("wizImportFile");if(wf2)wf2.onchange=e=>{const f=e.target.files[0];if(!f)return;
+   const r=new FileReader();r.onload=()=>wizImport(String(r.result));r.readAsText(f)};
  $("wizBack").onclick=()=>{SFX.click();wizStep>0?wizardScreen(wizStep-1):setupScreen()};
  const nx=$("wizNext");if(nx)nx.onclick=()=>{SFX.select();wizardScreen(wizStep+1)};
  const st=$("wizStart");if(st)st.onclick=startGame;
 }
 
 function currentQuestions(){
- let qs=(cfg.qSource==="imported"&&window.__imported)?window.__imported.questions.slice():BANK.slice();
+ let qs=((cfg.qSource==="imported"||cfg.qSource==="ai")&&window.__imported)?window.__imported.questions.slice():BANK.slice();
  return shuffle(qs);
 }
 function startGame(){
@@ -2035,7 +2145,7 @@ const PROMPT=`أنت خبير تربوي. سأرفق صور صفحات من كت
 أخرج النتيجة JSON فقط بهذا الشكل بالضبط دون أي نص قبله أو بعده:
 {"title":"عنوان الدرس","questions":[{"q":"نص السؤال؟","options":["خيار1","خيار2","خيار3","خيار4"],"answer":0,"why":"شرح الإجابة"}]}
 حيث answer رقم الخيار الصحيح بدءًا من 0.`;
-function openFactory(){$("promptText").value=PROMPT;$("factoryModal").classList.add("open")}
+function openFactory(){$("promptText").value=(typeof buildPrompt==="function"?buildPrompt():PROMPT);$("factoryModal").classList.add("open")}
 function factoryMsg(t,ok){const m=$("factoryMsg");m.classList.remove("hidden");m.textContent=t;
  m.style.background=ok?"#dcfce7":"#ffe9ec";m.style.borderColor=ok?"#86efac":"#fda4af"}
 function doImport(text){try{const parsed=Core.parseQuestions(text);window.__imported=parsed;
@@ -2043,7 +2153,7 @@ function doImport(text){try{const parsed=Core.parseQuestions(text);window.__impo
   SFX.right();if(inWizard)wizardScreen(wizStep);openFactory();
  }catch(e){factoryMsg("❌ "+e.message+" — تأكد أن النتيجة JSON كما في القالب.",false);SFX.wrong()}}
 $("closeFactory").onclick=()=>{SFX.click();$("factoryModal").classList.remove("open")};
-$("copyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);
+$("copyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText($("promptText").value);
   factoryMsg("📋 نُسخ البرومبت. الصقه في الذكاء الاصطناعي وأرفق صور صفحات الكتاب.",true)}
  catch(e){$("promptText").select();document.execCommand("copy");
   factoryMsg("📋 نُسخ البرومبت.",true)}SFX.select()};
