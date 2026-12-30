@@ -466,42 +466,220 @@ async function loadEngine(){try{
 }catch(e){ENG=FB}}
 loadEngine();
 
-/* مدير صوت واحد: لا يتداخل صوتان أبدًا، والموسيقى تنخفض عند المؤثر */
-const SOUND_BASE="https://sc1561.github.io/Class-activities-/assets/media/sounds/";
-const Sound={muted:(()=>{try{return localStorage.getItem("kz_muted")==="1"}catch(e){return false}})(),cur:null,curPri:0,music:null,last:{},
- play(name,pri){try{pri=pri||1;if(this.muted)return;const now=Date.now();
-  if(this.last[name]&&now-this.last[name]<90)return;this.last[name]=now;
-  if(this.cur&&!this.cur.paused&&pri<this.curPri&&now-(this.curAt||0)<1200)return;
-  this.stopFx();const a=new Audio(SOUND_BASE+name);a.volume=.95;this.cur=a;this.curPri=pri;this.curAt=now;
-  if(this.music)this.music.volume=.06;
-  a.onended=()=>{if(this.music&&!this.muted)this.music.volume=.2};
-  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{this.tone(pri)});}catch(e){try{this.tone(pri||1)}catch(e2){}}},
- tone(pri){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  this.ctx=this.ctx||new C();const o=this.ctx.createOscillator(),g=this.ctx.createGain();
-  o.frequency.value=pri>=3?880:pri===2?660:440;g.gain.setValueAtTime(.16,this.ctx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,this.ctx.currentTime+.35);
-  o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.36)}catch(e){}},
- stopFx(){if(this.cur){try{this.cur.pause();this.cur.currentTime=0}catch(e){}this.cur=null;this.curPri=0}},
- startMusic(){try{if(this.muted||this.music)return;const m=new Audio(SOUND_BASE+"kingdom-sounds/adventure-theme.mp3");
-  m.loop=true;m.volume=.2;this.music=m;const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{this.music=null})}catch(e){this.music=null}},
- stopMusic(){if(this.music){try{this.music.pause()}catch(e){}this.music=null}},
- toggle(){this.muted=!this.muted;try{localStorage.setItem("kz_muted",this.muted?"1":"0")}catch(e){}
-  if(this.muted){this.stopFx();this.stopMusic()}return this.muted}};
-const SFX={click:()=>Sound.play("Click.mp3",1),select:()=>Sound.play("select.mp3",1),
- right:()=>Sound.play("clap.mp3",2),wrong:()=>Sound.play("wrong_answer.mp3",2),
- win:()=>Sound.play("win.mp3",3),fanfare:()=>Sound.play("kingdom-sounds/epic-victory.mp3",3),
- horn:()=>Sound.play("kingdom-sounds/battle-horn.mp3",3),beep:()=>Sound.play("countdown-beep.mp3",2),
- bonus:()=>Sound.play("kingdom-sounds/bonus-collect.mp3",2),crown:()=>Sound.play("kingdom-sounds/crown-ceremony.mp3",3),
- chest:()=>Sound.play("kingdom-sounds/bonus-collect.mp3",3),coin:()=>Sound.play("kingdom-sounds/crystal-ping.mp3",2),
- start:()=>Sound.play("start-timer.mp3",2),end:()=>Sound.play("end-timer.mp3",2),
- notify:()=>Sound.play("Notification.mp3",2)};
-/* فتح الصوت بأول لمسة على الهاتف وتحميل الأصوات الأساسية مسبقًا */
+/* ============================================================
+   مكتبة مسابقاتي الصوتية الجديدة — Musabaqati Sound Library v1
+   أصوات أصلية مولّدة برمجيًا بـ WebAudio داخل الصفحة، بأسلوب
+   منصات الأنشطة (Kahoot / Blooket / Gimkit / Wayground / Wordwall /
+   Mentimeter / Educaplay / Nearpod) دون نسخ أي ملف صوت محمي منها
+   ودون أي اعتماد على مكتبة الأصوات القديمة أو روابط خارجية.
+   لكل نشاط هويته الموسيقية، ومدير واحد يمنع تداخل المؤثرات
+   ويخفض الموسيقى تلقائيًا عند أي مؤثر.
+   ============================================================ */
+const MusabaqatiSoundLibrary=(()=>{
+"use strict";
+const N=m=>440*Math.pow(2,(m-69)/12); /* midi -> Hz */
+let ctx=null,master=null,fxBus=null,musicBus=null,noiseBuf=null;
+function ensure(){
+  if(ctx){if(ctx.state==="suspended"&&ctx.resume)ctx.resume();return ctx}
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  ctx=new C();
+  const comp=ctx.createDynamicsCompressor?ctx.createDynamicsCompressor():null;
+  master=ctx.createGain();master.gain.value=.9;
+  if(comp){master.connect(comp);comp.connect(ctx.destination)}else master.connect(ctx.destination);
+  fxBus=ctx.createGain();fxBus.gain.value=1;fxBus.connect(master);
+  musicBus=ctx.createGain();musicBus.gain.value=.5;musicBus.connect(master);
+  const len=ctx.sampleRate*1;noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+  const d=noiseBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  return ctx;
+}
+/* --- أصوات أولية (voices) --- */
+function tone(midi,t,dur,vol,type,bus,glideTo){
+  if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||"triangle";o.frequency.setValueAtTime(N(midi),t);
+  if(glideTo)o.frequency.exponentialRampToValueAtTime(N(glideTo),t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(bus||fxBus);o.start(t);o.stop(t+dur+.05);
+}
+function pluck(midi,t,vol,bus){ /* ماريمبا/بيتزيكاتو: أساسي + توافقي خافت */
+  tone(midi,t,.32,vol,"triangle",bus);tone(midi+12,t,.16,vol*.35,"sine",bus);
+}
+function brass(midi,t,dur,vol,bus){
+  if(!ctx)return;const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  o.type="sawtooth";o.frequency.value=N(midi);f.type="lowpass";
+  f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(2200,t+.07);
+  f.frequency.linearRampToValueAtTime(1100,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);
+  g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(f);f.connect(g);g.connect(bus||fxBus);o.start(t);o.stop(t+dur+.05);
+}
+function noise(t,dur,vol,freq,type,bus){
+  if(!ctx||!noiseBuf)return;const s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;
+  const f=ctx.createBiquadFilter();f.type=type||"highpass";f.frequency.value=freq||6000;
+  const g=ctx.createGain();g.gain.setValueAtTime(vol,t);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f);f.connect(g);g.connect(bus||fxBus);s.start(t);s.stop(t+dur+.05);
+}
+function kick(t,vol,bus){tone(43,t,.16,vol,"sine",bus,31)}
+function hat(t,vol,bus){noise(t,.05,vol,7500,"highpass",bus)}
+function clap(t,vol){for(let i=0;i<3;i++)noise(t+i*.035,.09,vol,1400,"bandpass");noise(t+.11,.22,vol*.8,1200,"bandpass")}
+function seq(notes,step,fn,t0){notes.forEach((m,i)=>{if(m)fn(m,t0+i*step,i)})}
+
+/* --- مؤثرات الأحداث: كل حدث له بصمته --- */
+const FX={
+ click(t){tone(88,t,.07,.14,"sine");tone(93,t+.015,.06,.08,"sine");return .1},
+ select(t){pluck(76,t,.22);pluck(81,t+.07,.2);return .3},
+ pop(t){tone(69,t,.12,.2,"sine",null,81);return .14},
+ flip(t){noise(t,.16,.12,900,"bandpass");pluck(74,t+.08,.14);return .28},
+ right(t){seq([72,76,79,84],.085,(m,tt)=>pluck(m,tt,.3),t);clap(t+.05,.16);return .65},
+ wrong(t){tone(55,t,.34,.2,"sawtooth",null,50);tone(58,t+.02,.34,.12,"square",null,53);return .4},
+ beep(t){tone(84,t,.16,.22,"sine");tone(84,t,.16,.1,"triangle");return .2},
+ beepFinal(t){tone(91,t,.5,.26,"sine");tone(91,t,.5,.12,"triangle");return .55},
+ horn(t){[60,64,67].forEach(m=>brass(m,t,.5,.13));[65,69,72].forEach(m=>brass(m,t+.42,.75,.14));return 1.25},
+ start(t){seq([67,72,76],.1,(m,tt)=>pluck(m,tt,.26),t);return .45},
+ end(t){seq([76,72,67,60],.13,(m,tt)=>tone(m,tt,.3,.2,"triangle"),t);return .7},
+ notify(t){pluck(83,t,.22);pluck(88,t+.12,.2);return .4},
+ coin(t){tone(95,t,.09,.2,"square");tone(100,t+.07,.3,.18,"square");return .42},
+ bonus(t){seq([79,84,88,91,96],.07,(m,tt)=>pluck(m,tt,.26),t);noise(t,.3,.05,9000);return .6},
+ chest(t){noise(t,.25,.14,500,"lowpass");seq([72,76,79,84,88,91],.09,(m,tt)=>pluck(m,tt,.27),t+.18);clap(t+.45,.12);return 1},
+ steal(t){tone(79,t,.4,.18,"sawtooth",null,62);noise(t+.1,.25,.08,2500,"bandpass");return .5},
+ shield(t){tone(64,t,.4,.2,"triangle");tone(71,t+.05,.4,.16,"triangle");tone(76,t+.1,.45,.14,"sine");return .6},
+ streak(t){seq([76,79,83,88,91],.06,(m,tt)=>tone(m,tt,.22,.22,"square"),t);noise(t,.35,.06,5000);return .55},
+ wheel(t){for(let i=0;i<14;i++)noise(t+i*i*.012+i*.05,.04,.12,3000,"bandpass");return 1.6},
+ race(t){tone(45,t,.7,.16,"sawtooth",null,69);noise(t,.7,.05,700,"lowpass");return .75},
+ climb(t){seq([60,64,67,72],.12,(m,tt)=>tone(m,tt,.5,.16,"sine"),t);return .8},
+ fall(t){tone(76,t,.55,.18,"triangle",null,52);noise(t+.3,.25,.1,600,"lowpass");return .7},
+ match(t){pluck(79,t,.24);pluck(86,t+.08,.22);clap(t+.12,.1);return .45},
+ memory(t){pluck(81,t,.2);pluck(88,t+.09,.18);return .35},
+ letter(t){pluck(86,t,.18);return .2},
+ poll(t){pluck(74,t,.2);pluck(79,t+.08,.18);return .32},
+ cloud(t){tone(79,t,.3,.14,"sine",null,86);tone(86,t+.14,.35,.12,"sine",null,91);return .55},
+ shop(t){FX.coin(t);seq([84,88,91],.08,(m,tt)=>pluck(m,tt,.2),t+.15);return .6},
+ win(t){seq([72,76,79,84,79,84],.13,(m,tt)=>brass(m,tt,.42,.13),t);clap(t+.2,.16);clap(t+.65,.16);return 1.3},
+ fanfare(t){[60,64,67].forEach(m=>brass(m,t,.35,.12));[65,69,72].forEach(m=>brass(m,t+.3,.35,.12));
+   [67,71,74,79].forEach(m=>brass(m,t+.6,.9,.14));noise(t+.6,.8,.05,8000);clap(t+.65,.15);return 1.6},
+ crown(t){seq([72,76,79,84,88,91,96],.14,(m,tt)=>{pluck(m,tt,.28);tone(m-12,tt,.5,.1,"sine")},t);
+   [72,76,79,84].forEach(m=>brass(m,t+1.05,1.1,.12));clap(t+1.1,.18);clap(t+1.6,.16);
+   noise(t+1.05,1.2,.06,9000);return 2.4}
+};
+
+/* --- الموسيقى: هوية لكل نشاط (ألحان أصلية، 16 خطوة/مازورة) --- */
+const THEMES={
+ /* Kahoot-style: لوبي مرح ماريمبا + باس نطاط */
+ lobby:{bpm:124,mel:[72,0,76,0,79,0,76,0,81,0,79,0,76,0,74,0,72,0,76,0,79,0,84,0,79,0,76,0,74,0,72,0],
+        bass:[48,0,0,55,0,0,53,0,45,0,0,52,0,0,50,0,41,0,0,48,0,0,53,0,43,0,0,50,0,0,55,0],voice:"pluck",hats:1,kick:[0,8,16,24]},
+ /* Kahoot-style: موسيقى تفكير متوترة نابضة */
+ thinking:{bpm:138,mel:[69,0,69,0,72,0,69,0,67,0,67,0,69,0,64,0,69,0,69,0,72,0,74,0,72,0,69,0,67,0,64,0],
+        bass:[45,45,0,45,0,45,0,45,43,43,0,43,0,43,0,43,41,41,0,41,0,41,0,41,40,40,0,40,0,47,0,47],voice:"pulse",hats:2,kick:[0,4,8,12,16,20,24,28]},
+ /* Blooket-style: كنز مرح */
+ gold:{bpm:132,mel:[76,79,81,79,76,0,74,76,79,0,81,84,81,79,76,74,76,79,81,79,76,0,74,72,74,0,71,0,72,0,0,0],
+        bass:[48,0,55,0,53,0,55,0,45,0,52,0,53,0,55,0,48,0,55,0,53,0,55,0,43,0,50,0,48,0,0,0],voice:"pluck",hats:1,kick:[0,8,16,24]},
+ /* Blooket-style: سباق دافع */
+ race:{bpm:146,mel:[64,0,64,67,0,64,0,69,67,0,64,0,62,0,64,0,64,0,64,67,0,64,0,71,69,67,64,0,62,0,59,0],
+        bass:[40,40,47,40,40,40,47,40,38,38,45,38,38,38,45,38,40,40,47,40,40,40,47,40,43,43,50,43,42,42,49,42],voice:"square",hats:2,kick:[0,4,8,12,16,20,24,28]},
+ /* Gimkit-style: اقتصاد هادئ واثق */
+ economy:{bpm:112,mel:[69,0,0,72,0,0,76,0,74,0,0,72,0,0,69,0,67,0,0,71,0,0,74,0,72,0,0,69,0,0,0,0],
+        bass:[45,0,0,52,0,0,45,0,43,0,0,50,0,0,43,0,41,0,0,48,0,0,41,0,40,0,0,47,0,0,45,0],voice:"pluck",hats:1,kick:[0,10,16,26]},
+ /* Nearpod-style: تسلق هوائي */
+ climb:{bpm:104,mel:[72,0,76,0,79,0,84,0,79,0,76,0,74,0,71,0,72,0,76,0,79,0,86,0,84,0,79,0,76,0,74,0],
+        bass:[48,0,0,0,55,0,0,0,45,0,0,0,52,0,0,0,41,0,0,0,48,0,0,0,43,0,0,0,50,0,0,0],voice:"sine",hats:0,kick:[0,16]},
+ /* Wayground-style: تدريب مطمئن */
+ practice:{bpm:108,mel:[67,0,71,0,74,0,71,0,72,0,69,0,67,0,64,0,67,0,71,0,74,0,79,0,74,0,71,0,67,0,0,0],
+        bass:[43,0,0,50,0,0,43,0,41,0,0,48,0,0,41,0,43,0,0,50,0,0,43,0,38,0,0,45,0,0,43,0],voice:"pluck",hats:1,kick:[0,8,16,24]},
+ /* Wordwall-style: عجلة دوّارة */
+ wheel:{bpm:126,mel:[74,76,78,79,81,79,78,76,74,76,78,79,83,81,79,78,74,76,78,79,81,79,78,76,74,0,71,0,74,0,0,0],
+        bass:[50,0,57,0,52,0,57,0,50,0,57,0,47,0,54,0,50,0,57,0,52,0,57,0,45,0,52,0,50,0,0,0],voice:"pluck",hats:2,kick:[0,8,16,24]},
+ /* Mentimeter-style: سحابة ناعمة */
+ cloud:{bpm:100,mel:[76,0,0,79,0,0,83,0,81,0,0,79,0,0,76,0,74,0,0,78,0,0,81,0,79,0,0,76,0,0,0,0],
+        bass:[52,0,0,0,59,0,0,0,50,0,0,0,57,0,0,0,48,0,0,0,55,0,0,0,47,0,0,0,52,0,0,0],voice:"sine",hats:0,kick:[0,16]},
+ /* Educaplay-style: ذاكرة لعوبة */
+ memory:{bpm:118,mel:[72,0,79,0,76,0,81,0,79,0,76,0,74,0,71,0,72,0,79,0,76,0,84,0,81,0,79,0,76,0,72,0],
+        bass:[48,0,0,55,0,0,48,0,45,0,0,52,0,0,45,0,41,0,0,48,0,0,41,0,43,0,0,50,0,0,43,0],voice:"pluck",hats:1,kick:[0,8,16,24]},
+ flash:{bpm:110,mel:[69,0,76,0,74,0,72,0,69,0,72,0,76,0,79,0,76,0,74,0,72,0,69,0,67,0,64,0,69,0,0,0],
+        bass:[45,0,0,52,0,0,45,0,41,0,0,48,0,0,41,0,43,0,0,50,0,0,43,0,40,0,0,47,0,0,45,0],voice:"sine",hats:1,kick:[0,8,16,24]}
+};
+const MODE_THEME={live:"thinking",gold:"gold",race:"race",economy:"economy",climb:"climb",
+ practice:"practice",wheel:"wheel",cloud:"cloud",memory:"memory",flash:"flash"};
+
+let muted=(()=>{try{return localStorage.getItem("kz_muted")==="1"}catch(e){return false}})();
+let lastFx={},fxUntil=0,fxPri=0;
+let musicTimer=null,musicTheme=null,step=0,nextStepAt=0;
+function duck(sec){
+  if(!ctx||!musicBus)return;const t=ctx.currentTime;
+  musicBus.gain.cancelScheduledValues(t);
+  musicBus.gain.setValueAtTime(Math.min(musicBus.gain.value,.14),t);
+  musicBus.gain.linearRampToValueAtTime(.5,t+Math.max(sec,.25)+.25);
+}
+function play(name,pri){
+  pri=pri||1;if(muted||!FX[name])return false;
+  if(!ensure())return false;
+  const now=Date.now();
+  if(lastFx[name]&&now-lastFx[name]<90)return false;lastFx[name]=now;
+  if(pri<fxPri&&now<fxUntil)return false; /* لا يبتلع صوت خفيف صوتًا أهم */
+  const dur=FX[name](ctx.currentTime+.01)||.3;
+  fxPri=pri;fxUntil=now+dur*1000;duck(dur);
+  return true;
+}
+function scheduleStep(th,s,t){
+  const mel=th.mel[s%th.mel.length],bas=th.bass[s%th.bass.length];
+  if(mel){
+    if(th.voice==="pluck")pluck(mel,t,.16,musicBus);
+    else if(th.voice==="square")tone(mel,t,.14,.07,"square",musicBus);
+    else if(th.voice==="pulse")tone(mel,t,.16,.13,"triangle",musicBus);
+    else tone(mel,t,.55,.12,"sine",musicBus);
+  }
+  if(bas)tone(bas,t,.3,.16,"triangle",musicBus);
+  if(th.kick.includes(s%32))kick(t,.22,musicBus);
+  if(th.hats===2&&s%2===0)hat(t,.035,musicBus);
+  if(th.hats===1&&s%4===2)hat(t,.03,musicBus);
+}
+function startMusic(kind){
+  if(muted)return;
+  let theme=kind&&THEMES[kind]?kind:null;
+  if(!theme){try{theme=MODE_THEME[selMode]||"thinking"}catch(e){theme="thinking"}}
+  if(musicTimer&&musicTheme===theme)return;
+  stopMusic();
+  if(!ensure())return;
+  musicTheme=theme;step=0;nextStepAt=ctx.currentTime+.06;
+  const th=THEMES[theme],stepDur=60/th.bpm/2; /* خطوة = نغمة ثامنة */
+  const tick=()=>{
+    if(!ctx)return;
+    while(nextStepAt<ctx.currentTime+.3){
+      scheduleStep(th,step,nextStepAt);step++;nextStepAt+=stepDur;
+    }
+  };
+  tick();musicTimer=setInterval(tick,90);
+}
+function stopMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+  musicTheme=null;
+}
+function toggle(){
+  muted=!muted;
+  try{localStorage.setItem("kz_muted",muted?"1":"0")}catch(e){}
+  if(muted)stopMusic();
+  return muted;
+}
+return{play,startMusic,stopMusic,toggle,ensure,
+ get muted(){return muted},themes:Object.keys(THEMES),effects:Object.keys(FX)};
+})();
+/* واجهة متوافقة مع بقية المنصة */
+const Sound={play:(n,p)=>MusabaqatiSoundLibrary.play(n,p),
+ startMusic:k=>MusabaqatiSoundLibrary.startMusic(k),
+ stopMusic:()=>MusabaqatiSoundLibrary.stopMusic(),
+ toggle:()=>MusabaqatiSoundLibrary.toggle(),
+ get muted(){return MusabaqatiSoundLibrary.muted}};
+const SFX={};
+["click","select","pop","flip","right","wrong","beep","beepFinal","horn","start","end",
+ "notify","coin","bonus","chest","steal","shield","streak","wheel","race","climb","fall",
+ "match","memory","letter","poll","cloud","shop","win","fanfare","crown"]
+ .forEach(n=>{const pri=(n==="win"||n==="fanfare"||n==="crown"||n==="horn"||n==="chest")?3:
+   (n==="click"||n==="select"||n==="pop"||n==="letter")?1:2;
+  SFX[n]=()=>Sound.play(n,pri)});
+/* فتح الصوت بأول لمسة على الهاتف */
 let audioUnlocked=false;
 function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;
- try{const C=window.AudioContext||window.webkitAudioContext;
-  if(C){Sound.ctx=Sound.ctx||new C();if(Sound.ctx.resume)Sound.ctx.resume()}}catch(e){}
- ["Click.mp3","select.mp3","clap.mp3","wrong_answer.mp3","countdown-beep.mp3"].forEach(n=>{
-  try{const a=new Audio(SOUND_BASE+n);a.preload="auto";a.load()}catch(e){}})}
+ try{MusabaqatiSoundLibrary.ensure()}catch(e){}}
 ["pointerdown","touchstart","click"].forEach(ev=>
  document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 /* تفاعل فوري عند ضغط أي زر أو بطاقة: حركة + صوت ضغط خفيف */
@@ -1723,7 +1901,7 @@ function startGame(){
  lobbyScreen();
 }
 function lobbyScreen(){
- Sound.startMusic();
+ Sound.startMusic("lobby");
  $("app").innerHTML=`
   <div class="pin"><small>رمز الانضمام إلى مسابقاتي</small>${G.pin}</div>
   <div class="qmeta">${MODES.find(m=>m.id===G.mode).ic} ${MODES.find(m=>m.id===G.mode).name} • ${esc(G.section)} • ${G.present.length} حاضرًا</div>
@@ -2105,7 +2283,7 @@ function wheelScreen(){
   picked=Core.wheelPick(nextSeed(),names.length);
   rotation+=Core.wheelAngle(nextSeed(),names.length,picked);
   $("wheel").style.transform="rotate("+rotation+"deg)";
-  SFX.horn();$("wheelMsg").textContent="تدور… 🎡";
+  SFX.wheel();$("wheelMsg").textContent="تدور… 🎡";
   setTimeout(()=>{SFX.fanfare();confetti(120);
    $("wheelMsg").textContent="🎉 الدور على: "+names[picked]},4300)};
  $("matchBtn").onclick=()=>{SFX.click();matchScreen()};
