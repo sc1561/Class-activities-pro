@@ -1670,7 +1670,7 @@ function flowBar(stage){
    الخادم: Firebase Realtime Database (خطة Spark المجانية: 100 اتصال متزامن).
    خطوة التفعيل الوحيدة: ضع رابط قاعدة البيانات في databaseURL أدناه.
    هذا الرابط عام وليس مفتاحًا سريًا؛ الحماية بقواعد الأمان في database.rules.json */
-const LIVE_CONFIG={databaseURL:""};
+const LIVE_CONFIG={databaseURL:"https://musabaqati-4c1b5-default-rtdb.firebaseio.com"};
 const Live={
  enabled(){return /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/i.test(LIVE_CONFIG.databaseURL||"")},
  base(){return LIVE_CONFIG.databaseURL.replace(/\/$/,"")},
