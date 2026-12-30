@@ -1,160 +1,668 @@
-<!DOCTYPE html>
-<html dir="rtl" lang="ar"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>برنامج الأنشطة الصفية التفاعلية — ابدأ من هنا</title>
-<meta name="description" content="أنشطة صفية جاهزة بأسماء طلابك، أو اصنع نشاطك بالذكاء الاصطناعي من صفحات الكتاب">
-<link rel="icon" href="assets/media/images/school-logo.svg">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
-<script src="assets/js/local-roster.js?v=2"></script>
-<script src="assets/js/blood-engine.js"></script>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>موجة الزهراوي | منصة الأنشطة الصفية</title>
+<meta name="description" content="منصة أنشطة صفية جديدة لمدرسة أبو القاسم الزهراوي بمحرك Blood">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:#f4f6ff;overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:2;max-width:1180px;margin:auto;padding:18px 16px 60px}
-.hero{text-align:center;padding:34px 18px 26px;border-radius:34px;background:linear-gradient(135deg,rgba(225,29,72,.30),rgba(124,58,237,.32),rgba(8,145,178,.28));border:1.5px solid rgba(245,196,81,.7);box-shadow:0 30px 70px rgba(0,0,0,.55);backdrop-filter:blur(16px)}
-.hero img{width:118px;height:118px;object-fit:contain;background:rgba(255,255,255,.94);border-radius:28px;padding:9px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-.hero h1{font-size:clamp(30px,6.5vw,58px);margin:14px 0 6px;line-height:1.25}
-.idea{font-size:clamp(17px,3.4vw,23px);line-height:1.9;color:#ffe9a8;font-weight:800;max-width:850px;margin:auto}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.badges span{background:rgba(7,11,30,.65);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-weight:800}
-.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:22px}
-.path{border-radius:28px;padding:26px;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.28);box-shadow:0 22px 55px rgba(0,0,0,.5);backdrop-filter:blur(14px)}
-.path.gold{border-color:rgba(245,196,81,.85);background:linear-gradient(150deg,rgba(245,196,81,.22),rgba(225,29,72,.20),rgba(124,58,237,.22))}
-.path h2{font-size:clamp(24px,4vw,34px);margin:4px 0 8px}
-.path p{line-height:1.9;font-size:17px}
-.icon{font-size:52px}
-.step{display:flex;gap:14px;align-items:flex-start;background:rgba(7,11,30,.55);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:16px;margin:12px 0;text-align:right}
-.num{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:900;color:#1a1033;background:linear-gradient(135deg,#f5c451,#fb7185);box-shadow:0 8px 22px rgba(245,196,81,.5)}
-.step b{font-size:19px}.step div{line-height:1.8}
-.btn{display:inline-block;text-decoration:none;text-align:center;padding:15px 24px;border-radius:18px;font-weight:900;font-size:19px;color:#fff!important;background:linear-gradient(135deg,#e11d48,#7c3aed);border:1px solid rgba(255,255,255,.4);box-shadow:0 14px 32px rgba(225,29,72,.45);cursor:pointer;margin:6px 4px}
-.btn.gold{background:linear-gradient(135deg,#f59e0b,#e11d48)}
-.btn.ghost{background:rgba(255,255,255,.12)}
-select,input[type=file]{width:100%;padding:15px;border-radius:16px;font:800 18px Cairo,Tahoma,sans-serif;background:rgba(10,14,40,.9);color:#fff;border:1.5px solid rgba(167,139,250,.7)}
-#classInfo,#importInfo{line-height:1.9;font-weight:800;color:#ffe9a8;min-height:34px;margin-top:10px}
-.names{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.names span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;font-size:14px;font-weight:700}
-.section{margin-top:30px}
-.section>h2{font-size:clamp(25px,4.5vw,38px);text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px}
-.act{text-decoration:none;color:#fff!important;border-radius:24px;padding:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 40px rgba(0,0,0,.45);transition:transform .18s,filter .18s}
-.act:hover{transform:translateY(-5px) scale(1.02);filter:brightness(1.2)}
-.act .i{font-size:40px}.act b{display:block;font-size:21px;margin:7px 0 4px}.act small{line-height:1.7;opacity:.9;font-size:15px}
-#soundBtn{position:fixed;bottom:16px;inset-inline-end:16px;z-index:9999;width:58px;height:58px;border-radius:50%;font-size:26px;cursor:pointer}
-footer{text-align:center;opacity:.85;line-height:1.9;margin-top:34px}
-@media(max-width:560px){.hero{padding:24px 12px}.btn{width:100%}}
-</style></head><body>
-<canvas id="stars"></canvas>
-<div class="wrap" id="bloodHomeV2">
-<header class="hero">
-<img src="assets/media/images/school-logo.svg" alt="شعار مدرسة أبو القاسم الزهراوي">
-<h1>برنامج الأنشطة الصفية التفاعلية</h1>
-<p class="idea">الفكرة باختصار: لا تُدخل أسماء ولا تصنع نشاطًا من الصفر.<br>
-طلابك مرتبطون بالأنشطة جاهزين، وأسئلة درسك يصنعها الذكاء الاصطناعي من صفحات الكتاب… وأنت تستوردها وتشغّل.</p>
-<div class="badges"><span>👥 842 طالبًا</span><span>🏫 22 شعبة جاهزة</span><span>🎯 23 نشاطًا</span><span>🩸 محرك Blood</span><span>🔊 مؤثرات صوتية</span></div>
-</header>
+:root{--ink:#073b4c;--sea:#07889b;--sea2:#06b6a4;--coral:#ff6b5f;--sun:#ffc857;--sand:#fff7e8;--paper:#ffffff;--muted:#5b7a86;--line:#d9edf0;--shadow:0 18px 45px rgba(7,59,76,.14);--r:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#e8fbff 0,#fff7e8 42%,#e6f7f5 100%);min-height:100vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;opacity:.85}.glow{position:fixed;width:55vw;height:55vw;border-radius:50%;filter:blur(70px);z-index:-1;opacity:.35;pointer-events:none}.g1{background:#7ee8fa;top:-25vw;left:-15vw}.g2{background:#ffd166;bottom:-30vw;right:-15vw}
+a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,94vw);margin:auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(7,136,155,.14)}
+.topin{display:flex;align-items:center;gap:12px;padding:10px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:900}.brand img{width:52px;height:52px;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(7,59,76,.12)}.brand small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.spacer{flex:1}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-weight:800;box-shadow:0 6px 18px rgba(7,59,76,.07)}.pill button{border:0;background:transparent;font-weight:900;color:var(--ink)}
+.hero{padding:42px 0 22px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+.eyebrow{display:inline-flex;background:#073b4c;color:#fff;border-radius:999px;padding:7px 14px;font-weight:900;font-size:.9rem}.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.05;margin:16px 0 10px;letter-spacing:-.03em}.hero h1 .wave{background:linear-gradient(90deg,var(--sea),var(--sea2),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.9;color:#315d6b;margin:0}
+.heroCard{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:32px;box-shadow:var(--shadow);padding:24px;text-align:center;position:relative;overflow:hidden}.heroCard:before{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;background:radial-gradient(ellipse at center,rgba(6,182,164,.28),transparent 68%)}.heroCard img{width:min(210px,55vw);height:210px;object-fit:contain;position:relative}.heroCard h2{margin:4px 0;font-size:1.35rem;position:relative}.heroCard p{font-size:1rem;position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;box-shadow:0 10px 26px rgba(7,59,76,.07)}.stat b{font-size:1.8rem;display:block;color:var(--sea)}.stat span{color:var(--muted);font-weight:800}
+.panel{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.9);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin:18px 0}.panel h2{margin:0 0 8px;font-size:clamp(1.5rem,3vw,2.2rem)}.sub{color:var(--muted);line-height:1.8;margin:0 0 16px}
+.classbar{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:end}label{font-weight:900;display:block;margin-bottom:7px}select,input[type=text],input[type=number],textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:13px 15px;background:#fff;color:var(--ink);outline:none}select:focus,input:focus,textarea:focus{border-color:var(--sea2);box-shadow:0 0 0 4px rgba(6,182,164,.14)}textarea{min-height:120px;resize:vertical;line-height:1.8}
+.btn{border:0;border-radius:16px;padding:13px 20px;font-weight:950;color:#fff;background:linear-gradient(135deg,var(--sea),var(--sea2));box-shadow:0 12px 26px rgba(7,136,155,.25);transition:.18s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}.btn.coral{background:linear-gradient(135deg,#ff6b5f,#ff9f43);box-shadow:0 12px 26px rgba(255,107,95,.28)}.btn.sun{background:linear-gradient(135deg,#f6b73c,#ffc857);color:#5c3b00}.btn.ghost{background:#eef8f9;color:var(--ink);box-shadow:none;border:1px solid var(--line)}.btn.dark{background:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.rosterPreview{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{background:#eef8f9;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:800}.chip.absent{opacity:.42;text-decoration:line-through;background:#ffe9e7}
+.missions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mission{border:0;text-align:right;background:linear-gradient(160deg,#fff,#f2fbfb);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 14px 34px rgba(7,59,76,.09);transition:.2s;position:relative;overflow:hidden}.mission:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:0 22px 44px rgba(7,59,76,.16)}.mission:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:var(--c,#06b6a4);opacity:.13;left:-45px;top:-45px}.mission .icon{font-size:2.5rem;display:block;margin-bottom:10px}.mission h3{margin:0 0 7px;font-size:1.35rem}.mission p{margin:0;color:var(--muted);line-height:1.75}.mission .tag{display:inline-block;margin-top:14px;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:.82rem;font-weight:900;color:var(--sea)}
+.view{display:none}.view.active{display:block;animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stage{min-height:300px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 20%,#fff,#e9fbff 58%,#d9f4f1);border:2px dashed #bfe6ea;border-radius:28px;padding:28px;margin:16px 0;position:relative;overflow:hidden}.bigName{font-size:clamp(2rem,6vw,4.3rem);font-weight:1000;line-height:1.25}.bigQ{font-size:clamp(1.5rem,4vw,2.6rem);font-weight:950;line-height:1.6}.hint{color:var(--muted);font-weight:800;line-height:1.8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.center{justify-content:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.choice{width:100%;text-align:right;border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;font-weight:900;transition:.15s}.choice:hover{border-color:var(--sea2);transform:translateY(-2px)}.choice.correct{background:#dcfce7;border-color:#22c55e}.choice.wrong{background:#ffe4e0;border-color:#ff6b5f}.choice:disabled{cursor:default;opacity:.92}
+.teamCard{background:#fff;border:1px solid var(--line);border-top:8px solid var(--c);border-radius:22px;padding:18px;box-shadow:0 12px 28px rgba(7,59,76,.08)}.teamCard h3{margin:0 0 10px}.teamCard ul{margin:0;padding-inline-start:20px;line-height:1.9}.score{font-size:2rem;font-weight:1000}
+.bar{height:18px;background:#e8f2f4;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--sea2),var(--sun));border-radius:999px;transition:width .5s}
+.timerNum{font-size:clamp(3.5rem,10vw,7rem);font-weight:1000;font-variant-numeric:tabular-nums;line-height:1}.danger{color:#e63946;animation:pulse .55s infinite alternate}@keyframes pulse{to{transform:scale(1.045)}}
+.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.letter{aspect-ratio:1;border:0;border-radius:18px;background:#fff;border:2px solid var(--line);font-size:1.5rem;font-weight:1000;transition:.15s}.letter:hover{transform:translateY(-3px)}.letter.a{background:#07889b;color:#fff}.letter.b{background:#ff6b5f;color:#fff}.letter.used{opacity:.35}
+.voteCard{border:0;border-radius:24px;padding:24px;color:#fff;text-align:center;font-weight:1000;font-size:1.25rem;min-height:150px;transition:.15s}.voteCard:hover{transform:translateY(-4px)}.voteCard b{font-size:2.6rem;display:block}
+.rosterGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-height:430px;overflow:auto;padding:4px}.student{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px;text-align:right;font-weight:850}.student.absent{opacity:.45;background:#ffe9e7;text-decoration:line-through}
+.notice{background:#fff8db;border:1px solid #ffe08a;border-radius:18px;padding:14px 16px;line-height:1.8;font-weight:800}.success{background:#e7fbef;border-color:#a7e8bd}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}.step b{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--coral);color:#fff;font-size:1.25rem;margin-bottom:10px}
+footer{text-align:center;color:var(--muted);padding:34px 0 46px;font-weight:800;line-height:1.9}.toast{position:fixed;bottom:22px;right:50%;transform:translate(50%,90px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font-weight:900;z-index:99;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}.toast.show{transform:translate(50%,0)}
+.confetti{position:fixed;top:-20px;width:11px;height:17px;z-index:98;pointer-events:none;border-radius:3px;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:26px}.heroCard img{height:150px}.stats{grid-template-columns:repeat(2,1fr)}.missions,.grid3,.steps{grid-template-columns:1fr}.grid2,.grid4{grid-template-columns:1fr}.classbar{grid-template-columns:1fr}.letters{grid-template-columns:repeat(5,1fr)}.brand small{display:none}.pill{padding:7px 10px;font-size:.88rem}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<header class="topbar"><div class="wrap topin">
+  <div class="brand"><img src="assets/school-logo.svg" alt="شعار مدرسة أبو القاسم الزهراوي"><div>موجة الزهراوي<small>مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5-9)</small></div></div>
+  <div class="spacer"></div>
+  <span class="pill" id="enginePill">🩸 المحرك: جارٍ التحميل</span>
+  <span class="pill"><button id="soundBtn" aria-label="تشغيل أو كتم الصوت">🔊 الصوت</button></span>
+</div></header>
 
-<div class="paths">
-<section class="path">
-<div class="icon">⚡</div><h2>الطريق الأول: شغّل الآن</h2>
-<p>اختر شعبتك، وستجد أسماء طلابها جاهزة داخل كل نشاط: قرعة، بطاقات، فرق، مسابقات… دون كتابة اسم واحد.</p>
-<label for="classSel"><b>١) اختر الصف والشعبة</b></label>
-<select id="classSel"><option value="">— جارٍ تحميل الشعب… —</option></select>
-<div id="classInfo"></div><div class="names" id="namePreview"></div>
-<p><b>٢) اختر النشاط</b> من الأسفل أو من قائمة الأنشطة الكاملة.</p>
-<a class="btn" href="main.html">🎯 كل الأنشطة</a>
-<a class="btn ghost" href="student-management.html">👥 إدارة الطلاب</a>
+<main class="wrap">
+<section id="view-home" class="view active">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">🌊 منصة جديدة كليًا من فكرة واحدة: كل طالب على متن الرحلة</span>
+      <h1>علّم بموجة<br><span class="wave">تُشرك الجميع</span></h1>
+      <p>اختر الشعبة مرة واحدة، فتصبح الأسماء جاهزة في كل مهمة. العب، اسأل، كوّن الفرق، واصنع أسئلة درسك بالذكاء الاصطناعي ثم استوردها بضغطة.</p>
+      <div class="stats">
+        <div class="stat"><b>842</b><span>طالبًا</span></div>
+        <div class="stat"><b>22</b><span>شعبة جاهزة</span></div>
+        <div class="stat"><b>10</b><span>مهمات صفية</span></div>
+        <div class="stat"><b>Blood</b><span>محرك السرعة</span></div>
+      </div>
+    </div>
+    <div class="heroCard">
+      <img src="assets/school-logo.svg" alt="شعار المدرسة">
+      <h2>مدرسة أبو القاسم الزهراوي</h2>
+      <p>للتعليم الأساسي (5-9)</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>① اختر شعبتك وابدأ فورًا</h2>
+    <p class="sub">الأسماء مرتبطة بالمنصة؛ لا نسخ ولا إدخال متكرر. حدّد الغائبين مرة واحدة وستستبعدهم المهمات تلقائيًا.</p>
+    <div class="classbar">
+      <div><label for="classSelect">الشعبة</label><select id="classSelect"></select></div>
+      <button class="btn ghost" data-go="attendance">✓ الحضور والغياب</button>
+      <button class="btn coral" data-go="lighthouse">ابدأ بمنارة الاختيار ←</button>
+    </div>
+    <div id="rosterPreview" class="rosterPreview"></div>
+  </section>
+
+  <section class="panel">
+    <h2>② اختر مهمة الرحلة</h2>
+    <p class="sub">كل مهمة تعمل بأسماء الشعبة المختارة، وبأصوات ومؤثرات مناسبة، وبعشوائية ونقاط من محرك Blood.</p>
+    <div class="missions" id="missions"></div>
+  </section>
+
+  <section class="panel">
+    <h2>③ أو اصنع أسئلة درسك بالذكاء الاصطناعي</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>انسخ البرومبت</h3><p>من مصنع النشاط، بعد تحديد المادة والدرس وعدد الأسئلة.</p></div>
+      <div class="step"><b>2</b><h3>أرفق صفحات الكتاب</h3><p>أعطِ البرومبت وصفحات الدرس لأي ذكاء اصطناعي.</p></div>
+      <div class="step"><b>3</b><h3>استورد الملف</h3><p>ارفع ملف الأسئلة هنا، فتدخل فورًا في كنز الأسئلة وسباق الأشرعة وبوصلات الحروف.</p></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn sun" data-go="factory">🏭 افتح مصنع النشاط</button><span class="hint" id="questionStatus"></span></div>
+  </section>
 </section>
 
-<section class="path gold">
-<div class="icon">🤖✨</div><h2>الطريق الثاني: اصنع نشاطك بالذكاء</h2>
-<p>أسئلة درسك أنت، من كتابك أنت، في ثلاث خطوات:</p>
-<div class="step"><div class="num">١</div><div><b>انسخ البرومبت + القالب الفارغ</b><br>من مركز إعداد الأنشطة اختر النشاط، ثم «نسخ البرومبت» و«قالب فارغ».</div></div>
-<div class="step"><div class="num">٢</div><div><b>أعطهما للذكاء مع صفحات الكتاب</b><br>الصق البرومبت، وأرفق القالب الفارغ وصور صفحات الدرس، فينشئ لك ملف <b>.classact</b> جاهزًا.</div></div>
-<div class="step"><div class="num">٣</div><div><b>استورد الملف داخل النشاط</b><br>افتح النشاط واضغط «استيراد»، فتظهر أسئلتك الخاصة مكان الأسئلة الجاهزة… وهكذا صنعت نشاطك.</div></div>
-<a class="btn gold" href="activity-builder.html">🧩 مركز إعداد الأنشطة</a>
-</section>
-</div>
+<section id="view-attendance" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">سجل الحضور السريع</h2><p class="sub">اضغط اسم الغائب فقط. يُحفظ اختيارك في هذا الجهاز وتستبعده كل المهمات.</p>
+  <div class="row"><input type="text" id="rosterSearch" placeholder="ابحث عن طالب..." style="flex:1;min-width:220px"><button class="btn ghost" id="clearAbsent">إلغاء كل الغياب</button></div>
+  <p class="hint" id="attendanceInfo"></p><div class="rosterGrid" id="rosterGrid"></div>
+</div></section>
 
-<section class="path" style="margin-top:18px">
-<div class="icon">📥</div><h2>عندك ملف .classact جاهز؟</h2>
-<p>ارفعه هنا لفحصه ومعرفة نشاطه، وسنأخذك مباشرة إلى النشاط الصحيح لاستيراده وتشغيله بأسئلتك.</p>
-<input type="file" id="importFile" accept=".classact,.json,application/json">
-<div id="importInfo" role="status"></div>
-</section>
+<section id="view-lighthouse" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">🗼 منارة الاختيار</h2><p class="sub">اختيار عادل دون تكرار حتى يشارك الجميع. يمكن منح نقطة مشاركة للطالب المختار.</p>
+  <div class="stage"><div><div class="hint" id="pickInfo">جاهز؟</div><div class="bigName" id="pickName">من سيضيء المنارة؟</div><div class="hint" id="pickScore"></div></div></div>
+  <div class="row center"><button class="btn coral" id="pickBtn">✨ اختر طالبًا</button><button class="btn sun" id="awardBtn">⭐ +1 مشاركة</button><button class="btn ghost" id="resetPick">دورة جديدة</button></div>
+</div></section>
 
-<section class="section"><h2>🚀 وصول سريع لأشهر الأنشطة</h2>
-<div class="grid" id="quick"></div>
-<p style="text-align:center;margin-top:18px"><a class="btn" href="main.html">عرض كل الأنشطة الـ23</a>
-<a class="btn ghost" href="activities/innovative.html">🧠 أنشطة مبتكرة جديدة</a>
-<a class="btn ghost" href="absence-dashboard.html">📋 لوحة الغياب</a>
-<a class="btn ghost" href="about.html">ℹ️ عن البرنامج</a></p>
-</section>
+<section id="view-crew" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">⛵ طاقم الرحلة</h2><p class="sub">فرق متوازنة فورًا من أسماء الشعبة، بأسماء بحرية ونقاط قابلة للتعديل.</p>
+  <div class="row"><div style="min-width:180px"><label>عدد الفرق</label><select id="teamCount"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div><button class="btn" id="makeTeams" style="align-self:end">كوّن الفرق</button><button class="btn ghost" id="shuffleTeams" style="align-self:end">🔀 خلط جديد</button></div>
+  <div class="grid2" id="teamsBox" style="margin-top:18px"></div>
+</div></section>
 
-<footer>مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5-9) — السيب<br>
-🩸 يعمل بمحرك Blood WebAssembly مع بديل تلقائي لأي متصفح</footer>
-</div>
-<button id="soundBtn" title="الصوت">🔊</button>
+<section id="view-treasure" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">💎 كنز الأسئلة</h2><p class="sub">سؤال، مؤقت، نقاط للسرعة والسلسلة. يعمل بالأسئلة الانطلاقية أو بأسئلة درسك المستوردة.</p>
+  <div class="row"><span class="pill" id="quizMeta">لم يبدأ</span><span class="pill" id="quizScore">النقاط: 0</span><span class="pill" id="quizStreak">السلسلة: 0</span><div class="spacer"></div><button class="btn coral" id="quizStart">ابدأ الكنز</button></div>
+  <div class="bar" style="margin:16px 0"><i id="quizBar"></i></div>
+  <div class="stage" style="min-height:220px"><div><div class="hint" id="quizTimer"></div><div class="bigQ" id="quizQ">اضغط «ابدأ الكنز»</div><div class="hint" id="quizFeedback"></div></div></div>
+  <div class="grid2" id="quizChoices"></div>
+  <div class="row center" style="margin-top:16px"><button class="btn ghost" id="quizHint">💡 تلميح</button><button class="btn" id="quizNext">السؤال التالي ←</button></div>
+</div></section>
+
+<section id="view-sails" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">🏁 سباق الأشرعة</h2><p class="sub">فريقان يتسابقان: إجابة صحيحة تدفع الشراع خطوات من نرد Blood. أول من يصل خط النهاية يفوز.</p>
+  <div class="grid2" id="raceTracks"></div>
+  <div class="stage" style="min-height:210px"><div><div class="hint" id="raceTurn">ابدأ السباق</div><div class="bigQ" id="raceQ">⛵ ⛵</div><div class="hint" id="raceFeedback"></div></div></div>
+  <div class="grid2" id="raceChoices"></div>
+  <div class="row center" style="margin-top:16px"><button class="btn coral" id="raceStart">ابدأ سباقًا جديدًا</button></div>
+</div></section>
+
+<section id="view-letters" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">🧭 بوصلات الحروف</h2><p class="sub">اختر حرفًا، أجب عن السؤال، ولوّن الخلية بلون فريقك. الفريق صاحب الخلايا الأكثر يفوز.</p>
+  <div class="row"><span class="pill" id="letterTurn">الدور: الفريق الأزرق</span><span class="pill" id="letterScore">أزرق 0 — مرجاني 0</span><div class="spacer"></div><button class="btn ghost" id="lettersReset">لوحة جديدة</button></div>
+  <div class="letters" id="lettersBox" style="margin:18px 0"></div>
+  <div class="stage" style="min-height:190px"><div><div class="bigQ" id="letterQ">اختر حرفًا من اللوحة</div><div class="hint" id="letterFeedback"></div></div></div>
+  <div class="grid2" id="letterChoices"></div>
+</div></section>
+
+<section id="view-ideas" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">🔬 مختبر الأفكار</h2><p class="sub">فكّر وحيدًا، ناقش شريكًا عشوائيًا، ثم شارك الصف. مؤقت لكل مرحلة وصوت تنبيه عند الانتقال.</p>
+  <label>سؤال النقاش</label><input type="text" id="ideaPrompt" value="ما أهم فكرة تعلمتها اليوم؟ ولماذا؟">
+  <div class="stage"><div><div class="hint" id="ideaStage">ثلاث مراحل: فكّر ← زاوج ← شارك</div><div class="timerNum" id="ideaTimer">01:00</div><div class="hint" id="ideaPair"></div></div></div>
+  <div class="row center"><button class="btn" data-idea="60:فكّر وحيدًا 🤔">فكّر 1د</button><button class="btn coral" data-idea="120:ناقش شريكك 👥">زاوج 2د</button><button class="btn sun" data-idea="90:شارك الصف 🎤">شارك 90ث</button><button class="btn ghost" id="ideaPairBtn">اختر شريكين</button><button class="btn ghost" id="ideaStop">إيقاف</button></div>
+</div></section>
+
+<section id="view-exit" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">🚦 إشارة الوصول</h2><p class="sub">تقويم ختامي سريع: كل طالب يختار لونه، وترى فهم الصف لحظيًا.</p>
+  <label>سؤال الخروج</label><input type="text" id="exitPrompt" value="هل تستطيع شرح فكرة اليوم لزميلك؟">
+  <div class="grid3" style="margin-top:18px">
+    <button class="voteCard" data-exit="green" style="background:linear-gradient(145deg,#16a34a,#22c55e)">🟢 أستطيع الشرح<b id="exit-green">0</b><span id="exitp-green">0%</span></button>
+    <button class="voteCard" data-exit="yellow" style="background:linear-gradient(145deg,#d97706,#f59e0b)">🟡 أحتاج مثالًا<b id="exit-yellow">0</b><span id="exitp-yellow">0%</span></button>
+    <button class="voteCard" data-exit="red" style="background:linear-gradient(145deg,#dc2626,#f87171)">🔴 ما زلت تائهًا<b id="exit-red">0</b><span id="exitp-red">0%</span></button>
+  </div>
+  <div class="row center" style="margin-top:16px"><button class="btn ghost" id="exitReset">تصفير الإشارة</button><button class="btn" id="exitPick">اختر طالبًا يشرح</button></div>
+  <p class="hint" id="exitInfo" style="text-align:center"></p>
+</div></section>
+
+<section id="view-error" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">🎣 صيّاد الأخطاء</h2><p class="sub">عبارة فيها خطأ مقصود. امنح الصف وقتًا لاصطياده، ثم اكشف التصحيح.</p>
+  <div class="stage"><div><div class="bigQ" id="errorText">اضغط «عبارة جديدة»</div><div class="hint" id="errorAnswer"></div></div></div>
+  <div class="row center"><button class="btn coral" id="errorNew">عبارة جديدة</button><button class="btn sun" id="errorReveal">اكشف الخطأ</button><button class="btn ghost" id="errorPick">اختر صيّادًا</button></div>
+  <p class="hint" id="errorInfo" style="text-align:center"></p>
+</div></section>
+
+<section id="view-corners" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">⚓ مرافئ الرأي</h2><p class="sub">أربعة مواقف، تصويت لحظي، ثم نقاش يدافع فيه كل مرفأ عن رأيه.</p>
+  <label>قضية النقاش</label><input type="text" id="cornerPrompt" value="هل الذكاء الاصطناعي يساعد التعلم أم يضعفه؟">
+  <div class="grid4" style="margin-top:18px" id="cornersBox"></div>
+  <div class="row center" style="margin-top:16px"><button class="btn ghost" id="cornersReset">تصفير التصويت</button><button class="btn" id="cornersPick">اختر متحدثًا</button></div>
+  <p class="hint" id="cornersInfo" style="text-align:center"></p>
+</div></section>
+
+<section id="view-bomb" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">💣 مؤقت الموجة</h2><p class="sub">مؤقت صفّي واضح، أو قنبلة معرفة تنتقل بين الطلاب حتى تنفجر عند أحدهم فيجيب.</p>
+  <div class="row center"><button class="btn" data-min="1">1 دقيقة</button><button class="btn" data-min="3">3 دقائق</button><button class="btn" data-min="5">5 دقائق</button><button class="btn" data-min="10">10 دقائق</button></div>
+  <div class="stage"><div><div class="timerNum" id="bombTimer">03:00</div><div class="hint" id="bombInfo">اختر مدة أو ابدأ القنبلة</div><div class="bigName" id="bombHolder" style="font-size:2rem"></div></div></div>
+  <div class="bar"><i id="bombBar"></i></div>
+  <div class="row center" style="margin-top:16px"><button class="btn coral" id="bombStart">💣 ابدأ قنبلة المعرفة</button><button class="btn sun" id="bombPass">مرّر القنبلة ←</button><button class="btn ghost" id="bombStop">إيقاف</button></div>
+</div></section>
+
+<section id="view-factory" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">🏭 مصنع النشاط بالذكاء الاصطناعي</h2>
+  <p class="sub">املأ الحقول، انسخ البرومبت، أرفقه مع صفحات الكتاب لأي ذكاء اصطناعي، ثم استورد ملف الأسئلة الناتج هنا.</p>
+  <div class="grid2">
+    <div><label>المادة</label><input type="text" id="aiSubject" value="تقنية المعلومات"></div>
+    <div><label>الصف</label><select id="aiGrade"><option>الخامس</option><option>السادس</option><option selected>السابع</option><option>الثامن</option><option>التاسع</option></select></div>
+    <div><label>عنوان الدرس</label><input type="text" id="aiLesson" placeholder="مثال: الشبكات وأنواعها"></div>
+    <div><label>عدد الأسئلة</label><input type="number" id="aiCount" value="15" min="5" max="40"></div>
+    <div><label>المستوى</label><select id="aiLevel"><option>متدرج من السهل إلى الصعب</option><option>تذكّر وفهم</option><option>تطبيق وتحليل</option><option>تحدي للمتفوقين</option></select></div>
+    <div><label>نوع الأسئلة</label><select id="aiType"><option>اختيار من متعدد بأربعة خيارات</option><option>اختيار من متعدد مع تلميح لكل سؤال</option><option>أسئلة قصيرة سريعة</option></select></div>
+  </div>
+  <div class="row" style="margin:16px 0"><button class="btn coral" id="aiMake">✨ أنشئ البرومبت</button><button class="btn" id="aiCopy">📋 انسخ البرومبت</button><button class="btn ghost" id="aiTemplate">⬇ تنزيل قالب فارغ</button></div>
+  <label>البرومبت الجاهز</label><textarea id="aiPrompt" readonly></textarea>
+  <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+  <h3>استيراد أسئلة الدرس</h3>
+  <p class="sub">يقبل ملف JSON أو classact بصيغة المصنع، أو الصق محتوى الملف مباشرة.</p>
+  <div class="row"><input type="file" id="importFile" accept=".json,.classact,.txt" style="flex:1;min-width:240px"><button class="btn sun" id="importPaste">استورد النص الملصق</button><button class="btn ghost" id="restoreStarter">عودة للأسئلة الانطلاقية</button></div>
+  <textarea id="importText" placeholder='الصق هنا محتوى ملف الأسئلة... مثال: {"questions":[{"q":"...","choices":["...","..."],"answer":0,"hint":"..."}]}' style="margin-top:12px"></textarea>
+  <div class="notice" id="importInfo" style="margin-top:14px"></div>
+</div></section>
+<section id="view-report" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">📊 مركز القيادة التربوية</h2>
+  <p class="sub">صورة الحصة في مكان واحد: مشاركة الطلاب ونقاطهم ومستوياتهم، نتائج الأسئلة وإشارة الوصول، وسجل أحداث قابل للتصدير والطباعة.</p>
+  <div class="stats" id="reportStats"></div>
+  <div class="row"><button class="btn" id="exportCsv">⬇ تصدير تقرير CSV</button><button class="btn ghost" onclick="window.print()">🖨 طباعة / PDF</button><button class="btn ghost" id="clearSession">تصفير سجل الحصة</button><button class="btn ghost" data-go="guide">📘 دليل المنصة التربوي</button></div>
+  <h3 style="margin-top:24px">🏆 لوحة شرف الشعبة</h3><div id="leaderboard"></div>
+  <h3 style="margin-top:24px">🧭 سجل أحداث الحصة</h3><div id="sessionLogBox"></div>
+</div></section>
+
+<section id="view-guide" class="view"><div class="panel">
+  <button class="btn ghost" data-go="home">→ عودة للموجة</button>
+  <h2 style="margin-top:16px">📘 دليل موجة الزهراوي التربوي</h2>
+  <p class="sub">توثيق الفكرة والتصميم داخل المنصة، ليستخدمها المعلم بوعي لا كألعاب عابرة.</p>
+  <div class="grid2">
+    <div class="step"><h3>الفكرة المغايرة</h3><p>رحلة صفية واحدة تربط الشعبة كلها: أسماء جاهزة، حضور سريع، مهمات قصيرة عميقة، أسئلة يصنعها المعلم من كتابه، وبيانات ترجع إليه في مركز القيادة. لا إدخال أسماء متكرر ولا نشاط منفصل عن التقويم.</p></div>
+    <div class="step"><h3>الأساس الأكاديمي</h3><p>استرجاع نشط، تقويم تكويني، تعلم تعاوني، حوار سقراطي، تفكير ناقد، وتمايز بالمستويات. كل مهمة لها هدف معلن على بطاقتها ومراحل واضحة ونتيجة قابلة للملاحظة.</p></div>
+    <div class="step"><h3>مراحل الحصة المقترحة</h3><p>تهيئة بمنارة الاختيار أو صياد الأخطاء، بناء بمختبر الأفكار وطاقم الرحلة، تطبيق بكنز الأسئلة أو سباق الأشرعة أو بوصلات الحروف، وخاتمة بإشارة الوصول ومراجعة مركز القيادة.</p></div>
+    <div class="step"><h3>النقاط والمستويات</h3><p>النقاط تكافئ المشاركة والصواب والسرعة والسلسلة، وتتحول إلى مستويات: بداية الرحلة، راكب موجة، بحار نشط، ملاح متميز، قبطان المعرفة. راجع لوحة الشرف ووزع الفرص على من لم يشارك.</p></div>
+    <div class="step"><h3>جودة أسئلة الذكاء الاصطناعي</h3><p>راجع كل سؤال قبل الحصة: صحة علمية، خيارات متقاربة بلا تلميح للإجابة، لغة مناسبة للصف، تدرج بلوم، وعدم نسخ أسئلة خارج صفحات الدرس. المصنع يطلب ذلك في البرومبت لكن حكم المعلم هو الأساس.</p></div>
+    <div class="step"><h3>قراءة التقرير</h3><p>نسبة إشارة الوصول الخضراء مؤشر فهم ختامي، تكرار الأخطاء في الكنز يكشف مفهومًا يحتاج إعادة شرح، وغياب أسماء عن سجل المشاركة تنبيه لعدالة التوزيع في الحصة التالية.</p></div>
+  </div>
+  <div class="notice" style="margin-top:18px">محرك Blood يشغّل العشوائية العادلة والخلط والنقاط والمؤقت والفرق والمؤثرات البصرية. إن حظر متصفح الهاتف WebAssembly يعمل بديل JavaScript مطابق تلقائيًا فلا تتعطل الحصة. الأصوات من مكتبة المدرسة الصوتية مع مؤثرات مولدة احتياطية، وزر الكتم أعلى الصفحة.</div>
+</div></section>
+</main>
+<footer class="wrap">موجة الزهراوي 🌊 مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5-9)<br><span id="engineNote">محرك Blood WebAssembly مع بديل تلقائي عند حظر المتصفح</span></footer>
+<div class="toast" id="toast"></div>
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-let soundOn=localStorage.getItem("classact_sound")!=="off";
-function tone(f,d=0.14,type="sine",g=0.16){if(!soundOn)return;try{const C=tone.c||(tone.c=new(window.AudioContext||window.webkitAudioContext)());const o=C.createOscillator(),v=C.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,C.currentTime);v.gain.exponentialRampToValueAtTime(.001,C.currentTime+d);o.connect(v).connect(C.destination);o.start();o.stop(C.currentTime+d)}catch(e){}}
-function chime(ok=true){ok?(tone(660),setTimeout(()=>tone(880),110),setTimeout(()=>tone(1175),220)):tone(220,.25,"square",.08)}
-$("soundBtn").textContent=soundOn?"🔊":"🔇";
-$("soundBtn").onclick=()=>{soundOn=!soundOn;localStorage.setItem("classact_sound",soundOn?"on":"off");$("soundBtn").textContent=soundOn?"🔊":"🔇";chime()};
-document.addEventListener("click",e=>{if(e.target.closest("a,button,.act"))tone(520,.07,"triangle",.07)});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ===== محرك Blood + بديل JS مطابق ===== */
+const WASM_B64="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";
+const JS_E={
+ mw_rng(s){let x=(s>>>0)||2463534242;x^=(x<<13);x>>>=0;x^=(x>>>17);x^=(x<<5);return x>>>0},
+ mw_pick(seed,n){return n?this.mw_rng(seed)%n:0},
+ mw_shuffle_key(seed,i){return this.mw_rng((seed^Math.imul(i,2654435761)+1013904223)>>>0)},
+ mw_streak_bonus(s){return s>=5?50:s>=3?25:s>=2?10:0},
+ mw_score(c,left,streak){return c?100+left*5+this.mw_streak_bonus(streak):0},
+ mw_timer_permille(r,t){return !t?0:r>=t?1000:Math.floor(r*1000/t)},
+ mw_timer_level(r,t){if(!r)return 3;const p=this.mw_timer_permille(r,t);return p<=150?2:p<=400?1:0},
+ mw_vote_permille(v,t){return t?Math.floor(v*1000/t):0},
+ mw_dice(seed){return this.mw_rng(seed)%6+1},
+ mw_move(p,r,b){return b?(p+r)%b:0},
+ mw_grade_permille(s,m){return !m?0:s>=m?1000:Math.floor(s*1000/m)},
+ mw_hash(seed){let h=seed>>>0;h^=h>>>16;h=Math.imul(h,2246822519);h^=h>>>13;h=Math.imul(h,3266489917);h^=h>>>16;return h>>>0},
+ mw_wave(x,t){return Math.sin(x+t)},
+ mw_team(seed,i,teams){return teams?this.mw_shuffle_key(seed,i)%teams:0},
+ mw_pair_offset(seed,n){return n<=1?0:this.mw_rng(seed)%(n-1)+1},
+ mw_mastery(s,m){const p=this.mw_grade_permille(s,m);return p>=900?4:p>=750?3:p>=550?2:p>=350?1:0},
+ mw_estimate_score(g,a){if(!a)return g?0:100;const rel=Math.floor(Math.abs(g-a)*1000/a);return rel===0?100:rel<=50?90:rel<=100?75:rel<=250?50:rel<=500?25:0},
+ mw_challenge_code(seed,d){return this.mw_rng((seed^(Math.imul(d,40503)+7))>>>0)%1000},
+ mw_xp(score,streak,mastery){return score+this.mw_streak_bonus(streak)+mastery*25},
+ mw_badge(score,streak){return score>=900&&streak>=5?4:score>=700?3:score>=450?2:score>=200?1:0},
+ mw_rotation(seed,round,n){return n?(this.mw_pick(seed,n)+round)%n:0},
+ mw_particle(seed,i,t){return this.mw_wave((this.mw_hash((seed^i)>>>0)/4294967295)*6.283185307,t)},
+ mw_confetti_angle(seed,i){return this.mw_hash((seed^(Math.imul(i,97)+13))>>>0)%360}
+};
+let E=JS_E, engineName="احتياطي JS";
+async function loadBlood(){
+ try{
+  if(!window.WebAssembly) throw new Error("WebAssembly غير متاح");
+  const bin=atob(WASM_B64), bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  let inst;
+  try{inst=(await WebAssembly.instantiate(bytes.buffer,{})).instance}
+  catch(e){inst=(await WebAssembly.instantiate(bytes,{})).instance}
+  const ex=inst.exports;
+  for(const k of Object.keys(JS_E)) if(typeof ex[k]!=="function") throw new Error("دالة مفقودة "+k);
+  if(ex.mw_score(1,10,0)!==150) throw new Error("اختبار المحرك فشل");
+  E=ex;engineName="Blood WebAssembly";
+ }catch(err){E=JS_E;engineName="احتياطي JS";console.warn("Blood fallback",err)}
+ $("#enginePill").textContent=(engineName.startsWith("Blood")?"🩸":"⚙️")+" المحرك: "+engineName;
+ $("#engineNote").textContent="المحرك العامل الآن: "+engineName+" — 23 دالة للعشوائية والنقاط والمؤقت والفرق والمؤثرات";
+}
+let seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;
+function rnd(){seed=E.mw_rng(seed^Date.now()&0xffffffff);return seed}
+function pickIndex(n){return E.mw_pick(rnd(),n)}
+function shuffled(arr){const s=rnd();return arr.map((v,i)=>[E.mw_shuffle_key(s,i),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+/* ===== الصوت: مكتبة المدرسة الأصلية + مؤثرات مولدة ===== */
+const LIB="https://sc1561.github.io/Class-activities-/assets/media/sounds/";
+const LIB_SOUNDS={click:"Click.mp3",select:"select.mp3",notify:"Notification.mp3",correct:"clap.mp3",perfect:"perfect-score.mp3",wrong:"wrong_answer.mp3",win:"win.mp3",epic:"kingdom-sounds/epic-victory.mp3",count:"countdown-beep.mp3",end:"end-timer.mp3",start:"start-timer.mp3",pickStart:"name-start.mp3",pickStop:"name-stop.mp3",horn:"kingdom-sounds/battle-horn.mp3",crystal:"kingdom-sounds/crystal-ping.mp3",achieve:"kingdom-sounds/achievement-unlock.mp3",boom:"kingdom-sounds/cosmic-explosion.mp3",bell:"kingdom-sounds/ancient-bell.mp3",cheer:"kingdom-sounds/crowd-cheer.mp3"};
+let muted=store.get("mw_muted",false), audioCtx=null; const audioCache={};
+function synth(kind){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const notes={click:[660],select:[520,780],correct:[523,659,784],wrong:[220,165],win:[523,659,784,1046],count:[880],end:[1046,784,1046],boom:[90,60,45],flip:[440,660],pop:[740],dice:[300,420,560]}[kind]||[660];
+  notes.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==="boom"?"sawtooth":"sine";o.frequency.value=f;g.gain.setValueAtTime(.16,audioCtx.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+i*.11+.28);o.connect(g).connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.11);o.stop(audioCtx.currentTime+i*.11+.3)});
+ }catch(e){}
+}
+function sound(kind){
+ if(muted)return;
+ const file=LIB_SOUNDS[kind];
+ if(file){
+  try{
+   const a=audioCache[kind]||(audioCache[kind]=new Audio(LIB+file));
+   a.currentTime=0;a.volume=.85;
+   const p=a.play(); if(p&&p.catch)p.catch(()=>synth(kind));
+   return;
+  }catch(e){}
+ }
+ synth(kind);
+}
+function refreshSoundBtn(){$("#soundBtn").textContent=muted?"🔇 كتم":"🔊 الصوت"}
+$("#soundBtn").onclick=()=>{muted=!muted;store.set("mw_muted",muted);refreshSoundBtn();if(!muted)sound("select");toast(muted?"كُتم الصوت":"شُغّل الصوت")};
+refreshSoundBtn();
+/* ===== الحالة والتقارير ===== */
+const MISSIONS=[
+ ["lighthouse","🗼","منارة الاختيار","مشاركة عادلة دون تكرار ونقاط مشاركة","عدالة المشاركة","#07889b"],
+ ["crew","⛵","طاقم الرحلة","فرق متوازنة جاهزة بأسماء الشعبة","تعلم تعاوني","#06b6a4"],
+ ["treasure","💎","كنز الأسئلة","مراحل ومستويات ونقاط سرعة وسلسلة وإتقان","تقويم تكويني","#f6b73c"],
+ ["sails","🏁","سباق الأشرعة","منافسة فريقين بنرد Blood وخط نهاية","دافعية وسرعة","#ff6b5f"],
+ ["letters","🧭","بوصلات الحروف","لوحة حروف واستراتيجية فريقين","استرجاع نشط","#7c5cff"],
+ ["ideas","🔬","مختبر الأفكار","فكّر-زاوج-شارك بمراحل مؤقتة","حوار وتفكير","#00a6a6"],
+ ["exit","🚦","إشارة الوصول","قياس فهم ختامي لحظي بالألوان","بطاقة خروج","#22c55e"],
+ ["error","🎣","صيّاد الأخطاء","اكتشاف الخطأ وتصحيحه وتبريره","تفكير ناقد","#ff9f43"],
+ ["corners","⚓","مرافئ الرأي","تصويت ونقاش بأربعة مواقف","جدل أكاديمي","#118ab2"],
+ ["bomb","💣","مؤقت الموجة","إدارة وقت وقنبلة معرفة متنقلة","انتباه وتركيز","#e63946"],
+ ["factory","🏭","مصنع النشاط","برومبت ذكاء واستيراد أسئلة الدرس","صناعة المعلم","#073b4c"],
+ ["report","📊","مركز القيادة","نقاط ومستويات وتقرير حصة قابل للتصدير","بيانات للمعلم","#5a189a"]
+];
+let students={}, className=store.get("mw_class",""), absentMap=store.get("mw_absent",{});
+let points=store.get("mw_points",{}), sessionLog=store.get("mw_log",[]);
+let picked=new Set(), currentPick="", teams=[], teamScores=[];
+const starterQuestions=[
+ {q:"ما وحدة قياس سعة التخزين الأكبر؟",choices:["كيلوبايت","ميجابايت","جيجابايت","بايت"],answer:2,hint:"رتّبها من الأصغر إلى الأكبر"},
+ {q:"أي جهاز يُدخل الصوت إلى الحاسوب؟",choices:["السماعة","الميكروفون","الشاشة","الطابعة"],answer:1,hint:"يفكر في التسجيل"},
+ {q:"ما ناتج 15 × 4؟",choices:["45","50","60","75"],answer:2,hint:"15+15+15+15"},
+ {q:"أي كوكب يُعرف بالكوكب الأحمر؟",choices:["الزهرة","المريخ","زحل","عطارد"],answer:1,hint:"لونه بسبب أكسيد الحديد"},
+ {q:"ما عاصمة سلطنة عُمان؟",choices:["صلالة","نزوى","مسقط","صحار"],answer:2,hint:"مدينة ساحلية في الشمال الشرقي"},
+ {q:"في البرمجة، ما وظيفة الشرط؟",choices:["تكرار دائم","اتخاذ قرار","حذف البيانات","تغيير اللون"],answer:1,hint:"إذا حدث كذا فافعل كذا"},
+ {q:"أي مما يلي كلمة مرور أقوى؟",choices:["123456","اسم المدرسة","A7!m9#Q2","password"],answer:2,hint:"تنوع وطول وعشوائية"},
+ {q:"ما الغاز الذي تحتاجه النباتات لصنع غذائها؟",choices:["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],answer:1,hint:"تمتصه من الهواء"},
+ {q:"إذا كان لديك 3 فرق في كل فريق 8 طلاب، فكم طالبًا؟",choices:["11","18","24","32"],answer:2,hint:"3 × 8"},
+ {q:"ما امتداد ملفات الصور الشائع؟",choices:[".mp3",".jpg",".docx",".exe"],answer:1,hint:"يبدأ بحرف J"},
+ {q:"أي أداة تستخدم لقياس درجة الحرارة؟",choices:["المسطرة","الميزان","الترمومتر","البوصلة"],answer:2,hint:"قد يكون رقميًا"},
+ {q:"ما أول خطوة آمنة عند وصول رابط مجهول؟",choices:["فتحه فورًا","إرساله للأصدقاء","عدم فتحه وإخبار معلم أو ولي أمر","إدخال كلمة المرور"],answer:2,hint:"السلامة أولًا"}
+];
+let questions=store.get("mw_questions",null)||starterQuestions.slice();
+let questionSource=store.get("mw_qsource","الأسئلة الانطلاقية");
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function logEvent(type,detail){sessionLog.unshift({time:new Date().toISOString(),class:className,type,detail});sessionLog=sessionLog.slice(0,300);store.set("mw_log",sessionLog)}
+function addPoints(name,n,why){if(!name)return;const k=className+"|"+name;points[k]=(points[k]||0)+n;store.set("mw_points",points);logEvent("نقاط",name+" +"+n+" ("+why+")")}
+function levelOf(p){return p>=120?"🏆 قبطان المعرفة":p>=70?"🌟 ملاح متميز":p>=35?"⛵ بحّار نشط":p>=15?"🌊 راكب موجة":"🐚 بداية الرحلة"}
+function roster(){return students[className]||[]}
+function present(){const a=new Set(absentMap[className]||[]);return roster().filter(n=>!a.has(n))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function confetti(){const colors=["#07889b","#06b6a4","#ffc857","#ff6b5f","#7c5cff"];for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";d.style.left=(E.mw_pick(rnd(),100))+"vw";d.style.background=colors[i%colors.length];d.style.animationDelay=(i%12)*.05+"s";d.style.transform="rotate("+E.mw_confetti_angle(rnd(),i)+"deg)";document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function showView(id){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));window.scrollTo({top:0,behavior:"smooth"});sound("click");if(id==="report")renderReport()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showView(b.dataset.go)});
+/* ===== تحميل الأسماء والشعب ===== */
+async function loadStudents(){
+ try{const r=await fetch("data/students.json");if(!r.ok)throw new Error(r.status);students=await r.json()}
+ catch(e){students={};toast("تعذر تحميل أسماء الطلاب")}
+ const names=Object.keys(students);
+ if(!names.includes(className))className=names[0]||"";
+ $("#classSelect").innerHTML=names.map(n=>`<option ${n===className?"selected":""}>${esc(n)}</option>`).join("");
+ renderClass();updateQuestionStatus();
+}
+function renderClass(){
+ store.set("mw_class",className);picked.clear();currentPick="";
+ const all=roster(),pres=present(),abs=new Set(absentMap[className]||[]);
+ $("#rosterPreview").innerHTML=`<span class="chip">👥 ${all.length} طالبًا</span><span class="chip">✅ حاضر ${pres.length}</span><span class="chip">🚫 غائب ${all.length-pres.length}</span>`+pres.slice(0,10).map(n=>`<span class="chip">${esc(n)}</span>`).join("")+(pres.length>10?`<span class="chip">+${pres.length-10} آخرين</span>`:"");
+ renderAttendance();
+}
+$("#classSelect").onchange=e=>{className=e.target.value;sound("select");renderClass();toast("الشعبة: "+className);logEvent("شعبة","اختيار "+className)};
+function renderAttendance(){
+ const q=($("#rosterSearch")?.value||"").trim(),abs=new Set(absentMap[className]||[]);
+ $("#attendanceInfo").textContent=`${className}: حاضر ${present().length} من ${roster().length}`;
+ $("#rosterGrid").innerHTML=roster().filter(n=>!q||n.includes(q)).map(n=>`<button class="student ${abs.has(n)?"absent":""}" data-student="${esc(n)}">${abs.has(n)?"🚫":"✅"} ${esc(n)}</button>`).join("");
+ $$("#rosterGrid .student").forEach(b=>b.onclick=()=>{
+  const n=b.dataset.student,a=new Set(absentMap[className]||[]);
+  a.has(n)?a.delete(n):a.add(n);absentMap[className]=[...a];store.set("mw_absent",absentMap);sound(a.has(n)?"wrong":"correct");renderClass();
+ });
+}
+$("#rosterSearch").oninput=renderAttendance;
+$("#clearAbsent").onclick=()=>{absentMap[className]=[];store.set("mw_absent",absentMap);sound("correct");renderClass()};
+/* ===== بطاقات المهمات ===== */
+$("#missions").innerHTML=MISSIONS.map(m=>`<button class="mission" style="--c:${m[5]}" data-go="${m[0]}"><span class="icon">${m[1]}</span><h3>${m[2]}</h3><p>${m[3]}</p><span class="tag">${m[4]}</span></button>`).join("");
+/* ===== منارة الاختيار ===== */
+$("#pickBtn").onclick=()=>{
+ const pool=present().filter(n=>!picked.has(n));
+ if(!pool.length){toast("شارك الجميع! ابدأ دورة جديدة");sound("win");confetti();return}
+ sound("pickStart");let ticks=0;
+ const iv=setInterval(()=>{$("#pickName").textContent=present()[pickIndex(present().length)];synth("pop");if(++ticks>12){clearInterval(iv);currentPick=pool[pickIndex(pool.length)];picked.add(currentPick);$("#pickName").textContent=currentPick;$("#pickInfo").textContent=`${className} — شارك ${picked.size} من ${present().length}`;const p=points[className+"|"+currentPick]||0;$("#pickScore").textContent=`نقاطه: ${p} — ${levelOf(p)}`;sound("pickStop");logEvent("منارة الاختيار",currentPick)}},85);
+};
+$("#awardBtn").onclick=()=>{if(!currentPick)return toast("اختر طالبًا أولًا");addPoints(currentPick,5,"مشاركة");sound("achieve");const p=points[className+"|"+currentPick];$("#pickScore").textContent=`نقاطه: ${p} — ${levelOf(p)}`;toast("+5 نقاط لـ"+currentPick)};
+$("#resetPick").onclick=()=>{picked.clear();currentPick="";$("#pickName").textContent="دورة جديدة";$("#pickInfo").textContent="جاهز؟";$("#pickScore").textContent="";sound("select")};
+/* ===== طاقم الرحلة ===== */
+const TEAM_NAMES=["أشرعة النور","موجة الإبداع","نجوم البحر","صقور المعرفة","لآلئ الخليج","رياح التحدي"],TEAM_COLORS=["#07889b","#ff6b5f","#f6b73c","#7c5cff","#06b6a4","#e63946"];
+function makeTeams(){
+ const count=+$("#teamCount").value,list=shuffled(present());
+ teams=Array.from({length:count},()=>[]);teamScores=Array(count).fill(0);
+ list.forEach((n,i)=>teams[E.mw_team(seed,i,count)].push(n));
+ // توازن دقيق: إعادة توزيع دورية بعد الخلط إن اختلفت الأحجام بأكثر من واحد
+ const sizes=teams.map(t=>t.length);if(Math.max(...sizes)-Math.min(...sizes)>1){teams=Array.from({length:count},()=>[]);list.forEach((n,i)=>teams[i%count].push(n))}
+ renderTeams();sound("horn");logEvent("طاقم الرحلة",count+" فرق من "+list.length+" طالبًا");
+}
+function renderTeams(){
+ $("#teamsBox").innerHTML=teams.map((t,i)=>`<div class="teamCard" style="--c:${TEAM_COLORS[i]}"><h3>${["⛵","🌊","⭐","🦅","💎","🌪️"][i]} ${TEAM_NAMES[i]} <span class="hint">(${t.length})</span></h3><div class="row"><span class="score" id="ts-${i}">${teamScores[i]}</span><button class="btn ghost" data-team="${i}" data-delta="10">+10</button><button class="btn ghost" data-team="${i}" data-delta="-10">-10</button></div><ul>${t.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("");
+ $$("#teamsBox [data-team]").forEach(b=>b.onclick=()=>{const i=+b.dataset.team;teamScores[i]+= +b.dataset.delta;$("#ts-"+i).textContent=teamScores[i];sound(+b.dataset.delta>0?"correct":"wrong")});
+}
+$("#makeTeams").onclick=makeTeams;$("#shuffleTeams").onclick=makeTeams;
+</script>
+<script>
+/* ===== كنز الأسئلة: مراحل ومستويات وإتقان ===== */
+let quiz={list:[],i:0,score:0,streak:0,correct:0,left:0,timer:null,locked:true,student:""};
+function quizStage(i,total){const p=total?i/total:0;return p<.34?"المرحلة 1: الإحماء 🌱":p<.72?"المرحلة 2: التعمق 🔍":"المرحلة 3: القمة 🏔️"}
+function startQuiz(){
+ quiz={list:shuffled(questions),i:0,score:0,streak:0,correct:0,left:20,timer:null,locked:false,student:present()[pickIndex(present().length)]||""};
+ sound("horn");showQuiz();logEvent("كنز الأسئلة","بدء جولة "+quiz.list.length+" سؤالًا — "+questionSource);
+}
+function showQuiz(){
+ clearInterval(quiz.timer);
+ if(quiz.i>=quiz.list.length){
+  const mastery=["بداية","نامٍ","مقترب","متقن","متميز"][E.mw_mastery(quiz.correct,quiz.list.length)];
+  const badge=["—","برونز 🥉","فضة 🥈","ذهب 🥇","أسطورة 👑"][E.mw_badge(quiz.score,quiz.streak)];
+  $("#quizQ").textContent=`انتهى الكنز! ${quiz.correct}/${quiz.list.length} صحيحة`;
+  $("#quizFeedback").textContent=`النقاط ${quiz.score} — الإتقان: ${mastery} — الشارة: ${badge}`;
+  $("#quizChoices").innerHTML="";$("#quizTimer").textContent="";$("#quizBar").style.width="100%";
+  sound("epic");confetti();logEvent("كنز الأسئلة",`نتيجة ${quiz.correct}/${quiz.list.length}، نقاط ${quiz.score}، إتقان ${mastery}`);
+  return;
+ }
+ const q=quiz.list[quiz.i];quiz.left=20;quiz.locked=false;
+ quiz.student=present()[pickIndex(present().length)]||"";
+ $("#quizMeta").textContent=`${quizStage(quiz.i,quiz.list.length)} — سؤال ${quiz.i+1}/${quiz.list.length} — الدور: ${quiz.student}`;
+ $("#quizScore").textContent="النقاط: "+quiz.score;$("#quizStreak").textContent="السلسلة: "+quiz.streak+" 🔥";
+ $("#quizQ").textContent=q.q;$("#quizFeedback").textContent="";
+ $("#quizBar").style.width=(quiz.i/quiz.list.length*100)+"%";
+ $("#quizChoices").innerHTML=q.choices.map((c,i)=>`<button class="choice" data-i="${i}">${"أبجد"[i]||i+1}. ${esc(c)}</button>`).join("");
+ $$("#quizChoices .choice").forEach(b=>b.onclick=()=>answerQuiz(+b.dataset.i,b));
+ const tick=()=>{$("#quizTimer").textContent="⏱ "+quiz.left+" ثانية";$("#quizTimer").className="hint"+(quiz.left<=5?" danger":"");if(quiz.left<=5&&quiz.left>0)sound("count");if(quiz.left<=0){clearInterval(quiz.timer);if(!quiz.locked)answerQuiz(-1,null)}quiz.left--};
+ tick();quiz.timer=setInterval(tick,1000);
+}
+function answerQuiz(i,btn){
+ if(quiz.locked)return;quiz.locked=true;clearInterval(quiz.timer);
+ const q=quiz.list[quiz.i],ok=i===q.answer;
+ $$("#quizChoices .choice").forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ if(ok){quiz.streak++;quiz.correct++;const gained=E.mw_score(1,Math.max(0,quiz.left+1),quiz.streak);quiz.score+=gained;addPoints(quiz.student,10,"إجابة صحيحة في الكنز");$("#quizFeedback").textContent=`✅ أحسنت ${quiz.student}! +${gained} نقطة`;sound(quiz.streak>=3?"perfect":"correct")}
+ else{quiz.streak=0;$("#quizFeedback").textContent=(i<0?"⏰ انتهى الوقت. ":"❌ ليست الإجابة. ")+"الصواب: "+q.choices[q.answer];sound("wrong")}
+ $("#quizScore").textContent="النقاط: "+quiz.score;$("#quizStreak").textContent="السلسلة: "+quiz.streak+" 🔥";
+}
+$("#quizStart").onclick=startQuiz;
+$("#quizNext").onclick=()=>{if(!quiz.list.length)return startQuiz();quiz.i++;sound("select");showQuiz()};
+$("#quizHint").onclick=()=>{const q=quiz.list[quiz.i];if(q){$("#quizFeedback").textContent="💡 "+(q.hint||"فكّر في الكلمات المفتاحية في السؤال");sound("crystal")}};
+/* ===== سباق الأشرعة ===== */
+let race={pos:[0,0],turn:0,list:[],i:0,locked:true,goal:12};
+function renderRace(){
+ $("#raceTracks").innerHTML=[0,1].map(t=>`<div class="teamCard" style="--c:${t?"#ff6b5f":"#07889b"}"><h3>${t?"🟠 الشراع المرجاني":"🔵 الشراع الأزرق"} — ${race.pos[t]}/${race.goal}</h3><div class="bar"><i style="width:${race.pos[t]/race.goal*100}%"></i></div><div style="font-size:1.8rem;margin-top:8px">${"🌊".repeat(Math.min(race.pos[t],12))}⛵</div></div>`).join("");
+}
+function startRace(){race={pos:[0,0],turn:pickIndex(2),list:shuffled(questions),i:0,locked:false,goal:12};sound("horn");renderRace();showRace();logEvent("سباق الأشرعة","بدء سباق")}
+function showRace(){
+ if(race.pos[0]>=race.goal||race.pos[1]>=race.goal){const w=race.pos[0]>race.pos[1]?0:1;$("#raceQ").textContent="🏆 فاز "+(w?"الشراع المرجاني":"الشراع الأزرق");$("#raceFeedback").textContent="رحلة موفقة يا أبطال!";$("#raceChoices").innerHTML="";sound("epic");confetti();logEvent("سباق الأشرعة","فاز "+(w?"المرجاني":"الأزرق"));return}
+ if(race.i>=race.list.length){race.list=shuffled(questions);race.i=0}
+ const q=race.list[race.i];race.locked=false;
+ $("#raceTurn").textContent="الدور: "+(race.turn?"🟠 الشراع المرجاني":"🔵 الشراع الأزرق");
+ $("#raceQ").textContent=q.q;$("#raceFeedback").textContent="";
+ $("#raceChoices").innerHTML=q.choices.map((c,i)=>`<button class="choice" data-i="${i}">${esc(c)}</button>`).join("");
+ $$("#raceChoices .choice").forEach(b=>b.onclick=()=>{
+  if(race.locked)return;race.locked=true;const ok=+b.dataset.i===q.answer;
+  $$("#raceChoices .choice").forEach((x,j)=>{x.disabled=true;if(j===q.answer)x.classList.add("correct");else if(x===b)x.classList.add("wrong")});
+  if(ok){const steps=E.mw_dice(rnd());race.pos[race.turn]=Math.min(race.goal,race.pos[race.turn]+steps);$("#raceFeedback").textContent=`✅ صحيحة! نرد Blood أعطى ${steps} خطوات`;sound("correct")}
+  else{$("#raceFeedback").textContent="❌ الصواب: "+q.choices[q.answer];sound("wrong")}
+  renderRace();race.turn=1-race.turn;race.i++;setTimeout(showRace,1700);
+ });
+}
+$("#raceStart").onclick=startRace;renderRace();
+/* ===== بوصلات الحروف ===== */
+const LETTERS="أبتثجحخدذرزسشصضطظعغفقكلمنهوية".split("");
+let letters={owner:{},turn:0,current:"",list:[],i:0,locked:true};
+function renderLetters(){
+ $("#lettersBox").innerHTML=LETTERS.map(l=>`<button class="letter ${letters.owner[l]===0?"a":letters.owner[l]===1?"b":""}" data-l="${l}">${l}</button>`).join("");
+ $$("#lettersBox .letter").forEach(b=>b.onclick=()=>chooseLetter(b.dataset.l));
+ const a=Object.values(letters.owner).filter(v=>v===0).length,b=Object.values(letters.owner).filter(v=>v===1).length;
+ $("#letterScore").textContent=`أزرق ${a} — مرجاني ${b}`;$("#letterTurn").textContent="الدور: "+(letters.turn?"الفريق المرجاني 🟠":"الفريق الأزرق 🔵");
+}
+function chooseLetter(l){
+ if(letters.owner[l]!==undefined)return toast("هذه الخلية مأخوذة");
+ if(!letters.list.length){letters.list=shuffled(questions);letters.i=0}
+ if(letters.i>=letters.list.length){letters.list=shuffled(questions);letters.i=0}
+ letters.current=l;letters.locked=false;const q=letters.list[letters.i];
+ $("#letterQ").textContent=`حرف «${l}» — ${q.q}`;$("#letterFeedback").textContent="";sound("select");
+ $("#letterChoices").innerHTML=q.choices.map((c,i)=>`<button class="choice" data-i="${i}">${esc(c)}</button>`).join("");
+ $$("#letterChoices .choice").forEach(btn=>btn.onclick=()=>{
+  if(letters.locked)return;letters.locked=true;const ok=+btn.dataset.i===q.answer;
+  $$("#letterChoices .choice").forEach((x,j)=>{x.disabled=true;if(j===q.answer)x.classList.add("correct");else if(x===btn)x.classList.add("wrong")});
+  if(ok){letters.owner[l]=letters.turn;$("#letterFeedback").textContent="✅ الخلية لكم!";sound("achieve")}
+  else{$("#letterFeedback").textContent="❌ الصواب: "+q.choices[q.answer];sound("wrong")}
+  letters.turn=1-letters.turn;letters.i++;renderLetters();
+  if(Object.keys(letters.owner).length===LETTERS.length){sound("epic");confetti();logEvent("بوصلات الحروف",$("#letterScore").textContent)}
+ });
+}
+$("#lettersReset").onclick=()=>{letters={owner:{},turn:0,current:"",list:shuffled(questions),i:0,locked:true};$("#letterQ").textContent="اختر حرفًا من اللوحة";$("#letterChoices").innerHTML="";renderLetters();sound("select")};
+renderLetters();
+/* ===== مختبر الأفكار ===== */
+let ideaIv=null;
+function fmt(sec){return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function runTimer(sec,label,el,infoEl,done){
+ clearInterval(ideaIv);let left=sec;
+ const tick=()=>{el.textContent=fmt(Math.max(0,left));el.classList.toggle("danger",left<=5);if(infoEl)infoEl.textContent=label;if(left<=5&&left>0)sound("count");if(left<=0){clearInterval(ideaIv);sound("end");if(done)done();return}left--};
+ tick();ideaIv=setInterval(tick,1000);
+}
+$$("[data-idea]").forEach(b=>b.onclick=()=>{const [sec,label]=b.dataset.idea.split(":");sound("start");runTimer(+sec,label+" — "+$("#ideaPrompt").value,$("#ideaTimer"),$("#ideaStage"),()=>{$("#ideaStage").textContent="انتهت المرحلة ✅"});logEvent("مختبر الأفكار",label)});
+$("#ideaStop").onclick=()=>{clearInterval(ideaIv);sound("select")};
+$("#ideaPairBtn").onclick=()=>{const p=present();if(p.length<2)return;const a=pickIndex(p.length),b=(a+E.mw_pair_offset(rnd(),p.length))%p.length;$("#ideaPair").textContent=`👥 ${p[a]} + ${p[b]}`;sound("crystal")};
+/* ===== إشارة الوصول ===== */
+let exitVotes={green:0,yellow:0,red:0};
+function renderExit(){const t=exitVotes.green+exitVotes.yellow+exitVotes.red;for(const k of Object.keys(exitVotes)){$("#exit-"+k).textContent=exitVotes[k];$("#exitp-"+k).textContent=(E.mw_vote_permille(exitVotes[k],t)/10)+"%"} $("#exitInfo").textContent=t?`شارك ${t} طالبًا — الفهم الأخضر ${E.mw_vote_permille(exitVotes.green,t)/10}%`:"بانتظار أول إشارة"}
+$$("[data-exit]").forEach(b=>b.onclick=()=>{exitVotes[b.dataset.exit]++;sound("pop");renderExit();logEvent("إشارة الوصول",b.dataset.exit)});
+$("#exitReset").onclick=()=>{exitVotes={green:0,yellow:0,red:0};renderExit();sound("select")};
+$("#exitPick").onclick=()=>{const p=present();const n=p[pickIndex(p.length)];$("#exitInfo").textContent="🎤 يشرح لنا: "+n;sound("bell");addPoints(n,5,"شرح ختامي")};
+renderExit();
+/* ===== صياد الأخطاء ===== */
+const ERRORS=[
+ ["الماء يغلي عند درجة حرارة 50 مئوية في الظروف العادية.","يغلي عند 100 درجة مئوية في الظروف العادية."],
+ ["ناتج 7 × 8 يساوي 54.","الناتج 56."],
+ ["عاصمة سلطنة عُمان هي صلالة.","العاصمة مسقط، وصلالة مدينة في ظفار."],
+ ["الفيروسات كائنات حية تتكاثر وحدها خارج الخلية.","الفيروسات تحتاج خلية عائلة للتكاثر."],
+ ["كلمة المرور القوية هي تاريخ الميلاد.","القوية طويلة ومتنوعة وغير متوقعة."],
+ ["الشمس تدور حول الأرض كل يوم.","الأرض تدور حول محورها وحول الشمس."],
+ ["الفاعل في جملة «كتبَ الطالبُ الدرسَ» هو الدرسَ.","الفاعل: الطالبُ، والدرسَ مفعول به."],
+ ["الكيلوبايت أكبر من الجيجابايت.","الجيجابايت أكبر بكثير."],
+ ["النبات يصنع غذاءه في الجذور فقط.","التمثيل الضوئي يحدث غالبًا في الأوراق."],
+ ["إذا زدنا مقاومة الدائرة الكهربائية زاد التيار دائمًا.","عند ثبات الجهد، زيادة المقاومة تنقص التيار."]
+];
+let errorIdx=-1;
+$("#errorNew").onclick=()=>{errorIdx=pickIndex(ERRORS.length);$("#errorText").textContent=ERRORS[errorIdx][0];$("#errorAnswer").textContent="أين الخطأ؟ علّل إجابتك.";$("#errorInfo").textContent="";sound("horn")};
+$("#errorReveal").onclick=()=>{if(errorIdx<0)return toast("اعرض عبارة أولًا");$("#errorAnswer").textContent="✅ التصحيح: "+ERRORS[errorIdx][1];sound("achieve");logEvent("صياد الأخطاء",ERRORS[errorIdx][0])};
+$("#errorPick").onclick=()=>{const p=present();const n=p[pickIndex(p.length)];$("#errorInfo").textContent="🎣 الصيّاد: "+n;sound("bell");addPoints(n,5,"صيد خطأ")};
+/* ===== مرافئ الرأي ===== */
+const CORNERS=[["أوافق بقوة","#07889b"],["أوافق جزئيًا","#06b6a4"],["أحتاج دليلًا","#f6b73c"],["لا أوافق","#ff6b5f"]];
+let cornerVotes=[0,0,0,0];
+function renderCorners(){const t=cornerVotes.reduce((a,b)=>a+b,0);$("#cornersBox").innerHTML=CORNERS.map((c,i)=>`<button class="voteCard" data-corner="${i}" style="background:linear-gradient(145deg,${c[1]},${c[1]}cc)">${c[0]}<b>${cornerVotes[i]}</b><span>${E.mw_vote_permille(cornerVotes[i],t)/10}%</span></button>`).join("");$$("#cornersBox [data-corner]").forEach(b=>b.onclick=()=>{cornerVotes[+b.dataset.corner]++;sound("pop");renderCorners()});$("#cornersInfo").textContent=t?`صوّت ${t} طالبًا على: ${$("#cornerPrompt").value}`:"بانتظار التصويت"}
+$("#cornersReset").onclick=()=>{cornerVotes=[0,0,0,0];renderCorners();sound("select")};
+$("#cornersPick").onclick=()=>{const p=present();const n=p[pickIndex(p.length)];$("#cornersInfo").textContent="🎤 يدافع عن موقفه: "+n;sound("bell");addPoints(n,5,"نقاش مرافئ الرأي");logEvent("مرافئ الرأي",$("#cornerPrompt").value+" — "+cornerVotes.join("/"))};
+renderCorners();
+/* ===== مؤقت الموجة والقنبلة ===== */
+let bomb={iv:null,left:0,total:0,holder:"",active:false};
+function renderBomb(){$("#bombTimer").textContent=fmt(Math.max(0,bomb.left));$("#bombTimer").classList.toggle("danger",bomb.left<=5&&bomb.left>0);$("#bombBar").style.width=(E.mw_timer_permille(bomb.left*1000,bomb.total*1000)/10)+"%"}
+function startCountdown(sec,label,onEnd){
+ clearInterval(bomb.iv);bomb.left=sec;bomb.total=sec;bomb.active=true;renderBomb();$("#bombInfo").textContent=label;sound("start");
+ bomb.iv=setInterval(()=>{bomb.left--;renderBomb();if(bomb.left<=5&&bomb.left>0)sound("count");if(bomb.left<=0){clearInterval(bomb.iv);bomb.active=false;if(onEnd)onEnd();else{$("#bombInfo").textContent="انتهى الوقت ✅";sound("end")}}},1000);
+}
+$$("[data-min]").forEach(b=>b.onclick=()=>{bomb.holder="";$("#bombHolder").textContent="";startCountdown(+b.dataset.min*60,"مؤقت صفّي — ركّزوا 🌊")});
+$("#bombStart").onclick=()=>{
+ const p=present();bomb.holder=p[pickIndex(p.length)];$("#bombHolder").textContent="💣 عند: "+bomb.holder;
+ const sec=20+E.mw_pick(rnd(),31);
+ startCountdown(sec,"قنبلة المعرفة! أجب ومرّرها قبل الانفجار",()=>{$("#bombInfo").textContent="💥 انفجرت القنبلة!";$("#bombHolder").textContent="يجيب الآن: "+bomb.holder;sound("boom");confetti();logEvent("قنبلة المعرفة","انفجرت عند "+bomb.holder)});
+};
+$("#bombPass").onclick=()=>{if(!bomb.active)return toast("ابدأ القنبلة أولًا");const p=present();let n=bomb.holder;while(n===bomb.holder&&p.length>1)n=p[pickIndex(p.length)];bomb.holder=n;$("#bombHolder").textContent="💣 عند: "+n;sound("pop")};
+$("#bombStop").onclick=()=>{clearInterval(bomb.iv);bomb.active=false;$("#bombInfo").textContent="أُوقف المؤقت";sound("select")};
+bomb.left=180;bomb.total=180;renderBomb();
+</script>
+<script>
+/* ===== مصنع النشاط: برومبت + قالب + استيراد ===== */
+function updateQuestionStatus(){$("#questionStatus").textContent=`الأسئلة الحالية: ${questions.length} (${questionSource})`;$("#importInfo").innerHTML=`الأسئلة العاملة الآن: <b>${questions.length}</b> — المصدر: ${esc(questionSource)}. ستعمل في كنز الأسئلة وسباق الأشرعة وبوصلات الحروف.`}
+function makePrompt(){
+ const s=$("#aiSubject").value.trim()||"المادة",g=$("#aiGrade").value,l=$("#aiLesson").value.trim()||"الدرس المرفق",n=$("#aiCount").value,lv=$("#aiLevel").value,ty=$("#aiType").value;
+ $("#aiPrompt").value=`أنت مصمم تقويم تربوي خبير. سأرفق لك صفحات درس من كتاب ${s} للصف ${g}، عنوان الدرس: «${l}».
 
-/* خلفية نجوم/جسيمات بمحرك Blood */
-(function(){const c=$("stars"),x=c.getContext("2d");let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
-const B=window.BloodEngine;let t=0;(function draw(){t+=0.012;x.clearRect(0,0,W,H);
-for(let i=0;i<110;i++){const h=B?B.engine.ca_hash(i*7919+13):i*2654435761%4294967296;
-const px=(h%1000)/1000*W, py=((h>>10)%1000)/1000*H + (B?B.engine.ca_wave(i,t)*14:Math.sin(i+t)*14);
-const r=1+((h>>20)%3);x.beginPath();x.arc(px,(py+H)%H,r,0,7);
-x.fillStyle=i%5?"rgba(255,255,255,.75)":"rgba(245,196,81,.9)";x.fill()}
-requestAnimationFrame(draw)})()})();
+المطلوب: أنشئ ${n} سؤالًا من نوع ${ty}، بمستوى ${lv}، معتمدًا فقط على محتوى الصفحات المرفقة دون إضافة معلومات خارجية.
 
-/* الشعب والأسماء الجاهزة */
-let rosters={};
-fetch("data/studentData.json").then(r=>r.json()).then(d=>{rosters=d;const sel=$("classSel");sel.innerHTML='<option value="">— اختر شعبتك —</option>';
-Object.keys(d).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k+" ("+d[k].length+" طالبًا)";sel.append(o)});
-const saved=localStorage.getItem("classact_selected_class");if(saved&&d[saved]){sel.value=saved;showClass(saved)}
-}).catch(()=>{$("classInfo").textContent="تعذر تحميل قائمة الشعب، لكنها موجودة داخل كل نشاط."});
-function showClass(k){const names=rosters[k]||[];localStorage.setItem("classact_selected_class",k);
-$("classInfo").textContent="✅ "+k+": "+names.length+" طالبًا جاهزون داخل الأنشطة، دون إدخال أي اسم.";
-$("namePreview").innerHTML=names.slice(0,8).map(n=>"<span>"+n.split(" ").slice(0,3).join(" ")+"</span>").join("")+(names.length>8?"<span>… و"+(names.length-8)+" آخرون</span>":"");chime()}
-$("classSel").onchange=e=>{if(e.target.value)showClass(e.target.value)};
+شروط الجودة:
+1. صحة علمية كاملة ولغة عربية سليمة مناسبة للصف.
+2. أربعة خيارات متقاربة في الطول، وخيار صحيح واحد فقط، دون تلميح لفظي للإجابة.
+3. تدرج وفق بلوم: تذكّر، فهم، تطبيق، تحليل.
+4. تلميح قصير لكل سؤال يساعد على التفكير ولا يكشف الإجابة.
+5. تنويع موضع الإجابة الصحيحة بين الخيارات.
 
-/* وصول سريع */
-const acts=[
-["🎟️","قرعة الأسماء","اختيار عادل دون تكرار","activities/quraa.html"],
-["🎯","قرعة التحدي","طالب + سؤال + نقاط","activities/quraa-challenge.html"],
-["🎴","بطاقات الأسماء","بطاقة تنقلب لكل طالب","activities/names-wheel.html"],
-["🧩","مسابقة الحروف","لوحة حروف لفريقين","activities/Blockbusters.html"],
-["💣","القنبلة المؤقتة","أسئلة سريعة قبل الانفجار","activities/bomb-timer.html"],
-["⏱️","المؤقت التفاعلي","سؤال وزمن وإعادة للأخطاء","activities/timer.html"],
-["🏆","مملكة التحديات","خمس مراحل حتى التاج","activities/kingdoms-center.html"],
-["🥇","تحدي الفرق","منافسة جماعية بالنقاط","activities/challenges.html"],
-["🧠","تحدي المحاور","محاور × مستويات نقاط","activities/axis-challenge.html"],
-["🔗","سلاسل المعرفة","ابنِ سلسلة إجابات صحيحة","activities/knowledge-chains.html"],
-["🏁","سباق المعرفة","فرق تتسابق بالأسئلة","activities/knowledge-race.html"],
-["🔺","هرم المعرفة","مستويات بلوم الستة","activities/pyramid-knowledge.html"],
-["🏘️","مونوبولي عُمان","نرد ومدن وأسئلة الدرس","activities/monopoly-oman.html"],
-["🕵️","من هو؟","أدلة متدرجة حتى الهوية","activities/whois.html"],
-["🗳️","صوّت وقرّر","قضايا نقاش وتصويت","activities/vote.html"],
-["✍️","كوّن قصة","بطاقات تحدٍّ قصصي","activities/create-story.html"],
-["📸","البطاقات الذكية","تقويم جماعي بالكاميرا","smart-cards/index.html"],
-["🧠✨","أنشطة مبتكرة","بطاقة خروج وفكّر-زاوج-شارك","activities/innovative.html"]];
-$("quick").innerHTML=acts.map(a=>'<a class="act" href="'+a[3]+'"><span class="i">'+a[0]+'</span><b>'+a[1]+'</b><small>'+a[2]+'</small></a>').join("");
-
-/* فحص ملف .classact وتوجيهه لنشاطه */
-const routes={"smart-cards":"smart-cards/index.html","random":"activities/random.html","knowledge-chains":"activities/knowledge-chains.html","knowledge-race":"activities/knowledge-race.html","blockbusters":"activities/Blockbusters.html","bomb-timer":"activities/bomb-timer.html","kingdoms":"activities/kingdoms-center.html","team-challenge":"activities/challenges.html","create-story":"activities/create-story.html","vote":"activities/vote.html","whois":"activities/whois.html","monopoly-oman":"activities/monopoly-oman.html","tower-game":"activities/tower-game.html","pyramid-knowledge":"activities/pyramid-knowledge.html","names-wheel":"activities/names-wheel.html","axis-challenge":"activities/axis-challenge.html","quraa-challenge":"activities/quraa-challenge.html","timer":"activities/timer.html"};
-$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
-try{const pack=JSON.parse(await f.text());
-if(!["classact","classact-axis"].includes(pack.format)||!Array.isArray(pack.questions)||!pack.questions.length)throw new Error("bad");
-const url=routes[pack.activityType];if(!url)throw new Error("type");
-try{localStorage.setItem("classact_pending_pack",JSON.stringify(pack))}catch(_){}
-$("importInfo").innerHTML="✅ ملف صالح: «"+(pack.metadata?.title||"نشاط")+"» — "+pack.questions.length+" سؤالًا لنشاط "+pack.activityType+
-'<br><a class="btn gold" href="'+url+'">▶ افتح النشاط واستورد الملف فيه</a>';chime();
-}catch(err){$("importInfo").textContent="❌ هذا الملف ليس .classact صالحًا. افحصه في مركز إعداد الأنشطة (قسم فحص قالب جاهز).";chime(false)}};
-</script></body></html>
+أخرج النتيجة ملف JSON فقط دون أي شرح، بهذه الصيغة حرفيًا:
+{"title":"${l}","subject":"${s}","grade":"${g}","questions":[{"q":"نص السؤال","choices":["خيار1","خيار2","خيار3","خيار4"],"answer":0,"hint":"تلميح قصير"}]}
+حيث answer هو رقم الخيار الصحيح بدءًا من صفر.`;
+ sound("crystal");toast("جاهز البرومبت — انسخه وأرفق صفحات الكتاب");
+}
+$("#aiMake").onclick=makePrompt;
+$("#aiCopy").onclick=async()=>{if(!$("#aiPrompt").value)makePrompt();try{await navigator.clipboard.writeText($("#aiPrompt").value);toast("نُسخ البرومبت ✅");sound("correct")}catch(e){$("#aiPrompt").select();document.execCommand("copy");toast("نُسخ البرومبت ✅")}};
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$("#aiTemplate").onclick=()=>{download("قالب-أسئلة-موجة-الزهراوي.json",JSON.stringify({title:"عنوان الدرس",subject:"المادة",grade:"الصف",questions:[{q:"اكتب السؤال هنا",choices:["خيار1","خيار2","خيار3","خيار4"],answer:0,hint:"تلميح قصير"}]},null,2));sound("select")};
+function normalizeQuestions(data){
+ let list=Array.isArray(data)?data:(data.questions||data.items||data.data||[]);
+ if(!Array.isArray(list))throw new Error("لم أجد قائمة أسئلة");
+ const out=list.map(item=>{
+  const q=item.q||item.question||item.text||item.title;
+  let choices=item.choices||item.options||item.answers||[];
+  if(choices&&!Array.isArray(choices))choices=Object.values(choices);
+  choices=choices.map(c=>typeof c==="string"?c:(c.text||c.label||String(c)));
+  let ans=item.answer??item.correct??item.correctAnswer??item.correctIndex??0;
+  if(typeof ans==="string"){const idx=choices.indexOf(ans);ans=idx>=0?idx:("أبجدABCD".indexOf(ans.trim()[0])%4)}
+  return {q:String(q||"").trim(),choices,answer:+ans,hint:String(item.hint||item.explanation||"").trim()};
+ }).filter(x=>x.q&&x.choices.length>=2&&x.answer>=0&&x.answer<x.choices.length);
+ if(!out.length)throw new Error("لا أسئلة صالحة في الملف");
+ return out;
+}
+function importQuestions(text,source){
+ try{
+  const clean=text.trim().replace(/^```(?:json)?/,"").replace(/```$/,"").trim();
+  const data=JSON.parse(clean);
+  questions=normalizeQuestions(data);
+  questionSource=source+(data.title?" — "+data.title:"");
+  store.set("mw_questions",questions);store.set("mw_qsource",questionSource);
+  updateQuestionStatus();sound("achieve");confetti();
+  toast(`استُوردت ${questions.length} أسئلة بنجاح ✅`);
+  logEvent("استيراد أسئلة",questions.length+" سؤالًا — "+questionSource);
+ }catch(e){sound("wrong");$("#importInfo").innerHTML="⚠️ تعذر الاستيراد: "+esc(e.message)+". تأكد أن الملف JSON بصيغة المصنع."}
+}
+$("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>importQuestions(t,f.name))};
+$("#importPaste").onclick=()=>importQuestions($("#importText").value,"نص ملصق");
+$("#restoreStarter").onclick=()=>{questions=starterQuestions.slice();questionSource="الأسئلة الانطلاقية";store.set("mw_questions",questions);store.set("mw_qsource",questionSource);updateQuestionStatus();sound("select");toast("عادت الأسئلة الانطلاقية")};
+/* ===== مركز القيادة والتقارير ===== */
+function renderReport(){
+ const pres=present(),all=roster();
+ const classPoints=pres.map(n=>({n,p:points[className+"|"+n]||0})).sort((a,b)=>b.p-a.p);
+ const participated=classPoints.filter(x=>x.p>0).length;
+ const exitTotal=exitVotes.green+exitVotes.yellow+exitVotes.red;
+ $("#reportStats").innerHTML=`
+  <div class="stat"><b>${pres.length}/${all.length}</b><span>حاضر في ${esc(className)}</span></div>
+  <div class="stat"><b>${participated}</b><span>طالبًا له نقاط مشاركة</span></div>
+  <div class="stat"><b>${exitTotal?E.mw_vote_permille(exitVotes.green,exitTotal)/10+"%":"—"}</b><span>فهم أخضر في إشارة الوصول</span></div>
+  <div class="stat"><b>${questions.length}</b><span>سؤالًا عاملًا (${esc(questionSource)})</span></div>`;
+ $("#leaderboard").innerHTML=classPoints.slice(0,15).map((x,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 4px"><span><b>${i+1}.</b> ${esc(x.n)}</span><span class="chip">${x.p} نقطة — ${levelOf(x.p)}</span></div>`).join("")||"<p class='hint'>لا نقاط بعد</p>";
+ $("#sessionLogBox").innerHTML=sessionLog.slice(0,40).map(e=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 4px"><span><b>${esc(e.type)}</b> — ${esc(e.detail)}</span><span class="hint">${new Date(e.time).toLocaleTimeString("ar-OM",{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")||"<p class='hint'>لا أحداث بعد في هذه الحصة</p>";
+}
+$("#exportCsv").onclick=()=>{
+ const rows=[["الشعبة","الطالب","الحالة","النقاط","المستوى"]];
+ const abs=new Set(absentMap[className]||[]);
+ roster().forEach(n=>{const p=points[className+"|"+n]||0;rows.push([className,n,abs.has(n)?"غائب":"حاضر",p,levelOf(p)])});
+ rows.push([],["سجل الأحداث"],["الوقت","الشعبة","النوع","التفاصيل"]);
+ sessionLog.forEach(e=>rows.push([new Date(e.time).toLocaleString("ar-OM"),e.class,e.type,e.detail]));
+ const csv="\ufeff"+rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ download("تقرير-موجة-الزهراوي-"+className.replaceAll(" ","")+".csv",csv,"text/csv");sound("achieve");toast("نُزّل التقرير ✅");
+};
+$("#clearSession").onclick=()=>{sessionLog=[];store.set("mw_log",sessionLog);renderReport();sound("select");toast("صُفّر سجل الحصة")};
+/* ===== خلفية موجية بجسيمات Blood ===== */
+const cv=$("#bg"),ctx=cv.getContext("2d");let W,H,parts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;parts=Array.from({length:Math.min(90,W/14)},(_,i)=>({x:E.mw_pick(rnd(),1000)/1000*W,y:E.mw_pick(rnd(),1000)/1000*H,r:1+E.mw_pick(rnd(),3),s:i}))}
+addEventListener("resize",resize);resize();
+(function draw(t){
+ ctx.clearRect(0,0,W,H);
+ for(let layer=0;layer<3;layer++){
+  ctx.beginPath();
+  for(let x=0;x<=W;x+=18){const y=H*.78+layer*38+E.mw_wave(x/180+layer,t/1400)*22;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+  ctx.fillStyle=["rgba(7,136,155,.10)","rgba(6,182,164,.12)","rgba(255,200,87,.14)"][layer];ctx.fill();
+ }
+ parts.forEach((p,i)=>{const y=p.y+E.mw_particle(777,i,t/900)*16;ctx.beginPath();ctx.arc(p.x,y,p.r,0,7);ctx.fillStyle="rgba(7,136,155,.35)";ctx.fill()});
+ requestAnimationFrame(draw);
+})(0);
+/* ===== الإقلاع ===== */
+loadBlood();loadStudents();makePrompt();
+</script>
+</body>
+</html>

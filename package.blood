@@ -1,6 +1,6 @@
 Package {
-    name: "classact_blood"
+    name: "zahrawi_wave"
     version: "1.0.0"
-    entry: "classact_blood.main"
-    ffi: Ffi { symbols: ["ca_rng", "ca_pick", "ca_shuffle_key", "ca_score", "ca_timer_permille", "ca_timer_level", "ca_vote_permille", "ca_dice", "ca_move", "ca_hash", "ca_wave", "ca_grade_permille", "ca_streak_bonus", "ca_team", "ca_pair_offset", "ca_mastery", "ca_estimate_score", "ca_challenge_code", "ca_xp", "ca_badge", "ca_rotation", "ca_particle", "ca_confetti_angle"] }
+    entry: "zahrawi_wave.main"
+    ffi: Ffi { symbols: ["mw_rng", "mw_pick", "mw_shuffle_key", "mw_score", "mw_timer_permille", "mw_timer_level", "mw_vote_permille", "mw_dice", "mw_move", "mw_hash", "mw_wave", "mw_grade_permille", "mw_streak_bonus", "mw_team", "mw_pair_offset", "mw_mastery", "mw_estimate_score", "mw_challenge_code", "mw_xp", "mw_badge", "mw_rotation", "mw_particle", "mw_confetti_angle"] }
 }
