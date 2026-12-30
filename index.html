@@ -203,9 +203,19 @@ th{background:#f0e9ff;color:var(--purple)}
 .dots i.on{background:var(--gold);transform:scale(1.35)}
 .dots i.done{background:#22c55e}
 .lessonin{width:100%;font-size:20px;padding:15px;border:3px solid #e5e0ff;border-radius:16px;font-family:inherit;font-weight:800;text-align:center;background:#fff;color:#222;min-height:60px}
-.promptsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:14px 0}
-.pstep{background:#faf8ff;border:2px solid #e5e0ff;border-radius:17px;padding:14px;line-height:1.75;font-weight:800;color:#3c2a63}
-.pstep .oic{font-size:34px;display:block}
+.promptsteps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.pstep{display:flex;align-items:center;gap:12px;background:#faf8ff;border:2px solid #e5e0ff;border-radius:17px;padding:13px 15px;line-height:1.65;font-weight:800;color:#3c2a63;font-size:16.5px;text-align:start}
+.pstep .pnum{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;box-shadow:0 5px 14px rgba(124,58,237,.4)}
+.pstep .oic{flex:0 0 auto;font-size:27px}
+.pstep small{display:block;color:#6b5b95;font-weight:700;font-size:14px}
+.copybig{width:100%;font-size:21px!important;padding:17px!important;border-radius:17px!important;background:linear-gradient(135deg,#2563eb,#7c3aed)!important;box-shadow:0 12px 28px rgba(37,99,235,.45)}
+.promptlabel{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#3c2a63;margin:16px 0 7px;font-size:16.5px}
+.promptlabel small{color:#8a7bb8;font-weight:700}
+#wizPrompt{height:150px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fbfaff;border:2px dashed #c9bfff;border-radius:15px;line-height:1.8;resize:vertical}
+#wizPaste{height:104px;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:15px;line-height:1.7;resize:vertical}
+.importstack{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.importstack .btn{width:100%;justify-content:center}
+.actionbar.staticbar{position:static;box-shadow:none;background:transparent;padding:0;margin-top:18px}
 .wizprog{height:16px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:8px 0 4px}
 .wizprog>i{display:block;height:100%;background:linear-gradient(90deg,#00c2ff,#ffc700,#ff5c8a);border-radius:99px;transition:width .5s cubic-bezier(.2,1.2,.4,1)}
 .sumrow{display:flex;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid #eee;font-size:18px;font-weight:800;color:#444}
@@ -276,11 +286,12 @@ th{background:#f0e9ff;color:var(--purple)}
  .letter{width:47px;height:50px;font-size:23px}
  .slot{width:47px;height:52px;font-size:24px}
  .flashin{min-height:250px}.face{padding:20px}.face .big{font-size:25px}
- .promptsteps{grid-template-columns:1fr 1fr 1fr;gap:8px}
- .pstep{padding:10px 8px;font-size:13.5px;line-height:1.6}
- .pstep .oic{font-size:27px}
+ .pstep{padding:11px 12px;font-size:15.5px;gap:10px}
+ .pstep .pnum{width:34px;height:34px;font-size:17px}
+ .pstep .oic{font-size:24px}
  textarea{font-size:16px}
- #wizPrompt{height:118px}#wizPaste{height:92px}
+ #wizPrompt{height:132px}#wizPaste{height:96px}
+ .copybig{font-size:20px!important;padding:16px!important}
  .sumrow{font-size:16px;flex-wrap:wrap;gap:4px 12px}
  .modal{padding:10px}.modal .box{padding:16px 14px;border-radius:19px}
  .team{font-size:16.5px;padding:11px 14px}
@@ -1967,20 +1978,20 @@ function wizardScreen(step){
   +`<div class="names" id="namesBox"></div>`;
  }else if(key==="prompt"){
   const imp=window.__imported;
-  body=ask("🪄","برومبتك الاحترافي جاهز!",imp?`استوردت «${esc(imp.title)}» (${imp.questions.length} سؤالًا) ✅ يمكنك المتابعة، أو إعادة التوليد ببرومبت جديد.`:"بنيتُه من إجاباتك. اتبع الخطوات الثلاث، ثم الصق النتيجة أو ارفع ملفها.")
+  body=ask("🪄","برومبتك الاحترافي جاهز!",imp?`استوردت «${esc(imp.title)}» (${imp.questions.length} سؤالًا) ✅ يمكنك المتابعة، أو إعادة التوليد ببرومبت جديد.`:"بنيتُه من إجاباتك. ثلاث خطوات قصيرة وتصبح أسئلة درسك جاهزة.")
   +`<div class="promptsteps">
-    <div class="pstep"><span class="oic">📋</span>١) انسخ البرومبت</div>
-    <div class="pstep"><span class="oic">🤖</span>٢) الصقه في أحد نماذج الذكاء الاصطناعي (Astra أو غيره) وأرفق صور صفحات الكتاب</div>
-    <div class="pstep"><span class="oic">📥</span>٣) ارجع هنا: الصق النتيجة النصية أو ارفع ملف musabaqati-questions.json</div>
+    <div class="pstep"><span class="pnum">١</span><span class="oic">📋</span><span>انسخ البرومبت<small>بالزر الكبير أسفل هذه الخطوات</small></span></div>
+    <div class="pstep"><span class="pnum">٢</span><span class="oic">🤖</span><span>الصقه في نموذج ذكاء اصطناعي<small>Astra أو غيره — وأرفق صور صفحات الكتاب</small></span></div>
+    <div class="pstep"><span class="pnum">٣</span><span class="oic">📥</span><span>ارجع هنا بالنتيجة<small>الصق النص أو ارفع ملف الأسئلة</small></span></div>
    </div>
-   <label>البرومبت المبني من إجاباتك — يطلب نتيجتين: نصًّا للصق وملفًا للرفع</label>
-   <textarea id="wizPrompt" rows="11" readonly>${esc(buildPrompt())}</textarea>
-   <div class="rowbtns"><button class="btn big blue" id="wizCopy">📋 نسخ البرومبت</button></div>
-   <label>النتيجة الأولى: الصق نص JSON هنا</label>
-   <textarea id="wizPaste" rows="6" placeholder='{"title":"اسم الدرس","questions":[{"q":"السؤال؟","options":["أ","ب","ج","د"],"answer":0,"why":"شرح الإجابة"}]}'></textarea>
-   <div class="rowbtns">
+   <button class="btn big copybig" id="wizCopy">📋 نسخ البرومبت الآن</button>
+   <div class="promptlabel"><span>👀 معاينة البرومبت</span><small>يطلب نتيجتين: نصًّا وملفًا</small></div>
+   <textarea id="wizPrompt" readonly aria-label="نص البرومبت">${esc(buildPrompt())}</textarea>
+   <div class="promptlabel"><span>📥 النتيجة الأولى: الصق النص هنا</span></div>
+   <textarea id="wizPaste" placeholder="الصق هنا نتيجة الذكاء الاصطناعي كما هي…" aria-label="لصق نتيجة الأسئلة"></textarea>
+   <div class="importstack">
     <button class="btn big green" id="wizImportPaste">✅ استيراد النص الملصق</button>
-    <label class="btn big blue" style="margin:0">📂 النتيجة الثانية: ارفع الملف<input type="file" id="wizImportFile" accept=".json,.classact,.txt" hidden></label>
+    <label class="btn big blue" style="margin:0">📂 النتيجة الثانية: ارفع ملف الأسئلة<input type="file" id="wizImportFile" accept=".json,.classact,.txt" hidden></label>
    </div>
    <div id="wizMsg" class="note hidden"></div>`;
  }else{
@@ -1997,7 +2008,7 @@ function wizardScreen(step){
  const last=wizStep===steps.length-1;
  const autoNext=["section","subject","source","difficulty","qcount","qtime","teams"].includes(key);
  $("app").innerHTML=`${head}<div class="card">${body}
-  <div class="rowbtns actionbar">
+  <div class="rowbtns actionbar${key==="prompt"?" staticbar":""}">
    ${wizStep>0?`<button class="btn gray" id="wizBack">◀ السابق</button>`:`<button class="btn gray" id="wizBack">◀ الأنشطة</button>`}
    ${last?`<button class="btn big green" id="wizStart">🚀 ابدأ اللعبة الآن</button>`:`<button class="btn big green" id="wizNext">${key==="lesson"?"التالي ▶":"التالي ▶"}</button>`}
   </div></div>`;
@@ -2049,6 +2060,7 @@ function wizardScreen(step){
  const wc=$("wizCopy");
  if(wc)wc.onclick=async()=>{const txt=buildPrompt();
    try{await navigator.clipboard.writeText(txt)}catch(e){$("wizPrompt").select();document.execCommand("copy")}
+   wc.textContent="✅ تم النسخ! الصقه في نموذج الذكاء";setTimeout(()=>{if(wc.isConnected)wc.textContent="📋 نسخ البرومبت الآن"},2600);
    wizMsg("📋 نُسخ البرومبت. الصقه في أحد نماذج الذكاء الاصطناعي وأرفق صور صفحات الكتاب، ثم ارجع بالنتيجة نصًّا أو ملفًا.",true);SFX.select()};
  const wp=$("wizImportPaste");if(wp)wp.onclick=()=>wizImport($("wizPaste").value);
  const wf2=$("wizImportFile");if(wf2)wf2.onchange=e=>{const f=e.target.files[0];if(!f)return;
