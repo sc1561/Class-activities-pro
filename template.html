@@ -84,7 +84,9 @@ select option{color:#111}
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
 footer{text-align:center;color:#94a3b8;margin-top:44px;line-height:2}
 code{background:rgba(255,255,255,.1);padding:2px 8px;border-radius:8px;color:var(--teal)}
-.err{display:none;background:rgba(239,68,68,.18);border:1px solid #ef4444;border-radius:16px;padding:16px;margin:18px 0}
+.err{display:none;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.65);color:#fde68a;border-radius:16px;padding:14px 16px;margin:18px 0;line-height:1.9;font-size:15px}
+.engine{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;font-size:14px;font-weight:800;border:1px solid rgba(20,224,200,.5);color:var(--teal);background:rgba(20,224,200,.1)}
+.engine.fallback{border-color:rgba(245,196,81,.6);color:var(--gold);background:rgba(245,196,81,.1)}
 </style>
 </head>
 <body>
@@ -101,7 +103,8 @@ code{background:rgba(255,255,255,.1);padding:2px 8px;border-radius:8px;color:var
 <div class="stat"><b id="stWasm">…</b>حجم محرك Blood</div>
 <div class="stat"><b>٠</b>بيانات طلاب منشورة</div>
 </div>
-<div class="err" id="wasmErr">تعذّر تشغيل محرك Blood في هذا المتصفح، جرّب متصفحًا حديثًا.</div>
+<div><span class="engine fallback" id="engineBadge">⚙️ المحرك العامل: احتياطي JS — جارٍ تجربة Blood…</span></div>
+<div class="err" id="wasmErr"></div>
 </header>
 <main>
 <div class="grid" id="cards"></div>
@@ -113,12 +116,33 @@ code{background:rgba(255,255,255,.1);padding:2px 8px;border-radius:8px;color:var
 <script>
 "use strict";
 const BANK=__BANK__;
-let B=null,seed=(Date.now()>>>0)||12345;
+// بديل JS احتياطي كامل: نفس دوال main.blood حرفيًا، يعمل فورًا وتلقائيًا
+// إن حظر المتصفح WebAssembly، ثم يُستبدل بمحرك Blood عند نجاح تحميله.
+function rng32(state){let x=(state>>>0)||2463534242;x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0}
+function hash32(seed){let h=seed>>>0;h^=h>>>16;h=Math.imul(h,2246822519);h^=h>>>13;h=Math.imul(h,3266489917);h^=h>>>16;return h>>>0}
+const FB={
+ ca_rng:rng32,
+ ca_pick(seed,n){return n===0?0:rng32(seed)%n},
+ ca_shuffle_key(seed,i){return rng32((seed^(Math.imul(i,2654435761)+1013904223))>>>0)},
+ ca_streak_bonus(s){return s>=5?50:s>=3?25:s>=2?10:0},
+ ca_score(correct,left,streak){return correct===0?0:100+left*5+FB.ca_streak_bonus(streak)},
+ ca_timer_permille(rem,total){return total===0?0:rem>=total?1000:Math.floor(rem*1000/total)},
+ ca_timer_level(rem,total){if(rem===0)return 3;const p=FB.ca_timer_permille(rem,total);return p<=150?2:p<=400?1:0},
+ ca_vote_permille(v,total){return total===0?0:Math.floor(v*1000/total)},
+ ca_dice(seed){return rng32(seed)%6+1},
+ ca_move(pos,roll,board){return board===0?0:(pos+roll)%board},
+ ca_grade_permille(score,max){return max===0?0:score>=max?1000:Math.floor(score*1000/max)},
+ ca_hash:hash32,
+ ca_wave(x,t){const v=x+t,w=v-Math.trunc(v/6.283185307179586)*6.283185307179586,
+  s=w>3.141592653589793?w-6.283185307179586:w;return s-s*s*s/6+s*s*s*s*s/120}};
+let B=FB,seed=(Date.now()>>>0)||12345;
 const $=s=>document.querySelector(s);
 function rnd(){seed=B.ca_rng(seed>>>0)>>>0;return seed}
 function pick(n){seed=B.ca_rng(seed>>>0)>>>0;return B.ca_pick(seed,n)}
 function shuffle(a){return a.map((v,i)=>[B.ca_shuffle_key(rnd(),i),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
-let names=JSON.parse(localStorage.getItem("ca_names")||"null")||Array.from({length:12},(_,i)=>"طالب تجريبي "+(i+1));
+let names=null;try{names=JSON.parse(localStorage.getItem("ca_names")||"null")}catch(e){}
+names=names||Array.from({length:12},(_,i)=>"طالب تجريبي "+(i+1));
+function storeNames(){try{localStorage.setItem("ca_names",JSON.stringify(names))}catch(e){}}
 const ACTS=[
 ["⚙️","مركز إعداد الأنشطة","الصق أسماء شعبتك، تبقى في جهازك فقط","settings"],
 ["🃏","البطاقات الذكية","بطاقات أسماء تنقلب بمفاجأة","cards"],
@@ -168,8 +192,8 @@ function openAct(kind,title){
   window._who=who;window._whoI=0;return panel(`<h2>🕵️ ${title}</h2><p class="hint">اقرأ التلميح وخمّن، ثم اكشف الإجابة.</p><div class="big" style="font-size:clamp(20px,3.6vw,32px)" id="whoOut">اضغط «تلميح جديد»</div><div style="text-align:center"><button class="btn" onclick="_whoI=pick(_who.length);document.getElementById('whoOut').textContent=_who[_whoI][0]">تلميح جديد</button><button class="btn alt" onclick="document.getElementById('whoOut').textContent=_who[_whoI][1];confetti()">اكشف الإجابة</button></div>`)}
 }
 function saveNames(){names=document.getElementById("namesBox").value.split("\n").map(s=>s.trim()).filter(Boolean);
- localStorage.setItem("ca_names",JSON.stringify(names));document.getElementById("namesMsg").textContent="حُفظ "+names.length+" اسمًا في هذا الجهاز ✅";confetti()}
-function demoNames(){names=Array.from({length:12},(_,i)=>"طالب تجريبي "+(i+1));localStorage.setItem("ca_names",JSON.stringify(names));openAct("settings","مركز إعداد الأنشطة")}
+ storeNames();document.getElementById("namesMsg").textContent="حُفظ "+names.length+" اسمًا في هذا الجهاز ✅";confetti()}
+function demoNames(){names=Array.from({length:12},(_,i)=>"طالب تجريبي "+(i+1));storeNames();openAct("settings","مركز إعداد الأنشطة")}
 const CH=["اشرح مصطلحًا من درس اليوم في ٣٠ ثانية","اذكر ثلاثة أمثلة من حياتك","ارسم الفكرة على السبورة","اسأل زميلك سؤالًا من الدرس","لخّص الدرس في جملة واحدة","مثّل المصطلح بدون كلام"];
 function doPick(withCh){const out=document.getElementById("pickOut");
  if(!pool.length){out.textContent="انتهت القائمة 🎉 اخلط من جديد";confetti();return}
@@ -272,10 +296,43 @@ function bgLoop(){const cv=document.getElementById("bg"),ctx=cv.getContext("2d")
   for(const p of P){p.y-=p.s;if(p.y<0)p.y=1;const x=p.x*W+B.ca_wave(p.y*7,t)*22;
    ctx.beginPath();ctx.arc(x,p.y*H,p.r,0,7);ctx.fillStyle=p.c;ctx.globalAlpha=.75;ctx.fill();ctx.globalAlpha=1}
   requestAnimationFrame(frame)})()}
-const wasmBytes=Uint8Array.from(atob("__WASM_B64__"),c=>c.charCodeAt(0));
-WebAssembly.instantiate(wasmBytes,{}).then(({instance})=>{B=instance.exports;
- document.getElementById("stWasm").textContent=(wasmBytes.length/1024).toFixed(1)+"KB";bgLoop()})
- .catch(()=>{document.getElementById("wasmErr").style.display="block"});
+function b64ToBytes(s){const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ const T={};for(let i=0;i<64;i++)T[abc[i]]=i;
+ s=s.replace(/\s/g,"");const out=[];let buf=0,bits=0;
+ for(const ch of s){if(ch==="=")break;const v=T[ch];if(v===undefined)throw new Error("Base64 غير صالح");
+  buf=(buf<<6)|v;bits+=6;if(bits>=8){bits-=8;out.push((buf>>bits)&255)}}
+ return new Uint8Array(out)}
+function engineFallback(err){B=FB;
+ const badge=document.getElementById("engineBadge");
+ badge.textContent="⚙️ المحرك العامل: احتياطي JS — كل الأنشطة تعمل كاملة";
+ badge.classList.add("fallback");
+ const reason=((err&&err.name?err.name+": ":"")+((err&&err.message)||err||"خطأ غير معروف")).slice(0,180);
+ const box=document.getElementById("wasmErr");
+ box.textContent="تعذّر تشغيل محرك Blood في هذا المتصفح ("+reason+")، فاشتغل البديل الاحتياطي تلقائيًا وكل الأنشطة تعمل. لتشغيل Blood جرّب فتح الرابط في Chrome.";
+ box.style.display="block"}
+async function loadBlood(){let bytes;
+ try{bytes=b64ToBytes("__WASM_B64__");
+  document.getElementById("stWasm").textContent=(bytes.length/1024).toFixed(1)+"KB"}
+ catch(e){engineFallback(e);return}
+ if(typeof WebAssembly==="undefined"||!WebAssembly.instantiate){
+  engineFallback(new Error("WebAssembly غير مدعوم في هذا المتصفح"));return}
+ const buf=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+ const attempts=[()=>WebAssembly.instantiate(buf,{}),
+  ()=>WebAssembly.instantiate(bytes,{}),
+  async()=>({instance:await WebAssembly.instantiate(await WebAssembly.compile(buf),{})})];
+ let lastErr=null;
+ for(const attempt of attempts){try{const{instance}=await attempt();const ex=instance.exports;
+   const need=["ca_rng","ca_pick","ca_shuffle_key","ca_score","ca_timer_permille","ca_timer_level",
+    "ca_vote_permille","ca_dice","ca_move","ca_grade_permille","ca_hash","ca_wave"];
+   if(need.some(k=>typeof ex[k]!=="function"))throw new Error("دوال Blood ناقصة في المحرك");
+   if(ex.ca_score(1,10,0)!==150||ex.ca_dice(7)<1||ex.ca_dice(7)>6)throw new Error("فشل اختبار محرك Blood");
+   B=ex;const badge=document.getElementById("engineBadge");
+   badge.textContent="🩸 المحرك العامل: Blood (WebAssembly)";
+   badge.classList.remove("fallback");
+   document.getElementById("wasmErr").style.display="none";return}
+  catch(e){lastErr=e}}
+ engineFallback(lastErr)}
+bgLoop();loadBlood();
 </script>
 </body>
 </html>
