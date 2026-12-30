@@ -64,3 +64,67 @@ async function loadBlood(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){beautify();loadBlood()});
 else{beautify();loadBlood()}
 })();
+/* المكتبة الصوتية: مؤثرات مولّدة برمجيًا بـ WebAudio (بلا ملفات، خفيفة)
+   + أصوات المشروع الأصلي تعمل كما هي من روابطها. زر كتم/تشغيل ثابت. */
+(function(){
+"use strict";
+let ctx=null,muted=false;
+try{muted=localStorage.getItem("blood_sound_muted")==="1"}catch(e){}
+function ac(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC()}
+ if(ctx.state==="suspended")ctx.resume();return ctx}
+function tone(freq,dur,type,vol,when,slideTo){if(muted)return;const c=ac();if(!c)return;
+ const t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.02);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05)}
+function noise(dur,vol,when){if(muted)return;const c=ac();if(!c)return;
+ const t=c.currentTime+(when||0),len=Math.floor(c.sampleRate*dur),
+ buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const src=c.createBufferSource();src.buffer=buf;
+ const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=1800;
+ const g=c.createGain();g.gain.value=vol||0.12;
+ src.connect(f);f.connect(g);g.connect(c.destination);src.start(t)}
+const S={
+ click:function(){tone(660,0.08,"triangle",0.10,0,880)},
+ hover:function(){tone(520,0.05,"sine",0.04)},
+ correct:function(){[523,659,784].forEach(function(f,i){tone(f,0.22,"triangle",0.16,i*0.09)})},
+ wrong:function(){tone(220,0.35,"sawtooth",0.10,0,140);tone(185,0.4,"sawtooth",0.08,0.08,110)},
+ win:function(){[523,659,784,1047,784,1047].forEach(function(f,i){tone(f,0.3,"triangle",0.18,i*0.13)});
+  noise(0.7,0.08,0.2);noise(0.9,0.06,0.5)},
+ draw:function(){for(let i=0;i<10;i++)tone(300+i*70,0.07,"square",0.05,i*0.07);
+  tone(1047,0.35,"triangle",0.18,0.75)},
+ countdown:function(){tone(880,0.12,"square",0.10)},
+ countdownEnd:function(){tone(1320,0.5,"square",0.14);noise(0.4,0.08,0.05)},
+ bomb:function(){noise(0.9,0.25);tone(90,0.8,"sine",0.30,0,40)},
+ tick:function(){tone(1200,0.04,"square",0.05)},
+ flip:function(){noise(0.15,0.10);tone(440,0.12,"triangle",0.08,0.03,660)},
+ dice:function(){for(let i=0;i<5;i++)noise(0.05,0.12,i*0.09);tone(784,0.2,"triangle",0.14,0.5)},
+ vote:function(){tone(587,0.15,"triangle",0.14);tone(880,0.22,"triangle",0.14,0.1)},
+ story:function(){[392,523,659].forEach(function(f,i){tone(f,0.35,"sine",0.12,i*0.16)})},
+ fanfare:function(){[392,523,659,784].forEach(function(f,i){tone(f,0.4,"sawtooth",0.07,i*0.15)})}
+};
+window.BloodSounds=S;
+window.BloodSoundMuted=function(){return muted};
+function button(){try{
+ const b=document.createElement("button");b.id="bloodSoundBtn";
+ b.textContent=muted?"🔇 الصوت: مكتوم":"🔊 الصوت: يعمل";
+ b.style.cssText="position:fixed;bottom:10px;inset-inline-end:10px;z-index:99999;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(0,77,64,.9);color:#fff;font:700 13px Cairo,Tahoma,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)";
+ b.onclick=function(ev){ev.stopPropagation();muted=!muted;
+  try{localStorage.setItem("blood_sound_muted",muted?"1":"0")}catch(e){}
+  b.textContent=muted?"🔇 الصوت: مكتوم":"🔊 الصوت: يعمل";if(!muted)S.click()};
+ (document.body||document.documentElement).appendChild(b);}catch(e){}}
+document.addEventListener("click",function(ev){
+ const el=ev.target&&ev.target.closest?ev.target.closest("button,a,[onclick]"):null;
+ if(!el||el.id==="bloodSoundBtn")return;
+ const txt=(el.textContent||"")+" "+(el.className||"");
+ if(/قرعة|اختر|عشوائي|draw|random/i.test(txt))S.draw();
+ else if(/نرد|dice/i.test(txt))S.dice();
+ else if(/صوّت|تصويت|vote/i.test(txt))S.vote();
+ else if(/قصة|story/i.test(txt))S.story();
+ else S.click();
+},true);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",button);else button();
+})();
