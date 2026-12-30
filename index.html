@@ -1,160 +1,1396 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>برنامج الأنشطة الصفية التفاعلية — ابدأ من هنا</title>
-<meta name="description" content="أنشطة صفية جاهزة بأسماء طلابك، أو اصنع نشاطك بالذكاء الاصطناعي من صفحات الكتاب">
-<link rel="icon" href="assets/media/images/school-logo.svg">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
-<script src="assets/js/local-roster.js?v=2"></script>
-<script src="assets/js/blood-engine.js"></script>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسابقة الزهراوي الحية — مدرسة أبو القاسم الزهراوي</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:#f4f6ff;overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:2;max-width:1180px;margin:auto;padding:18px 16px 60px}
-.hero{text-align:center;padding:34px 18px 26px;border-radius:34px;background:linear-gradient(135deg,rgba(225,29,72,.30),rgba(124,58,237,.32),rgba(8,145,178,.28));border:1.5px solid rgba(245,196,81,.7);box-shadow:0 30px 70px rgba(0,0,0,.55);backdrop-filter:blur(16px)}
-.hero img{width:118px;height:118px;object-fit:contain;background:rgba(255,255,255,.94);border-radius:28px;padding:9px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-.hero h1{font-size:clamp(30px,6.5vw,58px);margin:14px 0 6px;line-height:1.25}
-.idea{font-size:clamp(17px,3.4vw,23px);line-height:1.9;color:#ffe9a8;font-weight:800;max-width:850px;margin:auto}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.badges span{background:rgba(7,11,30,.65);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-weight:800}
-.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:22px}
-.path{border-radius:28px;padding:26px;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.28);box-shadow:0 22px 55px rgba(0,0,0,.5);backdrop-filter:blur(14px)}
-.path.gold{border-color:rgba(245,196,81,.85);background:linear-gradient(150deg,rgba(245,196,81,.22),rgba(225,29,72,.20),rgba(124,58,237,.22))}
-.path h2{font-size:clamp(24px,4vw,34px);margin:4px 0 8px}
-.path p{line-height:1.9;font-size:17px}
-.icon{font-size:52px}
-.step{display:flex;gap:14px;align-items:flex-start;background:rgba(7,11,30,.55);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:16px;margin:12px 0;text-align:right}
-.num{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:900;color:#1a1033;background:linear-gradient(135deg,#f5c451,#fb7185);box-shadow:0 8px 22px rgba(245,196,81,.5)}
-.step b{font-size:19px}.step div{line-height:1.8}
-.btn{display:inline-block;text-decoration:none;text-align:center;padding:15px 24px;border-radius:18px;font-weight:900;font-size:19px;color:#fff!important;background:linear-gradient(135deg,#e11d48,#7c3aed);border:1px solid rgba(255,255,255,.4);box-shadow:0 14px 32px rgba(225,29,72,.45);cursor:pointer;margin:6px 4px}
-.btn.gold{background:linear-gradient(135deg,#f59e0b,#e11d48)}
-.btn.ghost{background:rgba(255,255,255,.12)}
-select,input[type=file]{width:100%;padding:15px;border-radius:16px;font:800 18px Cairo,Tahoma,sans-serif;background:rgba(10,14,40,.9);color:#fff;border:1.5px solid rgba(167,139,250,.7)}
-#classInfo,#importInfo{line-height:1.9;font-weight:800;color:#ffe9a8;min-height:34px;margin-top:10px}
-.names{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.names span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;font-size:14px;font-weight:700}
-.section{margin-top:30px}
-.section>h2{font-size:clamp(25px,4.5vw,38px);text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px}
-.act{text-decoration:none;color:#fff!important;border-radius:24px;padding:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 40px rgba(0,0,0,.45);transition:transform .18s,filter .18s}
-.act:hover{transform:translateY(-5px) scale(1.02);filter:brightness(1.2)}
-.act .i{font-size:40px}.act b{display:block;font-size:21px;margin:7px 0 4px}.act small{line-height:1.7;opacity:.9;font-size:15px}
-#soundBtn{position:fixed;bottom:16px;inset-inline-end:16px;z-index:9999;width:58px;height:58px;border-radius:50%;font-size:26px;cursor:pointer}
-footer{text-align:center;opacity:.85;line-height:1.9;margin-top:34px}
-@media(max-width:560px){.hero{padding:24px 12px}.btn{width:100%}}
-</style></head><body>
-<canvas id="stars"></canvas>
-<div class="wrap" id="bloodHomeV2">
-<header class="hero">
-<img src="assets/media/images/school-logo.svg" alt="شعار مدرسة أبو القاسم الزهراوي">
-<h1>برنامج الأنشطة الصفية التفاعلية</h1>
-<p class="idea">الفكرة باختصار: لا تُدخل أسماء ولا تصنع نشاطًا من الصفر.<br>
-طلابك مرتبطون بالأنشطة جاهزين، وأسئلة درسك يصنعها الذكاء الاصطناعي من صفحات الكتاب… وأنت تستوردها وتشغّل.</p>
-<div class="badges"><span>👥 842 طالبًا</span><span>🏫 22 شعبة جاهزة</span><span>🎯 23 نشاطًا</span><span>🩸 محرك Blood</span><span>🔊 مؤثرات صوتية</span></div>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--purple:#46178f;--dark:#1b0f3b;--gold:#ffc700}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#2b0a5e,#46178f 55%,#6a1bb0);color:#fff;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:
+ radial-gradient(circle at 12% 18%,#fff 0 90px,transparent 91px),
+ radial-gradient(circle at 88% 78%,#fff 0 130px,transparent 131px),
+ radial-gradient(circle at 78% 10%,#ffc700 0 55px,transparent 56px),
+ radial-gradient(circle at 22% 88%,#00c2ff 0 70px,transparent 71px)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px;position:relative;z-index:1}
+header.top{display:flex;align-items:center;gap:14px;justify-content:center;text-align:center;flex-wrap:wrap;margin:8px 0 18px}
+header.top img{width:82px;height:82px;object-fit:contain;background:#fff;border-radius:20px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+h1{font-size:clamp(30px,6vw,54px);font-weight:900;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sub{font-size:clamp(15px,2.6vw,20px);color:#ffe9a8;font-weight:700}
+.card{background:#fff;color:#222;border-radius:22px;padding:22px;box-shadow:0 18px 45px rgba(0,0,0,.45);margin:16px 0}
+.card h2{color:var(--purple);margin-bottom:12px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{font-weight:800;color:#444;display:block;margin:10px 0 6px}
+select,input[type=text],textarea{width:100%;padding:13px;border:2px solid #ddd;border-radius:13px;font-size:17px;font-family:inherit;background:#fff;color:#222}
+select:focus,input:focus,textarea:focus{outline:3px solid #b79cff;border-color:var(--purple)}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:900;border-radius:14px;padding:14px 22px;font-size:18px;color:#fff;background:var(--purple);box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .12s,filter .12s;min-height:54px}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn.big{font-size:24px;padding:18px 34px;border-radius:18px}
+.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.gold{background:var(--yellow);color:#fff}.btn.gray{background:#666}.btn.light{background:#eee;color:#333}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mode{border:4px solid #eee;border-radius:20px;padding:20px;cursor:pointer;text-align:center;background:#faf8ff;transition:.15s}
+.mode .ic{font-size:46px}.mode b{font-size:21px;color:var(--purple);display:block;margin:8px 0}.mode p{color:#555;line-height:1.7}
+.mode.sel{border-color:var(--purple);background:#f0e9ff;transform:scale(1.02);box-shadow:0 12px 28px rgba(70,23,143,.3)}
+.pin{font-size:clamp(52px,12vw,110px);font-weight:900;letter-spacing:8px;text-align:center;background:#fff;color:#222;border-radius:24px;padding:18px;box-shadow:0 18px 45px rgba(0,0,0,.45);direction:ltr}
+.pin small{display:block;font-size:20px;letter-spacing:0;color:#666}
+.lobby{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.chip{background:#fff;color:#222;font-weight:900;border-radius:999px;padding:10px 18px;font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:pop .45s both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.count{font-size:clamp(90px,24vw,220px);font-weight:900;text-align:center;animation:pop .6s both;text-shadow:0 10px 0 rgba(0,0,0,.3)}
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.timer{width:92px;height:92px;border-radius:50%;background:var(--purple);border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;box-shadow:0 10px 26px rgba(0,0,0,.45);flex:0 0 auto}
+.timer.danger{background:var(--red);animation:shake .4s infinite}
+.qtext{flex:1;text-align:center;font-size:clamp(26px,5vw,44px);font-weight:900;background:#fff;color:#222;border-radius:22px;padding:26px 18px;box-shadow:0 16px 40px rgba(0,0,0,.4);line-height:1.5}
+.qmeta{text-align:center;font-weight:900;font-size:19px;margin:12px 0;color:#ffe9a8}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ans{border:0;cursor:pointer;color:#fff;font-family:inherit;font-weight:900;font-size:clamp(20px,3.6vw,30px);border-radius:18px;padding:26px 18px;min-height:118px;display:flex;align-items:center;gap:16px;text-align:right;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:.15s;line-height:1.45}
+.ans:hover{filter:brightness(1.18);transform:scale(1.015)}
+.ans .shape{font-size:44px;flex:0 0 auto;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.ans.a0{background:var(--red)}.ans.a1{background:var(--blue)}.ans.a2{background:var(--yellow)}.ans.a3{background:var(--green)}
+.ans.dim{opacity:.32;filter:grayscale(.7)}
+.ans.right{outline:7px solid #fff;transform:scale(1.03)}
+.ans .votes{margin-inline-start:auto;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 16px;font-size:24px}
+.bar{height:26px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin:14px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#00c2ff,#ffc700,#ff5c8a);border-radius:99px;transition:width .25s linear}
+.teams{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.team{border:4px solid transparent;cursor:pointer;font-family:inherit;font-weight:900;font-size:19px;border-radius:16px;padding:13px 20px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.team.sel{border-color:#fff;transform:scale(1.08)}
+.team.done{opacity:.45}
+.team small{display:block;font-size:14px;opacity:.9}
+.board{max-width:760px;margin:0 auto}
+.row{display:flex;align-items:center;gap:14px;background:#fff;color:#222;border-radius:16px;padding:14px 18px;margin:10px 0;font-size:21px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:pop .5s both}
+.row .rank{width:48px;height:48px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.row .pts{margin-inline-start:auto;color:var(--purple)}
+.row .gain{color:var(--green);font-size:17px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:30px 0 10px;text-align:center}
+.pod{width:min(30vw,240px);border-radius:20px 20px 0 0;padding:18px 10px;color:#fff;font-weight:900;box-shadow:0 16px 36px rgba(0,0,0,.45);animation:pop .7s both}
+.pod .medal{font-size:56px}.pod .name{font-size:clamp(17px,3.4vw,25px);line-height:1.5;word-break:break-word}.pod .score{font-size:22px;color:#ffe9a8}
+.pod.p1{height:300px;background:linear-gradient(180deg,#ffc700,#d89e00)}
+.pod.p2{height:225px;background:linear-gradient(180deg,#c0c8d8,#7d8aa5)}
+.pod.p3{height:175px;background:linear-gradient(180deg,#e08a4c,#a85a24)}
+.center{text-align:center}.rowbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}
+th{background:#f0e9ff;color:var(--purple)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:340px;overflow:auto}
+.name{border:2px solid #eee;border-radius:12px;padding:10px;cursor:pointer;font-weight:700;background:#fff;color:#333}
+.name.absent{opacity:.4;text-decoration:line-through;background:#ffe9ec}
+.modal{position:fixed;inset:0;background:rgba(10,4,35,.78);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px}
+.modal.open{display:flex}
+.modal .box{background:#fff;color:#222;border-radius:22px;max-width:860px;width:100%;padding:24px;margin:auto}
+.modal h2{color:var(--purple);margin-bottom:12px}
+.note{background:#fff8db;border:2px solid #ffe08a;border-radius:14px;padding:13px;line-height:1.8;color:#5c4a00;margin:12px 0}
+#muteBtn{position:fixed;bottom:16px;inset-inline-end:16px;z-index:60;width:62px;height:62px;border-radius:50%;border:3px solid #fff;background:var(--purple);color:#fff;font-size:28px;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:55}
+.hidden{display:none!important}
+.bigmsg{font-size:clamp(26px,5vw,42px);font-weight:900;text-align:center;line-height:1.6}
+@media(max-width:640px){.answers{grid-template-columns:1fr}.ans{min-height:88px;padding:18px}.timer{width:70px;height:70px;font-size:29px}}
+@media print{body{background:#fff;color:#000}body::before,#muteBtn,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<button id="muteBtn" title="الصوت">🔊</button>
+<div class="wrap">
+<header class="top">
+<img src="assets/media/images/school-logo.svg" alt="شعار المدرسة" onerror="this.style.display='none'">
+<div><h1>🏆 مسابقة الزهراوي الحية</h1><div class="sub">مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5-9) • مسابقة صفية حية بأسلوب كاهوت وأحسن</div></div>
 </header>
-
-<div class="paths">
-<section class="path">
-<div class="icon">⚡</div><h2>الطريق الأول: شغّل الآن</h2>
-<p>اختر شعبتك، وستجد أسماء طلابها جاهزة داخل كل نشاط: قرعة، بطاقات، فرق، مسابقات… دون كتابة اسم واحد.</p>
-<label for="classSel"><b>١) اختر الصف والشعبة</b></label>
-<select id="classSel"><option value="">— جارٍ تحميل الشعب… —</option></select>
-<div id="classInfo"></div><div class="names" id="namePreview"></div>
-<p><b>٢) اختر النشاط</b> من الأسفل أو من قائمة الأنشطة الكاملة.</p>
-<a class="btn" href="main.html">🎯 كل الأنشطة</a>
-<a class="btn ghost" href="student-management.html">👥 إدارة الطلاب</a>
-</section>
-
-<section class="path gold">
-<div class="icon">🤖✨</div><h2>الطريق الثاني: اصنع نشاطك بالذكاء</h2>
-<p>أسئلة درسك أنت، من كتابك أنت، في ثلاث خطوات:</p>
-<div class="step"><div class="num">١</div><div><b>انسخ البرومبت + القالب الفارغ</b><br>من مركز إعداد الأنشطة اختر النشاط، ثم «نسخ البرومبت» و«قالب فارغ».</div></div>
-<div class="step"><div class="num">٢</div><div><b>أعطهما للذكاء مع صفحات الكتاب</b><br>الصق البرومبت، وأرفق القالب الفارغ وصور صفحات الدرس، فينشئ لك ملف <b>.classact</b> جاهزًا.</div></div>
-<div class="step"><div class="num">٣</div><div><b>استورد الملف داخل النشاط</b><br>افتح النشاط واضغط «استيراد»، فتظهر أسئلتك الخاصة مكان الأسئلة الجاهزة… وهكذا صنعت نشاطك.</div></div>
-<a class="btn gold" href="activity-builder.html">🧩 مركز إعداد الأنشطة</a>
-</section>
+<div id="app"></div>
 </div>
 
-<section class="path" style="margin-top:18px">
-<div class="icon">📥</div><h2>عندك ملف .classact جاهز؟</h2>
-<p>ارفعه هنا لفحصه ومعرفة نشاطه، وسنأخذك مباشرة إلى النشاط الصحيح لاستيراده وتشغيله بأسئلتك.</p>
-<input type="file" id="importFile" accept=".classact,.json,application/json">
-<div id="importInfo" role="status"></div>
-</section>
-
-<section class="section"><h2>🚀 وصول سريع لأشهر الأنشطة</h2>
-<div class="grid" id="quick"></div>
-<p style="text-align:center;margin-top:18px"><a class="btn" href="main.html">عرض كل الأنشطة الـ23</a>
-<a class="btn ghost" href="activities/innovative.html">🧠 أنشطة مبتكرة جديدة</a>
-<a class="btn ghost" href="absence-dashboard.html">📋 لوحة الغياب</a>
-<a class="btn ghost" href="about.html">ℹ️ عن البرنامج</a></p>
-</section>
-
-<footer>مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5-9) — السيب<br>
-🩸 يعمل بمحرك Blood WebAssembly مع بديل تلقائي لأي متصفح</footer>
+<div class="modal" id="factoryModal"><div class="box">
+<h2>🤖 مصنع الأسئلة بالذكاء الاصطناعي</h2>
+<div class="note">١) انسخ البرومبت. ٢) الصقه في الذكاء الاصطناعي وأرفق صور صفحات الكتاب. ٣) انسخ نتيجته والصقها هنا أو احفظها ملفًا واستوردها، فتدخل أسئلة درسك في المسابقة فورًا.</div>
+<label>البرومبت الجاهز</label>
+<textarea id="promptText" rows="9" readonly></textarea>
+<div class="rowbtns">
+<button class="btn blue" id="copyPrompt">📋 نسخ البرومبت</button>
+<button class="btn gold" id="dlTemplate">⬇️ تنزيل القالب الفارغ</button>
 </div>
-<button id="soundBtn" title="الصوت">🔊</button>
+<label>الصق نتيجة الذكاء الاصطناعي هنا</label>
+<textarea id="pasteQuestions" rows="7" placeholder='{"title":"درس...","questions":[{"q":"السؤال؟","options":["أ","ب","ج","د"],"answer":0}]}'></textarea>
+<div class="rowbtns">
+<button class="btn green" id="importPaste">✅ استيراد الأسئلة الملصقة</button>
+<label class="btn blue" style="margin:0">📂 استيراد ملف<input type="file" id="importFile" accept=".json,.classact,.txt" hidden></label>
+<button class="btn gray" id="closeFactory">إغلاق</button>
+</div>
+<div id="factoryMsg" class="note hidden"></div>
+</div></div>
+
 <script>
 "use strict";
+/*CORE-START*/
+const Core={
+ rng32(s){let x=(s>>>0)||2463534242;x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0},
+ hash32(s){let h=s>>>0;h^=h>>>16;h=Math.imul(h,2246822519);h^=h>>>13;h=Math.imul(h,3266489917);h^=h>>>16;return h>>>0},
+ streakBonus(s){return s>=5?50:s>=3?25:s>=2?10:0},
+ score(correct,secondsLeft,streak){return correct?100+Math.max(0,secondsLeft)*5+Core.streakBonus(streak):0},
+ kahootScore(correct,elapsedMs,totalMs){if(!correct||totalMs<=0)return 0;const r=Math.max(0,Math.min(1,elapsedMs/totalMs));return Math.round(1000*(1-r/2))},
+ pin(seed){return String(100000+(Core.rng32(seed)%900000))},
+ shuffle(arr,seed,engine){const E=engine||null;return arr.map((v,i)=>[E?E.ca_shuffle_key((seed+i*7919)>>>0,i):Core.rng32((seed^(Math.imul(i,2654435761)+1013904223))>>>0),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])},
+ makeTeams(names,count,seed,engine){const shuffled=Core.shuffle(names.slice(),seed,engine);const teams=Array.from({length:count},()=>[]);
+   shuffled.forEach((n,i)=>teams[i%count].push(n));return teams},
+ parseQuestions(text){
+   let data;try{data=JSON.parse(text)}catch(e){throw new Error("النص ليس JSON صالحًا")}
+   let qs=data.questions||data.items||data;
+   if(!Array.isArray(qs))throw new Error("لا توجد قائمة أسئلة");
+   const out=[];
+   for(const item of qs){
+     const q=item.q||item.question||item.text;
+     let opts=item.options||item.choices||item.answers;
+     if(!q||!Array.isArray(opts)||opts.length<2)continue;
+     opts=opts.map(o=>String(typeof o==="object"?(o.text||o.label||""):o)).filter(Boolean);
+     if(opts.length<2)continue;
+     let ans=item.answer;
+     if(typeof ans==="string"){const idx=opts.indexOf(ans);ans=idx>=0?idx:parseInt(ans,10)}
+     if(ans==null&&item.correct!=null)ans=item.correct;
+     ans=Number(ans);if(!Number.isFinite(ans)||ans<0||ans>=opts.length)ans=0;
+     while(opts.length<4)opts.push("—");
+     out.push({q:String(q),options:opts.slice(0,4),answer:ans});
+   }
+   if(!out.length)throw new Error("لم أجد أسئلة صالحة في الملف");
+   return {title:String(data.title||"أسئلة مستوردة"),questions:out};
+ },
+ leaderboard(players){return players.slice().sort((a,b)=>b.score-a.score||b.correct-a.correct||a.name.localeCompare(b.name,"ar"))},
+ reportRows(players){return Core.leaderboard(players).map((p,i)=>({rank:i+1,name:p.name,score:p.score,correct:p.correct,answered:p.answered,accuracy:p.answered?Math.round(p.correct*100/p.answered):0}))}
+};
+/*CORE-END*/
+</script>
+<script>
+/* محرك خلفي سريع للعشوائية والنقاط والمؤقت — يعمل بصمت */
+const FB={ca_rng:Core.rng32,
+ ca_pick(seed,n){return n===0?0:Core.rng32(seed)%n},
+ ca_shuffle_key(seed,i){return Core.rng32((seed^(Math.imul(i,2654435761)+1013904223))>>>0)},
+ ca_streak_bonus:Core.streakBonus,
+ ca_score(c,l,s){return Core.score(c===1,l,s)},
+ ca_timer_permille(r,t){return t===0?0:r>=t?1000:Math.floor(r*1000/t)},
+ ca_timer_level(r,t){if(r===0)return 3;const p=FB.ca_timer_permille(r,t);return p<=150?2:p<=400?1:0},
+ ca_vote_permille(v,t){return t===0?0:Math.floor(v*1000/t)},
+ ca_hash:Core.hash32,
+ ca_wave(x,t){const v=x+t,w=v-Math.trunc(v/6.283185307179586)*6.283185307179586,s=w>3.141592653589793?w-6.283185307179586:w;return s-s*s*s/6+s*s*s*s*s/120},
+ ca_confetti_angle(seed,i){return Core.hash32((seed^(i*97+13))>>>0)%360}};
+let ENG=FB,seedState=(Date.now()>>>0)||12345;
+function nextSeed(){seedState=ENG.ca_rng(seedState>>>0)>>>0;return seedState}
+function randPick(n){return ENG.ca_pick(nextSeed(),n)}
+function shuffle(a){return Core.shuffle(a,nextSeed(),ENG)}
+function b64Bytes(s){const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";const T={};for(let i=0;i<64;i++)T[abc[i]]=i;
+ const out=[];let buf=0,bits=0;for(const ch of s.replace(/\s/g,"")){if(ch==="=")break;const v=T[ch];if(v===undefined)throw new Error("b64");buf=(buf<<6)|v;bits+=6;if(bits>=8){bits-=8;out.push((buf>>bits)&255)}}return new Uint8Array(out)}
+async function loadEngine(){try{
+ if(typeof WebAssembly==="undefined"||!WebAssembly.instantiate)return;
+ const bytes=b64Bytes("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");const buf=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+ const tries=[()=>WebAssembly.instantiate(buf,{}),()=>WebAssembly.instantiate(bytes,{}),
+  async()=>({instance:await WebAssembly.instantiate(await WebAssembly.compile(buf),{})})];
+ for(const t of tries){try{const r=await t();const ex=r.instance.exports;
+   if(["ca_rng","ca_pick","ca_shuffle_key","ca_score","ca_timer_permille","ca_hash","ca_wave"].some(k=>typeof ex[k]!=="function"))continue;
+   if(ex.ca_score(1,10,0)!==150)continue;ENG=ex;return}catch(e){}}
+}catch(e){ENG=FB}}
+loadEngine();
+
+/* مدير صوت واحد: لا يتداخل صوتان أبدًا، والموسيقى تنخفض عند المؤثر */
+const SOUND_BASE="https://sc1561.github.io/Class-activities-/assets/media/sounds/";
+const Sound={muted:localStorage.getItem("kz_muted")==="1",cur:null,curPri:0,music:null,last:{},
+ play(name,pri){pri=pri||1;if(this.muted)return;const now=Date.now();
+  if(this.last[name]&&now-this.last[name]<160)return;this.last[name]=now;
+  if(this.cur&&!this.cur.paused&&pri<this.curPri)return;
+  this.stopFx();const a=new Audio(SOUND_BASE+name);a.volume=.95;this.cur=a;this.curPri=pri;
+  if(this.music)this.music.volume=.06;
+  a.onended=()=>{if(this.music&&!this.muted)this.music.volume=.22};
+  a.play().catch(()=>{this.tone(pri)});},
+ tone(pri){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  this.ctx=this.ctx||new C();const o=this.ctx.createOscillator(),g=this.ctx.createGain();
+  o.frequency.value=pri>=3?880:pri===2?660:440;g.gain.setValueAtTime(.18,this.ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,this.ctx.currentTime+.35);
+  o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.36)}catch(e){}},
+ stopFx(){if(this.cur){try{this.cur.pause();this.cur.currentTime=0}catch(e){}this.cur=null;this.curPri=0}},
+ startMusic(){if(this.muted||this.music)return;const m=new Audio(SOUND_BASE+"adventure-theme.mp3");
+  m.loop=true;m.volume=.22;this.music=m;m.play().catch(()=>{this.music=null})},
+ stopMusic(){if(this.music){try{this.music.pause()}catch(e){}this.music=null}},
+ toggle(){this.muted=!this.muted;localStorage.setItem("kz_muted",this.muted?"1":"0");
+  if(this.muted){this.stopFx();this.stopMusic()}return this.muted}};
+const SFX={click:()=>Sound.play("Click.mp3",1),select:()=>Sound.play("select.mp3",1),
+ right:()=>Sound.play("clap.mp3",2),wrong:()=>Sound.play("wrong_answer.mp3",2),
+ win:()=>Sound.play("win.mp3",3),fanfare:()=>Sound.play("epic-victory.mp3",3),
+ horn:()=>Sound.play("battle-horn.mp3",3),beep:()=>Sound.play("countdown-beep.mp3",2),
+ bonus:()=>Sound.play("bonus-collect.mp3",2),crown:()=>Sound.play("crown-ceremony.mp3",3)};
+function syncMute(){document.getElementById("muteBtn").textContent=Sound.muted?"🔇":"🔊"}
+document.getElementById("muteBtn").onclick=()=>{Sound.toggle();syncMute();if(!Sound.muted)SFX.click()};
+syncMute();
+
+const STUDENTS={
+  "الخامس / 1": [
+    "أسامة بن موسى بن يحيى زاهر السماعيلي",
+    "أوس بن عباس بن منصور جمعه الحسني",
+    "الجلندى بن بدر بن خلفان علي الفليتي",
+    "المؤنس بن المنذر بن عبدا علي اليوسفي",
+    "الهيثم بن مهند بن محمد خليفه العامري",
+    "الوارث بن ناصر بن سعيد ناصر المسلمي",
+    "اليزن بن أحمد بن محمد سيف السيابي",
+    "تركي بن فيصل بن سعيد سالم الجابري",
+    "تركي بن فيصل بن علي محمد البوسعيدي",
+    "حسان بن ثابت بن عامر مالك الغزيلي",
+    "حسن ربيعي",
+    "حمد بن عادل بن حمد خلفان الفضيلي",
+    "خالد بن وليد بن سعيد ناصر المسلمي",
+    "زكريا بن يحيى بن خميس سيف العامري",
+    "زكريا بن يحيى بن سعيد خلفان اليحيائي",
+    "زين عبد الرحمن قارصلي",
+    "سعيد بن محمد بن سعيد محمد الراشدي",
+    "سلطان بن سيف بن سلطان عابد البطاشي",
+    "سليمان بن محمد بن سليمان خلفان العمري",
+    "طارق بن يونس بن عيسى محمد الرمضاني",
+    "عبدالرحمن بن سيف بن سالم محمد الحسني",
+    "عبدالعزيز بن عمر بن صالح سعيد الخصيبي",
+    "عبدالعزيز بن ناجي بن سالم سيف اليوسفي",
+    "عبدا بن محمد بن عبدا خميس الجرادي",
+    "عبدا بن منذر بن خميس موسى البلوشي",
+    "علي بن خالد بن علي مبارك الناعبي",
+    "علي بن سالم بن علي سلطان المشايخي",
+    "علي بن عماد بن مبارك شمبيه البلوشي",
+    "ليث بن محمد بن صالح سعيد القاسمي",
+    "محمد بن عادل بن اسماعيل جمعه البلوشي",
+    "محمد بن هلل بن محمد سليمان البوسعيدي",
+    "محمد سبحان",
+    "مرثد بن بدر بن جنجيه صالح الهدابي",
+    "منتصر بن أحمد بن محمد حمود الحديدي",
+    "ناصر بن سليمان بن ناصر سعيد الحديدي",
+    "هود بن هلل بن صالح هلل الزدجالي",
+    "وسام بن احمد بن محمد خميس العلوي",
+    "وقاص بن خالد بن أحمد سعيد الزدجالي",
+    "يقضان بن مطر بن جمعه ثاني البلوشي"
+  ],
+  "الخامس / 2": [
+    "إبراهيم بن خلفان بن علي خلفان الفوري",
+    "أحمد بن ابراهيم بن سعيد مفتاح المحرمي",
+    "أحمد بن خالد بن يحيى أحمد الفوري",
+    "أحمد محمد طه عبدا ابراهيم",
+    "إياس بن سلطان بن خلفان خصيب الحسني",
+    "الوقاص بن خالد بن مسلم ثاني الحديدي",
+    "الوليد بن خالد بن فريش محمد اليحيائي",
+    "اليزيد بن المهلب بن سعيد غسان المزروعي",
+    "تواب بن زاهر بن سليمان ذياب الحارثي",
+    "خالد بن نبهان بن عبيد ربيع المشايخي",
+    "خالد عبدالكريم قاسم طالب",
+    "راكان بن فهد بن حمود احمد العامري",
+    "زهير بن عمر بن راشد سعيد الحديدي",
+    "زياد بن عيسى بن يوسف يحيى اليوسفي",
+    "سرمد بن سالم بن ناصر سالم المحرمي",
+    "ضياء الدين بن موسى بن سليمان عيد المهمولي",
+    "عباس بن حسين بن علي محمد الوضاحي",
+    "علي بن ماجد بن إبراهيم علي الوهيبي",
+    "عماد بن قاسم بن مرهون محمد العامري",
+    "غسان بن سالم بن محمد راشد النصيري الهاشمي",
+    "مؤيد بن محمد بن فريش محمد اليحيائي",
+    "ماجد بن سعيد بن ماجد سيف الشهيمي",
+    "مازن بن سمير بن صالح عنبر السعدي",
+    "محمد ابراهيم",
+    "محمد بن ايمن بن محمد سعيد الرواحي",
+    "محمد بن مبارك بن عبدا محمد العامري",
+    "محمد بن محمود بن مبارك سيف الظامري",
+    "محمد محمد عثمان دامنى",
+    "محمود بن سيف بن محمد حميد العلوي",
+    "محمود حازم يحيي المرسي",
+    "مد تميم",
+    "مزن بن وحيد بن خميس إسماعيل البلوشي",
+    "مشعل بن أزهر بن محمد خلفان الدغيشي",
+    "ميثم بن مازن بن سعيد سالم أولد ثاني",
+    "نوح بن سلمان بن صالح شمبيه البلوشي",
+    "ياسين بن عمر بن خميس زايد الضامري",
+    "يقظان بن بدر بن حمود محمد العمري"
+  ],
+  "الخامس / 3": [
+    "يوسف تيسير بسام اسعد",
+    "إبراهيم بن نجيب بن محمدرفيق شرف الدين",
+    "أحمد بن منصور بن حارب منصور الحراصي",
+    "إسلم بن حافظ بن هديب عبيد البطاشي",
+    "أمير بن سلطان بن حمد محمد السيابي",
+    "إياد بن موسى بن سالمين خميس الهدابي",
+    "إياد بن يعقوب بن ابراهيم سعيد الكاسبي",
+    "ادهم توفيق ادهم المبسلط",
+    "الجلند بن عامر بن علي موسى الصبحي",
+    "الزبير صلح عبدالفتاح غالب",
+    "اليسع بن موسى بن خميس عبدا الحديدي",
+    "باسل بن معتصم بن مبروك درويش البلوشي",
+    "تركي بن نصر بن مرهون عبيد الهنائي",
+    "شبيب بن حمود بن خميس مراد البلوشي",
+    "صلح الدين بن ايوب بن سالم علي البدوي",
+    "طيب بن سالم بن حمدان سالم الجديدي",
+    "عبدالعزيز محمد عبدالملك قاسم علي",
+    "عبدا المصطفى",
+    "عدنان بن يوسف بن خلفان خميس الحديدي",
+    "عز بن مسافر بن خليل فايل السناني",
+    "علي بن سليمان بن خلفان ناصر المحرمي",
+    "فهر بن سالم بن سيف حمدان اليوسفي",
+    "ليث بن هلل بن حبيب راشد المحرزي",
+    "مؤيد سليمان عبدا الدومه",
+    "مازن بن أحمد بن سعيد سيف السيابي",
+    "مالك حمدى السيد حميده عبد الفتاح",
+    "محمد بن سعود بن زاهر شنين القيضي",
+    "محمد بن طارق بن غلم محمد شيرمحمد البلوشي",
+    "محمد بن عبدالمالك بن عبيد علي المجيني",
+    "محمد صبري علي صبري حسن",
+    "مهند بن نصر بن محمد سعيد الوضاحي",
+    "مهيمن بن محمد بن سعود زهران الرحبي",
+    "ناصر بن ادريس بن ناصر درويش المحرمي",
+    "عمر العمودي ياسين احمد",
+    "يزن بن عيسى بن هاشل خميس الوضاحي",
+    "يعقوب بن أيوب بن سلطان ناصر الوردي"
+  ],
+  "الخامس / 4": [
+    "أحمد بن هاشل بن حميد محمد العمري",
+    "آدم بن علء بن حمود ناصر اليوسفي",
+    "آدم بن علي بن عبدالرحمن عبدالعزيز الزدجالي",
+    "السالم بن راشد بن سالم سعيد الحسني",
+    "المعتز بن محمد بن عبدا جمعه السلطي",
+    "جنيد بن عبدا بن مقبول محمود البلوشي",
+    "حمد بن سامي بن محمد هلل الكندي",
+    "حمد بن ماجد بن حمود حمد العامري",
+    "حمزة بن حيزر بن حيدر آدم البلوشي",
+    "خلفان بن ماجد بن خلفان علي النعماني",
+    "سامي بن مسعود بن سعيد محمد الحوسني",
+    "عبد الرحمن بن محمد بن سالم سعيد المقبالي",
+    "عبدالرازق",
+    "عبدالرحمن بن أحمد بن محمد سعيد الوضاحي",
+    "عبدا بن عمر بن سعيد محمد الظامري",
+    "عبدا جحنجير الم",
+    "عبدا مهين",
+    "عثمان يونس محمد",
+    "عدي بن حسين بن علي راشد الحديدي",
+    "علي بن بدر بن محمد سعيد الخربوشي",
+    "علي بن راشد بن علي راشد المسكري",
+    "علي منصر صالح احمد",
+    "عمار بن سالم بن خميس حمد اليحيائي",
+    "عمر بن سيف بن محمد سلطان العامري",
+    "عمران بن عامر بن حمود حمد العامري",
+    "فارس بن سعيد بن سعود سلوم البوسعيدي",
+    "فراس بن أحمد بن ناصر سيف اليعربي",
+    "ليث بن حمد بن سليمان حميد الرمضاني",
+    "محمد بن نبيل بن محمد خلفان اليحيائي",
+    "محمد علي محمد حسن قبلن",
+    "مروان بن مال ا بن درويش الشين القيضي",
+    "مصعب بهاءالدين عبد الرحمن محمد طاهر",
+    "نبيل توفيق صالح حسين",
+    "نوح بن محمد بن أحمد خليل الفارسي",
+    "هلل بن سيف بن هلل راشد الحسيني",
+    "يامن بن محمد بن سليمان عبدا الصبحي"
+  ],
+  "الخامس / 5": [
+    "أحمد بن محمد بن سليمان ناصر المعولي",
+    "أسامة بن سالم بن مرهون سالم الحارثي",
+    "أنس بن سهيل بن عياد خميس الحسني",
+    "أنمار بن جاسم بن محمد موسى اللواتي",
+    "أوس بن سامي بن خلفان خميس الحديدي",
+    "المختار بن ناصر بن سعيد سيف السيابي",
+    "الوليد بن خالد بن يوسف علي السنيدي",
+    "اليمان بن ناصر بن راشد سليمم الحسني",
+    "بندر بن بدر بن مصبح سالم المعولي",
+    "تركي بن شبيب بن خميس حمود اليحيائي",
+    "حاتم عبدالكريم الهندي",
+    "خالد أحمد قاسم",
+    "راكان منير سالم عبدا",
+    "زاهر بن سعود بن زاهر سعود أولد ثاني",
+    "زكريا بن موسى بن حمد ناصر الحمحامي",
+    "سامر بن زهران بن علي سالم الدغيشي",
+    "سعود بن محمد بن سالم محمد آل بوسعيد",
+    "سلطان بن فيصل بن خميس حمود اليحيائي",
+    "سلطان بن يوسف بن خميس عبدا الحديدي",
+    "صهيب بن محمد بن سليمان ناصر البوسعيدي",
+    "عبدا بن أحمد بن عبدا محمد الكلباني",
+    "عدي بن راشد بن يوسف راشد الراشدي",
+    "عكرمه بن بدر بن خلفان محمد الحديدي",
+    "علي بن صالح بن عبدا ناصر القيضي",
+    "علي بن فيصل بن علي سعيد السيابي",
+    "عمار بن خليل بن ابراهيم محمد الريامي",
+    "عمار بن هيثم بن أنور موسى البلوشي",
+    "محمد بن أحمد بن يعقوب سالم الفوري",
+    "محمد بن امين بن مرهون ناصر اليوسفي",
+    "محمد بن سالم بن محمد سالم الرمضاني",
+    "محمد بن عبدا بن مبروك درويش البلوشي",
+    "محمد علي",
+    "ملك بن حمود بن سالم حمود الجامودي",
+    "ياسين بن عيسى بن خلف ناصر اليوسفي",
+    "يوسف بن عيسى بن ناصر خلفان الحسني",
+    "يوسف داود حاج"
+  ],
+  "السادس / 1": [
+    "أثر بن هيثم بن يحيى مبارك اليوسفي",
+    "أحمد بن محمود بن حبيب سعيد الرواحي",
+    "آدم بن طه بن محمد سليمان الصباحي",
+    "أنس هيثم مصطفى",
+    "أنس بن عارف بن هلل علي الحوسني",
+    "أنس بن عبدالعزيز بن أحمد خليل الفارسي",
+    "أواب بن أيوب بن سعيد علي العمري",
+    "إياد بن خليل بن ابراهيم خلفان المحرمي",
+    "الفضل بن خليفه بن علي مسلم الحاتمي",
+    "الهجرس بن مقبول بن مصبح جميل البلوشي",
+    "الوليد بن خالد بن محمد سعيد اليوسفي",
+    "باسم بن ابراهيم بن خميس ناصر الفوري",
+    "بدر بن حامد بن بدر حامد الهوتي",
+    "حازم بن عزيز بن جمعه عزيز الحبسي",
+    "حذيفه صديقي",
+    "حمد بن خلفان بن سالم خلفان اليحيائي",
+    "راشد محمد سعيد",
+    "سالم بن ناصر بن محمد خلفان اليحيائي",
+    "سعيد بن أحمد بن سعيد سلطان المسكري",
+    "سعيد بن سامي بن سعيد خلفان اليحيائي",
+    "سلطان بن أحمد بن يوسف سليمان البلوشي",
+    "سيف بن محمد بن سيف خميس الفوري",
+    "شبيب بن سعيد بن سيف عبدا الشامسي",
+    "شيث بن يوسف بن سعيد خلفان الضامري",
+    "عبدالحميد بن عمر بن محمد سليمم المعمري",
+    "عبدالرحمن بن منصور بن ناصر منصور الرحبي",
+    "عبدا بن سلطان بن عبدا محمد العامري",
+    "علي بن سالم بن سعيد سالم الكلباني",
+    "عمار بن محمود بن مراد يارمحمد البلوشي",
+    "فايز أحمد قاسم",
+    "قصي بن محمد بن خليفه ناصر الرواحي",
+    "مجد بن محمد بن سالم ناصر الشكيلي",
+    "محمد حسان محمد سعيد حمادة",
+    "محمد طارق محمد عبدالجواد ابو العل",
+    "محمد يوسف علم",
+    "مهينور رحمان مسعود الرحمن",
+    "نوفل بن بدر بن ناصر سليمان الحمداني",
+    "هتان بن معاذ بن عبدا خميس اليحيائي",
+    "وسام بن بشار بن فيربخش ابراهيم البلوشي",
+    "يحيى ريحان محمد عبده",
+    "يوسف بن أسعد بن زكي محمد الحسني",
+    "يونس مهدي محمد الحطيبي"
+  ],
+  "السادس / 2": [
+    "أحمد بن خالد بن عبدا خميس اليحيائي",
+    "أحمد بن عبدا بن عبيد عبدا الحبيشي",
+    "أحمد بن ماجد بن حمود مبارك المحرمي",
+    "أـزد بن أيمن بن سليمان ناصر الذهلي",
+    "أسامة بن راشد بن سعيد سيف اليوسفي",
+    "أيهم بن عامر بن خالد برويزركن الدين",
+    "ابراهيم بن خليل بن احمد خليل الفارسي",
+    "احمد فارس حماده",
+    "الجلندى بن وليد بن جمعه خميس الهدابي",
+    "الخطاب بن خالد بن عبدا راشد الحديدي",
+    "المعتصم بن محمد بن خميس محمد اليوسفي",
+    "الوليد بن يحيى بن سعود يونس الجابري",
+    "بدر بن جميل بن حمد سعيد الفجري",
+    "تركي بن خالد بن يونس عنبر البوسعيدي",
+    "تركي بن محمد بن خلفان محمد البوسعيدي",
+    "تميم بن حمد بن سيف علي البوسعيدي",
+    "تيمور بن عبدا بن خاطر ثاني السعدي",
+    "زياد بن بدر بن ناصر سعيد الحسني",
+    "سالم بن سعود بن يوسف علي السنيدي",
+    "سعد الدين عبد الكريم محمد حسن الفقى",
+    "سلطان هاني عوض علي محمد",
+    "سيف بن هيثم بن سيف حمود اليحيائي",
+    "صهيب بن عرفات بن محمد سيف السيابي",
+    "عبدالرحمن بن أحمد بن سعيد منير اليوسفي",
+    "عبدالرحمن بن بدر بن جمعه علي الفارسي",
+    "عبدالرحمن بن عبدا بن خلفان منين الدغيشي",
+    "عبدالرحمن صديق سعد أحمد",
+    "علي بن طلل بن عبدالرحمن محمد الزدجالي",
+    "عمر بن هيثم بن أنور موسى البلوشي",
+    "عياض بن خميس بن ناصر سعيد الحديدي",
+    "لؤي بن سمير بن جمعه خميس الهدابي",
+    "مجد مهند شعبو",
+    "محمد بن خلفان بن مبارك خلفان الجابري",
+    "محمد بن مال ا بن فقير مال ا البلوشي",
+    "مروان بن نصر بن خميس علي اليوسفي",
+    "مشاري بن أسعد بن خميس حميد القيضي",
+    "مهير بن مسلم بن سليمان حميد الرمضاني",
+    "هزاع بن فهد بن خلفان سعيد الحديدي",
+    "وديع عمران الخوجه",
+    "يوسف بن أحمد بن سليمان جمشات البلوشي",
+    "يوسف بن ماجد بن علي رجب البلوشي"
+  ],
+  "السادس / 3": [
+    "أحمد محمود أحمد عثمان قياتي",
+    "إدريس بن محمد بن خميس مبارك المهيري",
+    "أصيل بن سالم بن نجيم سليم البسامي",
+    "أنس بن مكتوم بن راشد سعيد المهمولي",
+    "أواب بن داؤد بن سليمان حمدان الحضرمي",
+    "الزهر بن محمد بن سليمان ناصر البوسعيدي",
+    "الزهر بن محمد بن ناصر سالم المحرمي",
+    "الحارث بن سامي بن ناصر سليمان العمري",
+    "الخليل بن أحمد بن حبيب خلفان الفوري",
+    "القاسم بن سالم بن شغيل سويد الجابري",
+    "تميم بن محمد بن سعيد سالم البراشدي",
+    "جهاد بن أحمد بن خميس سالم اليوسفي",
+    "جود محمد قارصلي",
+    "حمدان بن فؤاد بن سليمان حميد الرمضاني",
+    "حميد بن أسعد بن حميد ساعد المسلمي",
+    "خالد بن يوسف بن حمد خلفان اليحيائي",
+    "زياد بن سمير بن خلفان مبارك الوضاحي",
+    "سالم بن أحمد بن عبدالرحمن خميس الرئيسي",
+    "سالم بن خالد بن سالم حميد الجابري",
+    "سالم بن محمد بن سالم زيود الراشدي",
+    "سالم سعيد سالم العمودي",
+    "عبدالرحمن بن خليفه بن عبدا سليمان البيماني",
+    "عبدالرحمن بن علي بن خليفه علي البلوشي",
+    "عبدالعزيز بن عادل بن خلفان سالم الحديدي",
+    "عبدا بن سعيد بن حمد سعيد المحرمي",
+    "عصام بن أحمد بن تعيب خلفان اليحيائي",
+    "علي بن جمعه بن عبدا صالح السيابي",
+    "علي بن عبدا بن علي هلل الخروصي",
+    "عمر بن خالد بن ساعد محمد الصولي",
+    "عمر بن عبدالعزيز بن عبدا سعيد السيابي",
+    "عمر محمد سعيد حماده",
+    "عمران بن صالح بن خميس سالم اليوسفي",
+    "فهد بن محمود بن علي مبارك الناعبي",
+    "محمد بن بدر بن محمد حمد اليحيائي",
+    "محمد بن علي بن سيف سالم الشبلي",
+    "محمد بن عماد بن مبارك شمبيه البلوشي",
+    "محمد حازم يحيى المرسى اسماعيل",
+    "محمد وليد عبدالقادر عبدالصمد",
+    "معضد بن حمود بن حمد مسعود العلياني",
+    "منذر بن موسى بن سعيد سيف السيابي",
+    "وافي بن أحمد بن سعيد خميس اليحيائي"
+  ],
+  "السادس / 4": [
+    "أنس بن حسن بن علي خلفان الفوري",
+    "الزهر بن سلم بن سالم سليمم الحارثي",
+    "اليزن بن أحمد بن خدادات محمود البلوشي",
+    "تركي بن زكي بن محمد مبارك المحرمي",
+    "جبر بن جابر بن سعيد عبدا الجابري",
+    "حمد بن أحمد بن حمد علي العامري",
+    "خطاب بن جواد بن وحيدبخش جان محمد الهوتي",
+    "سالم بن أحمد بن سالم فاضل الفوري",
+    "سعد بن جميل بن محمد حمد المحرزى",
+    "سعد بن معاذ بن سعيد محمد الراشدي",
+    "سعيد بن علي بن سعيد راشد الهنائي",
+    "سعيد بن ماجد بن سعيد علي الحضرمي",
+    "سلطان بن هلل بن عبدا حميد المعمري",
+    "شهاب بن أحمد بن حمود سالم الهنائي",
+    "شهاب بن اسعد بن مبارك خميس الهنائي",
+    "طلل بن طاهر بن سعود حمد الهنائي",
+    "عادل السيد عبدالهادى محمد درويش",
+    "عبدالرحمن بن صخر بن سعود محمد السيابي",
+    "عبدالرحيم بن فهد بن عبدالرحيم حاجي البلوشي",
+    "عبدا بن خالد بن عبدا مبارك السناني",
+    "عبدا بن يوسف بن عبدا شنون العرجي",
+    "عبدرحمان العماري",
+    "عمر بن ابراهيم بن عبدا سيف الجابري",
+    "غيث بن جمعه بن محمد خميس الهنائي",
+    "فهد بن محمد بن مبارك سالم المنذري",
+    "قيصر بن يوسف بن سعيد محمد الظامري",
+    "كارل علء مراد عبدالملك",
+    "لؤي احمد محمد",
+    "لقمان بن قيس بن عبدالعزيز حاجي البلوشي",
+    "مبين بن محمد بن منين سليمان السيابي",
+    "محمد بن حسين بن علي خلفان الفوري",
+    "محمد بن راشد بن علي راشد الهنائي",
+    "محمد بن سعيد بن محمد سعيد الصباحي",
+    "محمد بن صالح بن علي صالح الحسني",
+    "محمد بن طاهر بن يحيى حمد اليوسفي",
+    "محمد بن عبدالرحمن بن أحمد محمد الصقري",
+    "محمد بن مبارك بن خلفان سالم القيضي",
+    "مدثر خان رايت",
+    "معاذ بن محمود بن عبدا محمد الصقري",
+    "معتز بن سعيد بن مبارك سليمان المحرمي",
+    "وسام بن فهد بن منصور سالم السالمي"
+  ],
+  "السابع / 1": [
+    "أحمد بن بدر بن سيف سالم السيابي",
+    "أحمد بن علاء بن حمود ناصر اليوسفي",
+    "أحمد بن ماجد بن خميس الحديدي",
+    "أحمد بن ماجد بن محفوظ منصور السيابي",
+    "العز بن طارق بن عبدالمجيد البلوشي",
+    "المنتصر بن يحيى بن سعود الجابري",
+    "اليزن بن ادريس بن محمد الفورى",
+    "اياد بن صقر بن علي عبدالله الصقري",
+    "بدر بن فؤاد بن سليمان الرمضاني",
+    "تيمور بن مازن بن حمود الهنائي",
+    "حسين ربيعي",
+    "خليل بن ابراهيم بن سعيد المحرمي",
+    "راشد بن نصر بن راشد محمد الرواحي",
+    "سالم بن بدر بن سالم محمد آل بوسعيد",
+    "سيف بن سعيد بن سيف سعيد السيابي",
+    "عباد بن أحمد بن حبيب شمبيه المسافر",
+    "عبدالرحمن بن حسام بن حمد المحرمي",
+    "عبدالرحمن بن حسن بن عبدالله الحديدي",
+    "عبدالعزيز بن أحمد بن سعيد السيابي",
+    "عبدالله بن أحمد بن عبدالله الضامري",
+    "عبدالله بن خالد بن جمعه البلوشي",
+    "عبدالله بن سالم بن خلفان سالم الجابري",
+    "عبدالله محمد حمشو",
+    "فهر بن طلال بن سالم فاضل البريكي",
+    "فياض بن خالد بن عباس علي البلوشي",
+    "لقمان بن سالم بن حميد محمد اليحيائي",
+    "مازن بن اسحاق بن سليمان الرواحي",
+    "محمد بن أحمد بن سليمان اليحمدي",
+    "محمد بن خميس بن بخيت الخميسي",
+    "محمد بن صالح بن منصور السيابي",
+    "محمد علي",
+    "محمد بن مازن بن محمد ناصر اليحيائي",
+    "محمد بن يوسف بن سالم الحديدي",
+    "مشاري بن أحمد بن سعيد الحبسي",
+    "مصطفى بن سليمان بن سالم الحارثي",
+    "مناف بن ناصر بن حمود الحضرمي",
+    "منيف خالد عامر منيف",
+    "وسام بن وليد بن سليمان العمري",
+    "يحيى بن ايمن بن يحيى الخربوشي",
+    "يحيى بن علي بن ناصر سيف الصبحي"
+  ],
+  "السابع / 2": [
+    "احمد سليم فؤاد سليم خاطر",
+    "عمار عبدالله محمود محمد",
+    "إبراهيم بن اسماعيل بن سعيد اليوسفي",
+    "أحمد بن عبدالرحمن بن أحمد الصقري",
+    "آدم بن محمد بن أحمد خليل الفارسي",
+    "أنس بن أحمد بن محمد الزدجالي",
+    "أوس بن هود بن خميس جلال البلوشي",
+    "أوّاب بن ناصر بن مال الله العمري",
+    "أيوب بن يعقوب بن علي اليوسفي",
+    "ابراهيم ادم ابراهيم حسن",
+    "احمد مصطفى محمد ابراهيم سالم",
+    "اسحاق بن أيوب بن ناصر الظامري",
+    "الوليد بن خالد بن مسلم ثاني الحديدي",
+    "انس بن ابراهيم بن درويش اليحيائي",
+    "بدر بن موسى بن أحمد محمد الفوري",
+    "بدر بن هاشم بن موسى محمد الفارسي",
+    "جميل بن عبدالله بن جميل سعيد الرحبي",
+    "حمزة بن ابراهيم بن خلفان المحرمي",
+    "حمزه بن نبيل بن فقير محمود البلوشي",
+    "حميد بن ماجد بن حميد محمد اليحيائي",
+    "زيد بن اسحاق بن سعيد سيف السيابي",
+    "سعد بن أسعد بن سعيد سيف السيابي",
+    "سعود بن صخر بن سعود محمد السيابي",
+    "سلطان بن نواف بن محمد الدرعي",
+    "صالح بن سلمان بن صالح البلوشي",
+    "صقر بن زاهر بن على احمد السنيدى",
+    "عبدالله بن سيف بن عبدالله الهنائي",
+    "عبدالله بن عبدالمجيد بن عبدالله المبسلي",
+    "عبدالله بن هاشم بن اسحاق اليوسفي",
+    "عمر بن حمود بن محمد الحضرمي",
+    "عمر بن سيف بن ناصر المعولي",
+    "عمر بن عبدالعزيز بن زهران الكندي",
+    "عيسى بن ابراهيم بن حبيب الرواحي",
+    "فارس بن سهيل بن عياد الحسني",
+    "فهد بن نواف بن حسن أحمد الزعابي",
+    "فهر بن عمار بن جمعه جميّل",
+    "مؤثر بن موسى بن سعيد سيف السيابي",
+    "محسن صلاح عبدالقوي ناصر العامري",
+    "معاذ بن سمير بن صالح عنبر السعدي",
+    "ناصر بن سيف بن ناصر سيف اليعربي",
+    "يوسف بن مسلم بن خميس الكندي"
+  ],
+  "السابع / 3": [
+    "أحمد بن يوسف بن حمد عبدا الهنائي",
+    "أوس بن يوسف بن خلفان مبارك المحرمي",
+    "أيهم بن حسام بن مبارك سفر البلوشي",
+    "الزهر بن خميس بن خلفان خميس الحديدي",
+    "الزهر بن سالم بن عبدا خلفان الحوسني",
+    "اليهم بن عادل بن حمد خلفان الفضيلي",
+    "المعتصم بن شبيب بن خميس حمود اليحيائي",
+    "اليمان بن المنذر بن عبدا علي اليوسفي",
+    "بسام بن يعرب بن حمد عبدا الراشدي",
+    "تيمور بن فيصل بن علي محمد البوسعيدي",
+    "حمزة باسل عبدا صالح",
+    "حمزه بن زبير بن مراد يار محمد البلوشي",
+    "حمود بن ماجد بن حمود علي الراشدي",
+    "خالد بن طاهر بن خميس سعيد العميري",
+    "سالم احمد سالم عفي",
+    "سالم بن علي بن مصبح جميل البلوشي",
+    "سالم بن عيسى بن سالم علي العمري",
+    "سعيد بن يوسف بن سعيد مسكين الحارثي",
+    "طارق بن نادر بن حمود سعيد اليحيائي",
+    "طه محمود طه عبدالباقي شحاته",
+    "عبدالرحمن بن محمد بن فريش محمد اليحيائي",
+    "عبدا بن علي بن عبدا سليمم الهاشمي",
+    "عبدا بن عمر بن محمد خلفان المحرمي",
+    "عبدالملك بن سعيد بن ناصر ثاني الفوري",
+    "علي بن سعيد بن علي سعيد الخضوري",
+    "علي بن حسين بن علي محمد الوضاحي",
+    "عمر بن محمد بن خميس سالم اليوسفي",
+    "عمر ياسر عبد الستار على الصاوى",
+    "عيسى بن فيصل بن يحيى أحمد الفوري",
+    "غيث بن موسى بن محمد ناصر اليحيائي",
+    "لؤي بن منير بن مبارك سفر البلوشي",
+    "مؤيد بن هلل بن محمد سيف السيابي",
+    "محمد احمد حماده",
+    "محمد بن سامي بن محمد هلل الكندي",
+    "محمد بن يونس بن أحمد خليل الفارسي",
+    "مروان بن علي بن محمد علي اليوسفي",
+    "ياسين بن ادريس بن طالب خميس اليوسفي",
+    "يامن بن عيسى بن هاشل خميس الوضاحي",
+    "يامن بن يوسف بن خلفان سالم القيضي"
+  ],
+  "السابع / 4": [
+    "أحمد بن يحيى بن مبارك حسن البلوشي",
+    "أنور محمد عارف البلوشي",
+    "الوليد بن خالد بن أحمد سعيد الزدجالي",
+    "الوليد بن سليمان بن ناصر سليمان البوسعيدي",
+    "تيمور بن فيصل بن علي منين اليوسفي",
+    "تيمور بن محمد بن سالم عبدا الحديدي",
+    "حسن بن مسعود بن سعيد محمد الحوسني",
+    "حسين بن مسعود بن سعيد محمد الحوسني",
+    "حمزه داود حاج",
+    "خالد بن هلل بن سيف محمد المقبالي",
+    "سادن بن سيف بن حبيب راشد المحرزي",
+    "سلطان بن حمد بن درويش غلم البلوشي",
+    "سلطان بن سامي بن حميد ساعد المسلمي",
+    "سلطان بن سعود بن محمد سعيد السليمي",
+    "شريف جهاد كنجو",
+    "طارق بن جميل بن مبارك محمود البلوشي",
+    "طلل بن نبيل بن محمد خلفان اليحيائي",
+    "عبدا بن حمد بن حمود خميس الزدجالي",
+    "عبدا بن صالح بن علي صالح الحسني",
+    "علي بن حسين بن علي سيف اليوسفي",
+    "عمر بن أحمد بن سالم خلفان اليحيائي",
+    "عمر بن سمير بن علي راشد الحسني",
+    "عمر بن مصطفى بن علي سيف الفهدي",
+    "عمر محمد أعظم",
+    "عيسى بن نبيل بن راشد مرهون الرواحي",
+    "فرزد فيصل شريف ال باعلوي",
+    "ليث بن خليفه بن سليمان ناصر الحديدي",
+    "مؤثر بن هيثم بن خميس سالم اليحيائي",
+    "محمد بن أيوب بن سعيد سالم الشعيلي",
+    "محمد بن ادريس بن محمد سالم المحرمي",
+    "محمد بن جاسم بن محمد موسى اللواتي",
+    "محمد بن خميس بن عبدا خميس اليحيائي",
+    "محمد بن سمير بن محمد عبدا العمري",
+    "محمد بن فاضل بن خميس موسى البلوشي",
+    "محمد زبير جافيد",
+    "معاذ بن عمر بن خميس زايد الضامري",
+    "مهنا بن محمد بن صالح خميس الهدابي",
+    "هود بن موسى بن منين سليمان السيابي",
+    "يونس بن ناصر بن سالم عامر السالمي",
+    "يونس بن يعقوب بن حمود سليمان الرحبي"
+  ],
+  "الثامن / 1": [
+    "سالم منير سالم عبدالله",
+    "أحمد علاءالدين محمود المباشر",
+    "إسحاق بن منصور بن حارب الحراصي",
+    "أنس بن ماجد بن صالح حمد اليوسفي",
+    "الحسن بن حبيب بن سالم الحراصي",
+    "الياس بن ادريس بن مبارك الظامرى",
+    "باسل بن سامي بن سعيد منين الظامري",
+    "تركي بن فيصل بن ناصر سعيد الرحبي",
+    "حسام بن عصام بن محمد حالبلوشي",
+    "خميس بن عيسى بن خميس الرئيسي",
+    "زيد بن يحيى بن مبارك سعيد المحرمي",
+    "سالم بن على بن سالم مسعود المعمرى",
+    "سطام بن سالم بن ناصر سالم المحرمي",
+    "سلطان بن سيف بن سلطان المعولي",
+    "طه بن عبدالصمد بن سليمان البلوشي",
+    "عبدالباري احمد عمر العمودي",
+    "عبدالرحمن بن خالد بن حمود الحضرمى",
+    "عبدالله بن طالب بن مسلم الظامري",
+    "عبدالملك بن سعيد بن عبدالله سعيد الوهيبي",
+    "علي بن حسين بن علي فاضل الفوري",
+    "عمار بن ايمن بن محمد سعيد الرواحي",
+    "عمر بن احمد بن فضل علوى ال حفيظ",
+    "فهد بن أحمد بن محمد خميس العمري",
+    "فهد خالد علي المرسي شوشه",
+    "قصى بن احمد بن درويش اليحيائى",
+    "محمد بن أحمد بن محمد الوضاحي",
+    "محمد بن جاسم بن محمد البلوشي",
+    "محمد بن راشد بن خصيب الحسني",
+    "محمد بن راشد بن علي سليّم التمتمي",
+    "محمد بن سالم بن عبدالله اليوسفي",
+    "محمد بن سالم بن علي سالم الكلباني",
+    "محمد بن عبدالله بن محمد الفوري",
+    "محمد بن علي بن خميس المجيزي",
+    "محمد مهدي محمد الحطيبي",
+    "هيثم بن علي بن يوسف راشد الراشدي",
+    "يامن بن ناصر بن مسلم الضامري"
+  ],
+  "الثامن / 2": [
+    "ابراهيم بن محمد بن سعيد البراشدي",
+    "احمد مصطفى حسن منصور",
+    "القيصر بن حسن بن خميس النيري",
+    "المؤيد بن يعقوب بن خميس اليوسفي",
+    "الوسام بن احمد بن سالم الحوسني",
+    "تايي بول حسين سيفت",
+    "حمزة بن مكتوم بن راشد المهمولي",
+    "خلف الله أبوعاقلة خلف الله الطاهر",
+    "راشد بن علي بن سعيد راشد الهنائي",
+    "زياد بن يعقوب بن يوسف البلوشي",
+    "زيد بن عيسى بن خلفان سعيد الحديدي",
+    "سام بن سعود بن سعيد سالم الحبسي",
+    "عبدالرحمن بن نبيل بن مرهون اليوسفي",
+    "عبدالسلام بن أحمد بن زكي الحسني",
+    "عبدالعزيز بن يونس بن عياد الحديدي",
+    "عبدالله بن زبير بن مراد يار البلوشي",
+    "عبدالمهيمن بن يونس بن خلفان اليوسفي",
+    "عبدالوهاب بن محمد بن سليمان العبرى",
+    "عبدل سلام صديقي",
+    "علي بن ماجد بن بدر سعيد الصقري",
+    "علي بن يعقوب بن علي الخربوشي",
+    "عمر بن ابراهيم بن عبدالله المحرمي",
+    "عمر شاه نازك",
+    "عيسى بن محمد بن مسلم اليحيائى",
+    "قصي بن فايز بن سالم محمد السالمي",
+    "ليث بن علي بن سليم شامس الجفيلي",
+    "مؤيد العربي محمد الديسطي المتولي",
+    "محمد بن أحمد بن عبدالله المحرمي",
+    "محمد بن علي بن حميد علي العامري",
+    "محمد بن فيصل بن حمد جميل الصالحي",
+    "محمد نبيل عبدالحكيم مهيوب",
+    "معتز باسل عبدالله صالح",
+    "معتز بن خالد بن منصور اليوسفي",
+    "موكمد سوهروبزودا",
+    "نايف بن عايد بن عنبر مفتاح الهنائي",
+    "نواف بن صالح بن علي السالمي",
+    "يحيى بن ابراهيم بن علي الخربوشي"
+  ],
+  "الثامن / 3": [
+    "أحمد بن يوسف بن سعيد اليوسفي",
+    "آسر هيثم مصطفى",
+    "اسماعيل بن رشاد بن عبدالله الحضرمي",
+    "الفضل بن سعيد بن سالم الشكيلي",
+    "الوليد بن خالد بن خليفه راشد المقبالي",
+    "اياد بن مصطفى بن أحمد الرئيسي",
+    "اياد بن معتصم بن حمود المحرمي",
+    "تركي بن سعيد بن حمد سعيد المحرمي",
+    "تركي بن سمير بن أسدالله البلوشي",
+    "جاسم بن جلال بن خلفان علي الوهيبي",
+    "حسام بن أنور بن حسن عيسى البلوشي",
+    "خالد بن محمد بن منصور البلوشي",
+    "زيد بن يوسف بن سعيد الضامري",
+    "سامي بن جاسم بن محمد سالم الريامي",
+    "شهاب بن جمعه بن مبارك حمد العبري",
+    "عبدالرحمن بن وافي بن عبدالرحمن البلوشي",
+    "عبدالله بن أحمد بن عبدالله سعيد الهنائي",
+    "عبدالله بن أحمد بن محمد الفارسي",
+    "علي بن صالح بن علي صالح الحسني",
+    "عماد بن محمداياز بن محمد البلوشي",
+    "عمر فضل كريم",
+    "عمر بن محمد بن خميس مسلم الهنائي",
+    "قاسم فايز هندي",
+    "ليث بن طاهر بن سليمان خلفان العمري",
+    "مؤيد بن محمد بن سالم ناصر الشكيلي",
+    "مبارك بن خلفان بن خميس الحديدي",
+    "محمد أحمد السيد سليمان عبد الطيف",
+    "محمد بن بدر بن اسحاق اليوسفي",
+    "محمد عبدالكريم",
+    "محمد بن عبدالله بن محمد الكحالي",
+    "معاذ بن معتصم بن حمود المحرمي",
+    "نوح بن يعقوب بن يوسف الهنائي",
+    "نوفل بن عايد بن عنبر مفتاح الهنائي",
+    "وسام بن عدنان بن جمعه سالم البلوشي",
+    "يحيى بن نبيل بن فقير محمود البلوشي",
+    "يزيد بن يوسف بن زايد محمد المحرمي"
+  ],
+  "الثامن / 4": [
+    "أحمد بن محمد بن مبارك البلوشي",
+    "آدم بن ادريس بن محمد سالم المحرمي",
+    "أسعد بن محمد بن سليمان البوسعيدي",
+    "أنس بن أحمد بن خلفان المحرمي",
+    "أيمن بن أحمد بن موسى جزيه البلوشي",
+    "ابراهيم بن يعقوب بن ابراهيم الكاسبي",
+    "الجلندى بن خالد بن سيف العمري",
+    "الخليل بن ابراهيم بن سعيد الدغيشي",
+    "المهنا بن سيف بن سالم سيف الفوري",
+    "اليزن بن محمد بن عبدالله السلطي",
+    "اليمان بن أحمد بن حبيب خلفان الفوري",
+    "تركي بن علي بن السبع المقبالي",
+    "تيمور بن احمد بن سالم محمد الحسنى",
+    "حسين بن محمد بن أحمد بشير العجمي",
+    "حمد بن محمود بن خلفان سويد الهنائي",
+    "حمزة بن هاشم بن خميس العمري",
+    "ريان بن محفوظ بن عبدالله الرحبي",
+    "سيف بن سـالم بن سيف سالم الوهيبي",
+    "صهيب بن ناجى بن ثانى سعيد الرجيبى",
+    "طارق بن عادل بن سالم محمد السالمي",
+    "عبدالحميد بن زهير بن عبدالحميد محفوظ البلوشى",
+    "عبدالملك بن محمد بن سالم الشملي",
+    "عز بن محمد بن حمد سبيل البلوشي",
+    "عصام بن ناصر بن عبدالله العامري",
+    "عمار بن سعيد بن حميد اليحيائي",
+    "عمار بن ياسر بن ناصر حمود اليحيائي",
+    "عمر بن أحمد بن علي ناصر اليوسفي",
+    "مؤنس بن محمد بن خميس العمري",
+    "مبارك بن جميل بن مبارك البلوشي",
+    "مجد بن خليفه بن حسن سعود الهنائي",
+    "محمد آمين",
+    "مد فهيم خان",
+    "ناصر بن سعيد بن حمد سعيد المحرمي",
+    "نواف بن نايف بن علي الزدجالي",
+    "هلال بن تركي بن هلال حمد اليوسفي",
+    "يحيى بن جابر بن حمود حمد العامري"
+  ],
+  "الثامن / 5": [
+    "إبراهيم بن خليل بن ابراهيم الريامي",
+    "أحمد بن خليفه بن علي سيف الكلباني",
+    "أحمد سمير اسماعيل محمد سرور",
+    "أحمد بن منتصر بن عبدالله اليوسفي",
+    "آدم بن خليل بن راشد سعيد الجابري",
+    "أيوب بن داود بن سالم سيف الفوري",
+    "ابالفزل بوشاسب",
+    "احمد بن سعيد بن احمد فتح المسكرى",
+    "ادم محمد احمد محمد احمد عبدالله",
+    "الفضل بن سالم بن محمد راشد الهاشمي",
+    "المعتز بن شريف بن محمد سلطان العامري",
+    "بسام بن حسنى بن مبارك الصمصامى",
+    "سعود بن محمد بن سعود الرحبي",
+    "سعيد بن هاشل بن سعيد هاشل الرجيبي",
+    "سلطان بن أيوب بن سلطان الوردي",
+    "شهاب بن أحمد بن سليمان الحديدي",
+    "شهيب بن حارث بن صالح اليحمدي",
+    "صهيب بن زايد بن خليفه الخروصي",
+    "عبد الرؤوف جلال",
+    "عبدالرحمن بن سالم بن مرهون الحارثي",
+    "عبدالرحمن بن عبدالوهاب بن مراد عبدالرحمن الزدجالي",
+    "عبدالرحمن بن فارس بن محمد الدرعي",
+    "علي بن حسين بن علي راشد الحديدي",
+    "عمر بن احمد بن سالم فاضل الفورى",
+    "عمر وائل السيد عبدالعاطى حمزه",
+    "فراس بن سالم بن سعيد حمد الحسني",
+    "مؤيد بن جاسم بن عيسى البلوشي",
+    "ماجد بن عبدالله بن سعيد الشهومي",
+    "مالك صبرى على صبرى",
+    "محمد بن بدر بن سالم راشد الحارثي",
+    "محمد رامي عبدالله عبدالعزيز نصير",
+    "محمد بن سالم بن محمد سالم البادي",
+    "مروان بن يونس بن مسلم اليحيائي",
+    "مشعل بن نواز بن محمدعمر نظرمحمد",
+    "وجيد بن يحيى بن خلفان سعيد الحديدي",
+    "يوسف مصطفى علي حسن"
+  ],
+  "التاسع / 1": [
+    "أدم بن يحيى بن سويد محمد الوهيبي",
+    "إلياس بن سعيد بن علي محمد الوهيبي",
+    "أنس بن عمار بن عبدالعزيز البلوشي",
+    "الحارث بن قيصر بن هلال الحسيني",
+    "الخليل بن أحمد بن خلفان الحديدي",
+    "المهلب بن بدر بن خلفان الحديدي",
+    "الياس بن هلال بن جمعه سيف اليوسفي",
+    "بدر بن محمد بن علي محمد السليمي",
+    "تركي بن أحمد بن كلمور محمد البلوشي",
+    "حسام بن نبيل بن مرهون ناليوسفي",
+    "حمد بن قيس بن هلال حمد اليوسفي",
+    "رائد بن خالد بن خميس ناصر الفوري",
+    "ساجد بن سليمان بن محمد الفوري",
+    "سعيد بن أمان الله بن سياد البلوشي",
+    "سليمان بن مهند بن سعود حمد الحسني",
+    "شهاب بن نادر بن حمود سعيد اليحيائي",
+    "طالب بن غالب بن طالب فريش الحبسي",
+    "عاكف محمد أعظم البلوشي",
+    "عبدالرحمن بن عيسي بن محمد الحديدي",
+    "عبدالله بن نجيب بن محمدرفيق شرف الدين",
+    "فراس بن محمد بن سالم الحديدي",
+    "مؤيد بن خميس بن خلف راشد الريامي",
+    "ماجد بن سمير بن صالح عنبر السعدي",
+    "مجد بن عامر بن سالم سليـّم الطالعي",
+    "محمد بن حمد بن حموده حمد المنجي",
+    "محمد بن خلفان بن سلام العامري",
+    "محمد بن داود بن سليمان الحسني",
+    "محمد بن سامي بن خميس العامري",
+    "محمد بن فريد بن نورمحمد خدابخش البلوشي",
+    "محمد بن يوسف بن عبدالله السناني",
+    "مهنا بن سعيد بن محمد سالم الحارثي",
+    "موسى بن عبدالله بن محمد",
+    "هيثم بن مسلم بن سليمان الرمضاني",
+    "يوسف بن غانم بن سالم محمد السالمي",
+    "يوسف بن فهد بن سعيد السنيدي",
+    "يوسف بن يعقوب بن يوسف البلوشي"
+  ],
+  "التاسع / 2": [
+    "إبراهيم بن حافظ بن حمد الحسني",
+    "أحمد بن سليمان بن خميس الحديدي",
+    "أحمد بن ياسر بن سالم الجابري",
+    "أسامه بن سليمان بن سالم الحارثي",
+    "أمجد بن عزيز بن علي الأخزمي",
+    "أيوب بن سليمان بن خميس ولد حسن",
+    "ابراهيم بن رشيد بن عبدالله الجابري",
+    "احمد عبدالعزيز عبدالماجد محمد",
+    "الأزهر بن زكي بن سيف القيضي",
+    "الوليد بن خالد بن سالمين الفوري",
+    "الوليد بن خالد بن عبدالله العامري",
+    "اياد بن ابراهيم بن عبدالله الجابري",
+    "اياد شريف محمود محمد عبد العال",
+    "تميم بن جمال بن حمد سالم الحسني",
+    "جبر بن بدر بن سعيد سالم العامري",
+    "رضا بن يوسف بن جمعه الحديدي",
+    "ريدان غيلان غمضان الكهالي",
+    "سليمان بن خليل بن ابراهيم العمري",
+    "شهاب بن أحمد بن منصور السريري",
+    "شهاب بن هيثم بن أحمد النظيري",
+    "طارق بن عادل بن عبدالله الرئيسي",
+    "عاد بن مسافر بن خليل السناني",
+    "عامر بن سالم بن حمدان الجديدي",
+    "عبدالكه براتوف",
+    "عبداللطيف بن سيف بن سليمان المعولي",
+    "عبدالله محسن عوض الحضرمي",
+    "عمر بن ناصر بن داود البلوشي",
+    "قابوس بن نبيل بن خلفان البوسعيدي",
+    "محمد احمد قاسم",
+    "محمد بن احمد بن محمد المحرمي",
+    "محمد بن حمود بن حمد مسعود العلياني",
+    "محمد بن خلفان بن طالب المحرمي",
+    "محمد بن خليفه بن زايد محمد الهنائي",
+    "محمد بن محسن بن خالد الجابري",
+    "محمد بن محمود بن محمد الكاسبي",
+    "وسام بن اسماعيل بن سعيد اليوسفي",
+    "يامن بن محمود بن محفوظ الخربوشي",
+    "يوسف بن عبدالله بن سعيد المحرمي"
+  ],
+  "التاسع / 3": [
+    "أحمد بن سعيد بن عبدالله المحرمي",
+    "أحمد بن ناصر بن عبدالرحيم االبلوشي",
+    "الأيهم بن عادل بن علي الحارثي",
+    "الخطاب بن ابراهيم بن ناصر الظامري",
+    "الملهم بن احمد بن علي الحضرمي",
+    "الوليد بن يوسف بن حمد الهنائي",
+    "اليسع بن سعيد بن راشد المهيري",
+    "اياد بن محمود بن محمد المعشري",
+    "اياس بن صقر بن علي الصقري",
+    "بدر بن حمد بن سيف البوسعيدي",
+    "حفص محمد حسن محمد احمد",
+    "حمود بن حمد بن حمود الزدجالي",
+    "سالم بن سامي بن خلفان المحرمي",
+    "سلطان بن سيف بن هلال السليمي",
+    "طارق بن هيثم بن ابراهيم الزدجالي",
+    "طه بن محمد بن عبدالله العجمي",
+    "عبدالله بن عمر بن محمد المعمري",
+    "عبدالملك بن يوسف بن السيابي",
+    "عدنان بن هلال بن ثاني الفوري",
+    "عدي بن عادل بن حمود الهنائي",
+    "عمار بن علي بن خلفان اليحيائي",
+    "غيث محمد قارصلي",
+    "فارس محمود مصطفى عامر",
+    "قصي داود حاج",
+    "كمال بن يوسف بن ناصر المشرفي",
+    "محمد جلال محمد صالح",
+    "محمد بن خلفان بن سالم اليحيائي",
+    "محمد بن سالم بن محمد الفليتي",
+    "محمد بن سليمان بن خلفان اليحيائي",
+    "محمد بن عبدالله بن يوسف الراشدي",
+    "محمد علي الطاهر علي",
+    "مناف بن عبدالله بن يعقوب الزدجالي",
+    "منصور بن زكي بن حمد الحبسي",
+    "ناصر بن بدر بن ناصر سيف اليعربي",
+    "نايف محمد عبدالملك قاسم علي",
+    "وقاص بن وليد بن سليمان العمري",
+    "يعقوب بن أحمد بن عبدالله الحديدي",
+    "يعقوب بن يوسف بن سعيد العويسي",
+    "يوسف بن أيمن بن يوسف الميمني"
+  ],
+  "التاسع / 4": [
+    "آدهم رمضان جوده السنطاوي",
+    "اسماعيل بن حافظ بن هديب البطاشي",
+    "القاسم بن ادريس بن خلفان الحديدي",
+    "تركي بن عادل بن علي صالح البلوشي",
+    "تركي بن فيصل بن علي عبيد الحديدي",
+    "حمود بن طلال بن حمود العويسي",
+    "خلفان بن يونس بن خلفان المحرمي",
+    "رياض بن مراد بن خميس البلوشي",
+    "زكريا بن مرهون بن سالم اليحيائي",
+    "زين الدين عدنان الحنيني",
+    "سليمان بن داود بن سليمان المحرمي",
+    "عبد الرحمن طارق محمد ابوالعلا",
+    "عبدالرحمن بن محمود بن يارمحمد البلوشي",
+    "عبدالعزيز بن أحمد بن سالم الغزالي",
+    "عبدالله بن حمد بن حموده حمد المنجي",
+    "عبدالله بن سعيد بن عبدالله الوهيبي",
+    "عبدالملك بن محمد بن سعيد اليوسفي",
+    "عفان بن يوسف بن جمعه الفوري",
+    "فارس احمد حماده",
+    "فهر بن شهاب بن أحمد الخربوشي",
+    "مؤيد بن محمود بن خلفان الحديدي",
+    "محمد سليمان عبدالله الدومه",
+    "محمد بن ابراهيم بن مرهون العامري",
+    "محمد بن زكريا بن محمد الدغيشي",
+    "محمد بن عادل بن محمد سعيد اليحيائي",
+    "محمد بن ناصر بن حمد سعيد الحديدي",
+    "محمد بن هيثم بن محمد مبارك المنذري",
+    "معاذ بن رشيد بن محمد رمضان الهادي",
+    "منتظر بن أحمد بن محمد الحديدي",
+    "مهند بن سمير بن جمعه خميس الهدابي",
+    "مهند بن محمد بن سالم ناصر الشكيلي",
+    "ناصر بن حمود بن محمد الحضرمي",
+    "ناصر بن منصور بن ناصر الرحبي",
+    "نايف بن طلال بن عبدالرحمن الزدجالي",
+    "نصر بن صالح بن علي سالم المعني",
+    "وائل بن عيسى بن جمعه الحديدي",
+    "يحيى بن خالد بن يحيى أحمد الفوري",
+    "يوسف بن بدر بن محمد الحضرمي",
+    "يوسف بن موسى بن يحيى الاسماعيلي"
+  ]
+};
+const BANK=[
+ {q:"ما وحدة قياس سرعة المعالج؟",options:["الهرتز","البايت","الواط","البكسل"],answer:0},
+ {q:"أي مما يلي يُعد من أجهزة الإدخال؟",options:["الطابعة","الشاشة","لوحة المفاتيح","السماعة"],answer:2},
+ {q:"كم بت في البايت الواحد؟",options:["4","8","16","32"],answer:1},
+ {q:"ما اختصار وحدة المعالجة المركزية؟",options:["RAM","CPU","USB","ROM"],answer:1},
+ {q:"أي ذاكرة تفقد محتواها عند إطفاء الجهاز؟",options:["القرص الصلب","ذاكرة الفلاش","ذاكرة الوصول العشوائي RAM","القرص المدمج"],answer:2},
+ {q:"ما وظيفة نظام التشغيل؟",options:["تصفح الإنترنت فقط","إدارة موارد الحاسوب وتشغيل البرامج","طباعة المستندات","حفظ الصور فقط"],answer:1},
+ {q:"أي امتداد يدل على ملف صورة؟",options:[".mp3",".docx",".jpg",".exe"],answer:2},
+ {q:"ما الشبكة التي تربط أجهزة في مبنى واحد؟",options:["WAN","LAN","MAN","الإنترنت"],answer:1},
+ {q:"كم يساوي 2 أس 5؟",options:["10","16","32","64"],answer:2},
+ {q:"في النظام الثنائي، ما قيمة العدد 1010؟",options:["8","10","12","20"],answer:1},
+ {q:"أي لغة تُستخدم لبناء صفحات الويب؟",options:["HTML","SQL","Excel","Photoshop"],answer:0},
+ {q:"ما معنى كلمة Algorithm؟",options:["فيروس","خوارزمية: خطوات مرتبة لحل مشكلة","قاعدة بيانات","متصفح"],answer:1},
+ {q:"أي مما يلي كلمة مرور قوية؟",options:["123456","اسمك وتاريخ ميلادك","Ahmed#2026!x","password"],answer:2},
+ {q:"ما وظيفة الجدار الناري؟",options:["تسريع الشاشة","حماية الشبكة من الوصول غير المصرح","زيادة الذاكرة","تشغيل الألعاب"],answer:1},
+ {q:"أي جهاز يربط الشبكة المحلية بالإنترنت؟",options:["الماسح الضوئي","الموجه Router","لوحة اللمس","الميكروفون"],answer:1},
+ {q:"ما أكبر وحدة تخزين مما يلي؟",options:["كيلوبايت","ميغابايت","غيغابايت","تيرابايت"],answer:3},
+ {q:"في البرمجة، ما الحلقة التكرارية؟",options:["تكرار تنفيذ أوامر","حذف البرنامج","إغلاق الحاسوب","نسخ ملف"],answer:0},
+ {q:"أي رمز يُستخدم للتعليق في بايثون؟",options:["//","#","/*","--"],answer:1},
+ {q:"ما ناتج 7 % 3 في البرمجة؟",options:["2","1","3","0"],answer:1},
+ {q:"ما وظيفة المتصفح؟",options:["تحرير الصور","عرض صفحات الويب","إنشاء الجداول","تشغيل الطابعة"],answer:1},
+ {q:"أي مما يلي من وسائل التخزين السحابي؟",options:["Google Drive","القرص المرن","الشريط المغناطيسي","الذاكرة المؤقتة"],answer:0},
+ {q:"ما عاصمة سلطنة عُمان؟",options:["صلالة","نزوى","مسقط","صحار"],answer:2},
+ {q:"كم عدد ألوان قوس قزح؟",options:["5","6","7","8"],answer:2},
+ {q:"ما أكبر كوكب في المجموعة الشمسية؟",options:["زحل","المشتري","الأرض","المريخ"],answer:1},
+ {q:"ما الرمز الكيميائي للماء؟",options:["CO2","O2","H2O","NaCl"],answer:2},
+ {q:"كم ضلعًا للمثلث؟",options:["3","4","5","6"],answer:0},
+ {q:"ما ناتج 15 × 4؟",options:["45","50","60","75"],answer:2},
+ {q:"أي عضو يضخ الدم في الجسم؟",options:["الكبد","القلب","الرئة","المعدة"],answer:1},
+ {q:"ما أسرع حيوان بري؟",options:["الأسد","الحصان","الفهد","الغزال"],answer:2},
+ {q:"في أي قارة تقع سلطنة عُمان؟",options:["أفريقيا","آسيا","أوروبا","أستراليا"],answer:1},
+ {q:"ما جمع كلمة «كتاب»؟",options:["كتابات","كتب","كاتبون","مكتبات"],answer:1},
+ {q:"أي كلمة فعل مضارع؟",options:["كتبَ","يكتبُ","كاتب","مكتوب"],answer:1},
+ {q:"كم دقيقة في ساعتين ونصف؟",options:["120","140","150","180"],answer:2},
+ {q:"ما درجة غليان الماء عند مستوى البحر؟",options:["90°","100°","80°","120°"],answer:1},
+ {q:"أي مما يلي مصدر طاقة متجدد؟",options:["الفحم","النفط","الطاقة الشمسية","الغاز"],answer:2},
+ {q:"ما اسم أطول نهر في العالم؟",options:["الأمازون","النيل","الفرات","الدانوب"],answer:1}
+];
+const SHAPES=["▲","◆","●","■"];
+const TEAM_COLORS=["#e21b3c","#1368ce","#d89e00","#26890c","#7c3aed","#0891b2","#db2777","#ea580c"];
+const TEAM_NAMES=["الفريق الأحمر","الفريق الأزرق","الفريق الذهبي","الفريق الأخضر","الفريق البنفسجي","الفريق السماوي","الفريق الوردي","الفريق البرتقالي"];
 const $=id=>document.getElementById(id);
-let soundOn=localStorage.getItem("classact_sound")!=="off";
-function tone(f,d=0.14,type="sine",g=0.16){if(!soundOn)return;try{const C=tone.c||(tone.c=new(window.AudioContext||window.webkitAudioContext)());const o=C.createOscillator(),v=C.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,C.currentTime);v.gain.exponentialRampToValueAtTime(.001,C.currentTime+d);o.connect(v).connect(C.destination);o.start();o.stop(C.currentTime+d)}catch(e){}}
-function chime(ok=true){ok?(tone(660),setTimeout(()=>tone(880),110),setTimeout(()=>tone(1175),220)):tone(220,.25,"square",.08)}
-$("soundBtn").textContent=soundOn?"🔊":"🔇";
-$("soundBtn").onclick=()=>{soundOn=!soundOn;localStorage.setItem("classact_sound",soundOn?"on":"off");$("soundBtn").textContent=soundOn?"🔊":"🔇";chime()};
-document.addEventListener("click",e=>{if(e.target.closest("a,button,.act"))tone(520,.07,"triangle",.07)});
-
-/* خلفية نجوم/جسيمات بمحرك Blood */
-(function(){const c=$("stars"),x=c.getContext("2d");let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
-const B=window.BloodEngine;let t=0;(function draw(){t+=0.012;x.clearRect(0,0,W,H);
-for(let i=0;i<110;i++){const h=B?B.engine.ca_hash(i*7919+13):i*2654435761%4294967296;
-const px=(h%1000)/1000*W, py=((h>>10)%1000)/1000*H + (B?B.engine.ca_wave(i,t)*14:Math.sin(i+t)*14);
-const r=1+((h>>20)%3);x.beginPath();x.arc(px,(py+H)%H,r,0,7);
-x.fillStyle=i%5?"rgba(255,255,255,.75)":"rgba(245,196,81,.9)";x.fill()}
-requestAnimationFrame(draw)})()})();
-
-/* الشعب والأسماء الجاهزة */
-let rosters={};
-fetch("data/studentData.json").then(r=>r.json()).then(d=>{rosters=d;const sel=$("classSel");sel.innerHTML='<option value="">— اختر شعبتك —</option>';
-Object.keys(d).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k+" ("+d[k].length+" طالبًا)";sel.append(o)});
-const saved=localStorage.getItem("classact_selected_class");if(saved&&d[saved]){sel.value=saved;showClass(saved)}
-}).catch(()=>{$("classInfo").textContent="تعذر تحميل قائمة الشعب، لكنها موجودة داخل كل نشاط."});
-function showClass(k){const names=rosters[k]||[];localStorage.setItem("classact_selected_class",k);
-$("classInfo").textContent="✅ "+k+": "+names.length+" طالبًا جاهزون داخل الأنشطة، دون إدخال أي اسم.";
-$("namePreview").innerHTML=names.slice(0,8).map(n=>"<span>"+n.split(" ").slice(0,3).join(" ")+"</span>").join("")+(names.length>8?"<span>… و"+(names.length-8)+" آخرون</span>":"");chime()}
-$("classSel").onchange=e=>{if(e.target.value)showClass(e.target.value)};
-
-/* وصول سريع */
-const acts=[
-["🎟️","قرعة الأسماء","اختيار عادل دون تكرار","activities/quraa.html"],
-["🎯","قرعة التحدي","طالب + سؤال + نقاط","activities/quraa-challenge.html"],
-["🎴","بطاقات الأسماء","بطاقة تنقلب لكل طالب","activities/names-wheel.html"],
-["🧩","مسابقة الحروف","لوحة حروف لفريقين","activities/Blockbusters.html"],
-["💣","القنبلة المؤقتة","أسئلة سريعة قبل الانفجار","activities/bomb-timer.html"],
-["⏱️","المؤقت التفاعلي","سؤال وزمن وإعادة للأخطاء","activities/timer.html"],
-["🏆","مملكة التحديات","خمس مراحل حتى التاج","activities/kingdoms-center.html"],
-["🥇","تحدي الفرق","منافسة جماعية بالنقاط","activities/challenges.html"],
-["🧠","تحدي المحاور","محاور × مستويات نقاط","activities/axis-challenge.html"],
-["🔗","سلاسل المعرفة","ابنِ سلسلة إجابات صحيحة","activities/knowledge-chains.html"],
-["🏁","سباق المعرفة","فرق تتسابق بالأسئلة","activities/knowledge-race.html"],
-["🔺","هرم المعرفة","مستويات بلوم الستة","activities/pyramid-knowledge.html"],
-["🏘️","مونوبولي عُمان","نرد ومدن وأسئلة الدرس","activities/monopoly-oman.html"],
-["🕵️","من هو؟","أدلة متدرجة حتى الهوية","activities/whois.html"],
-["🗳️","صوّت وقرّر","قضايا نقاش وتصويت","activities/vote.html"],
-["✍️","كوّن قصة","بطاقات تحدٍّ قصصي","activities/create-story.html"],
-["📸","البطاقات الذكية","تقويم جماعي بالكاميرا","smart-cards/index.html"],
-["🧠✨","أنشطة مبتكرة","بطاقة خروج وفكّر-زاوج-شارك","activities/innovative.html"]];
-$("quick").innerHTML=acts.map(a=>'<a class="act" href="'+a[3]+'"><span class="i">'+a[0]+'</span><b>'+a[1]+'</b><small>'+a[2]+'</small></a>').join("");
-
-/* فحص ملف .classact وتوجيهه لنشاطه */
-const routes={"smart-cards":"smart-cards/index.html","random":"activities/random.html","knowledge-chains":"activities/knowledge-chains.html","knowledge-race":"activities/knowledge-race.html","blockbusters":"activities/Blockbusters.html","bomb-timer":"activities/bomb-timer.html","kingdoms":"activities/kingdoms-center.html","team-challenge":"activities/challenges.html","create-story":"activities/create-story.html","vote":"activities/vote.html","whois":"activities/whois.html","monopoly-oman":"activities/monopoly-oman.html","tower-game":"activities/tower-game.html","pyramid-knowledge":"activities/pyramid-knowledge.html","names-wheel":"activities/names-wheel.html","axis-challenge":"activities/axis-challenge.html","quraa-challenge":"activities/quraa-challenge.html","timer":"activities/timer.html"};
-$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
-try{const pack=JSON.parse(await f.text());
-if(!["classact","classact-axis"].includes(pack.format)||!Array.isArray(pack.questions)||!pack.questions.length)throw new Error("bad");
-const url=routes[pack.activityType];if(!url)throw new Error("type");
-try{localStorage.setItem("classact_pending_pack",JSON.stringify(pack))}catch(_){}
-$("importInfo").innerHTML="✅ ملف صالح: «"+(pack.metadata?.title||"نشاط")+"» — "+pack.questions.length+" سؤالًا لنشاط "+pack.activityType+
-'<br><a class="btn gold" href="'+url+'">▶ افتح النشاط واستورد الملف فيه</a>';chime();
-}catch(err){$("importInfo").textContent="❌ هذا الملف ليس .classact صالحًا. افحصه في مركز إعداد الأنشطة (قسم فحص قالب جاهز).";chime(false)}};
-</script></body></html>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let G=null;
+</script>
+<script>
+function setupScreen(){
+ Sound.stopMusic();
+ const sections=Object.keys(STUDENTS);
+ $("app").innerHTML=`
+ <div class="card"><h2>🎮 أنشئ لعبتك في ثوانٍ</h2>
+  <div class="modes" id="modes">
+   <div class="mode sel" data-mode="teams"><div class="ic">👥</div><b>فرق الصف</b><p>تقسيم الشعبة فرقًا متوازنة تلقائيًا، كل فريق يجيب من شاشة المعلم دون أجهزة طلاب.</p></div>
+   <div class="mode" data-mode="solo"><div class="ic">🎯</div><b>تحدي الطالب</b><p>طالب حاضر يُختار بعدالة دون تكرار في كل سؤال، والنقاط والترتيب بأسماء الطلاب.</p></div>
+   <div class="mode" data-mode="vote"><div class="ic">🙋</div><b>تصويت الصف كاملًا</b><p>الصف يرفع يده لكل شكل، والمعلم يسجل الأصوات وتظهر النسب مثل كاهوت.</p></div>
+  </div>
+  <div class="grid">
+   <div><label>الشعبة (الأسماء جاهزة)</label><select id="section">${sections.map(s=>`<option value="${esc(s)}">${esc(s)} — ${STUDENTS[s].length} طالبًا</option>`).join("")}</select></div>
+   <div><label>عدد الفرق (وضع الفرق)</label><select id="teamCount"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></div>
+   <div><label>مصدر الأسئلة</label><select id="qSource"><option value="bank">بنك الأسئلة الجاهز (${BANK.length} سؤالًا)</option><option value="imported" id="impOpt" disabled>أسئلة مستوردة</option></select></div>
+   <div><label>عدد الأسئلة</label><select id="qCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option value="999">كل الأسئلة</option></select></div>
+   <div><label>وقت كل سؤال</label><select id="qTime"><option value="10">10 ثوانٍ</option><option value="20" selected>20 ثانية</option><option value="30">30 ثانية</option><option value="60">60 ثانية</option></select></div>
+   <div><label>عنوان المسابقة</label><input type="text" id="gameTitle" value="مسابقة اليوم"></div>
+  </div>
+  <div class="rowbtns">
+   <button class="btn light" id="absentBtn">✅ الحضور والغياب</button>
+   <button class="btn blue" id="factoryBtn">🤖 أسئلة من درسي بالذكاء</button>
+  </div>
+  <div id="absentBox" class="hidden"><div class="note">اضغط اسم الغائب لاستبعاده من اللعبة كلها. الغائبون: <b id="absentCount">0</b></div><div class="names" id="namesBox"></div></div>
+  <div class="center" style="margin-top:18px"><button class="btn green big" id="createBtn">▶ إنشاء اللعبة ورمز PIN</button></div>
+ </div>
+ <div class="card"><h2>⭐ لماذا أحسن من كاهوت لصفك؟</h2>
+ <p style="line-height:2;font-size:18px">أسماء الشعب الـ22 جاهزة (842 طالبًا) فلا إدخال ولا أجهزة طلاب ولا إنترنت للطلاب، حضور وغياب يستبعد الغائب تلقائيًا، فرق متوازنة بضغطة، أسئلة درسك من الكتاب بالذكاء، نقاط سرعة وسلسلة 🔥، ترتيب حي، منصة تتويج، وتقرير نتائج للطباعة وCSV.</p></div>`;
+ let mode="teams",absent=new Set();
+ document.querySelectorAll(".mode").forEach(m=>m.onclick=()=>{SFX.select();
+  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("sel"));m.classList.add("sel");mode=m.dataset.mode});
+ function renderNames(){const sec=$("section").value;
+  $("namesBox").innerHTML=STUDENTS[sec].map(n=>`<div class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${esc(n)}</div>`).join("");
+  $("absentCount").textContent=absent.size;
+  document.querySelectorAll(".name").forEach(el=>el.onclick=()=>{SFX.click();
+   absent.has(el.dataset.n)?absent.delete(el.dataset.n):absent.add(el.dataset.n);renderNames()});}
+ $("section").onchange=()=>{absent=new Set();renderNames()};
+ $("absentBtn").onclick=()=>{SFX.click();$("absentBox").classList.toggle("hidden");renderNames()};
+ $("factoryBtn").onclick=()=>{SFX.click();openFactory()};
+ if(window.__imported){$("impOpt").disabled=false;$("impOpt").textContent="أسئلة مستوردة: "+window.__imported.title+" ("+window.__imported.questions.length+")";$("qSource").value="imported"}
+ $("createBtn").onclick=()=>{
+  const sec=$("section").value;
+  const present=STUDENTS[sec].filter(n=>!absent.has(n));
+  if(present.length<2){alert("يلزم طالبان حاضران على الأقل");return}
+  let qs=($("qSource").value==="imported"&&window.__imported)?window.__imported.questions.slice():BANK.slice();
+  qs=shuffle(qs).slice(0,Math.min(Number($("qCount").value),qs.length));
+  qs=qs.map(q=>{const opts=q.options.map((t,i)=>({t,right:i===q.answer}));const sh=shuffle(opts);
+    return {q:q.q,options:sh.map(o=>o.t),answer:sh.findIndex(o=>o.right)}});
+  let players=[];
+  if(mode==="teams"){const tc=Math.min(Number($("teamCount").value),present.length);
+    const teams=Core.makeTeams(present,tc,nextSeed(),ENG);
+    players=teams.map((members,i)=>({name:TEAM_NAMES[i],color:TEAM_COLORS[i],members,score:0,correct:0,answered:0,streak:0,gain:0}));}
+  else if(mode==="solo"){players=present.map(n=>({name:n,score:0,correct:0,answered:0,streak:0,gain:0}));}
+  else{players=[{name:"الصف كاملًا",score:0,correct:0,answered:0,streak:0,gain:0}];}
+  G={mode,section:sec,present,absent:[...absent],players,questions:qs,qi:-1,
+     timePerQ:Number($("qTime").value),title:$("gameTitle").value||"مسابقة اليوم",
+     pin:Core.pin(nextSeed()),history:[],usedSolo:[],votes:[0,0,0,0],answers:{},selTeam:null,currentStudent:null};
+  SFX.horn();lobbyScreen();};
+}
+function lobbyScreen(){
+ Sound.startMusic();
+ const joiners=G.mode==="teams"?G.players.map(p=>p.name+" ("+p.members.length+")"):G.present;
+ $("app").innerHTML=`
+ <div class="bigmsg">📱 رمز الانضمام PIN</div>
+ <div class="pin"><small>${esc(G.title)} • ${esc(G.section)}</small>${G.pin}</div>
+ <div class="qmeta">${G.mode==="teams"?"الفرق جاهزة بأسماء الشعبة — لا حاجة لأجهزة الطلاب":"الطلاب الحاضرون جاهزون — لا حاجة لأجهزة الطلاب"} • ${G.present.length} حاضرًا${G.absent.length?" • "+G.absent.length+" غائب مستبعد":""}</div>
+ <div class="lobby" id="lobby"></div>
+ <div class="center"><button class="btn green big" id="startBtn">🚀 ابدأ المسابقة</button>
+ <button class="btn light" id="backBtn">رجوع</button></div>`;
+ const box=$("lobby");let i=0;
+ const iv=setInterval(()=>{if(i>=joiners.length){clearInterval(iv);return}
+   const c=document.createElement("div");c.className="chip";c.textContent="🎓 "+joiners[i++];box.appendChild(c);
+   if(i%6===0)SFX.select();},G.mode==="teams"?450:90);
+ $("startBtn").onclick=()=>{clearInterval(iv);countdownScreen()};
+ $("backBtn").onclick=()=>{clearInterval(iv);setupScreen()};
+}
+function countdownScreen(){
+ let n=3;Sound.stopMusic();
+ const draw=()=>{$("app").innerHTML=`<div class="bigmsg">استعدوا…</div><div class="count">${n>0?n:"انطلق! 🚀"}</div>`;SFX.beep()};
+ draw();const iv=setInterval(()=>{n--;if(n<0){clearInterval(iv);nextQuestion()}else draw()},850);
+}
+function nextQuestion(){
+ G.qi++;G.answers={};G.votes=[0,0,0,0];G.selTeam=null;
+ G.players.forEach(p=>p.gain=0);
+ if(G.qi>=G.questions.length){podiumScreen();return}
+ if(G.mode==="solo"){
+   const pool=G.present.filter(n=>!G.usedSolo.includes(n));
+   const from=pool.length?pool:G.present;if(!pool.length)G.usedSolo=[];
+   G.currentStudent=from[randPick(from.length)];G.usedSolo.push(G.currentStudent);
+ }
+ questionScreen();
+}
+function questionScreen(){
+ const q=G.questions[G.qi];const total=G.timePerQ*1000;const start=Date.now();let done=false;
+ Sound.startMusic();
+ const head=G.mode==="solo"?`🎯 دور الطالب: <b>${esc(G.currentStudent)}</b>`:
+   G.mode==="teams"?"👥 اضغط الفريق ثم إجابته — الأسرع يكسب أكثر":"🙋 ارفعوا أيديكم، والمعلم يسجل الأصوات بالضغط على الشكل";
+ $("app").innerHTML=`
+ <div class="qmeta">السؤال ${G.qi+1} من ${G.questions.length} • ${esc(G.title)}</div>
+ <div class="qhead"><div class="timer" id="timer">${G.timePerQ}</div><div class="qtext">${esc(q.q)}</div></div>
+ <div class="bar"><i id="tbar" style="width:100%"></i></div>
+ <div class="bigmsg" style="font-size:clamp(20px,4vw,30px)">${head}</div>
+ <div id="teamRow"></div>
+ <div class="answers">${q.options.map((o,i)=>`<button class="ans a${i}" data-i="${i}"><span class="shape">${SHAPES[i]}</span><span>${esc(o)}</span><span class="votes hidden" id="votes${i}">0</span></button>`).join("")}</div>
+ <div class="rowbtns"><button class="btn gold" id="revealBtn">👀 إظهار الإجابة الآن</button></div>`;
+ function renderTeams(){if(G.mode!=="teams")return;
+  $("teamRow").innerHTML=`<div class="teams">${G.players.map((p,i)=>`<button class="team ${G.selTeam===i?"sel":""} ${G.answers[i]!=null?"done":""}" data-t="${i}" style="background:${p.color}">${esc(p.name)}<small>${p.score} نقطة${G.answers[i]!=null?" • أجاب ✓":""}</small></button>`).join("")}</div>`;
+  document.querySelectorAll(".team").forEach(b=>b.onclick=()=>{SFX.select();G.selTeam=Number(b.dataset.t);renderTeams()});}
+ renderTeams();
+ const iv=setInterval(()=>{const left=total-(Date.now()-start);
+   const sec=Math.max(0,Math.ceil(left/1000));
+   const t=$("timer");if(t){t.textContent=sec;t.classList.toggle("danger",sec<=5)}
+   const bar=$("tbar");if(bar)bar.style.width=(ENG.ca_timer_permille(Math.max(0,left),total)/10)+"%";
+   if(sec<=5&&sec>0&&left%1000<120)SFX.beep();
+   if(left<=0)finish();},100);
+ function finish(){if(done)return;done=true;clearInterval(iv);Sound.stopMusic();revealScreen(start,total)}
+ $("revealBtn").onclick=finish;
+ document.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{
+   const i=Number(b.dataset.i);const elapsed=Date.now()-start;
+   if(G.mode==="teams"){
+     if(G.selTeam==null){alert("اختر الفريق أولًا ثم إجابته");return}
+     if(G.answers[G.selTeam]!=null)return;
+     G.answers[G.selTeam]={choice:i,elapsed};SFX.select();G.selTeam=null;renderTeams();
+     if(Object.keys(G.answers).length>=G.players.length)setTimeout(finish,500);
+   }else if(G.mode==="solo"){
+     if(G.answers.solo!=null)return;
+     G.answers.solo={choice:i,elapsed};SFX.select();setTimeout(finish,450);
+   }else{
+     G.votes[i]++;SFX.click();const v=$("votes"+i);v.classList.remove("hidden");v.textContent=G.votes[i];
+   }});
+}
+function revealScreen(start,total){
+ const q=G.questions[G.qi];let anyRight=false;
+ if(G.mode==="teams"){
+   G.players.forEach((p,i)=>{const a=G.answers[i];p.answered++;
+     if(a&&a.choice===q.answer){p.streak++;p.correct++;
+       p.gain=Core.kahootScore(true,a.elapsed,total)+Core.streakBonus(p.streak);anyRight=true}
+     else p.streak=0;p.score+=p.gain;});
+ }else if(G.mode==="solo"){
+   const p=G.players.find(x=>x.name===G.currentStudent);const a=G.answers.solo;
+   if(p){p.answered++;if(a&&a.choice===q.answer){p.streak++;p.correct++;
+     p.gain=Core.kahootScore(true,a.elapsed,total)+Core.streakBonus(p.streak);anyRight=true}
+     else p.streak=0;p.score+=p.gain;}
+ }else{
+   const p=G.players[0];const totalVotes=G.votes.reduce((a,b)=>a+b,0);
+   const rightVotes=G.votes[q.answer];p.answered++;
+   if(totalVotes&&rightVotes*2>=totalVotes){p.correct++;anyRight=true}
+   p.gain=totalVotes?Math.round(1000*rightVotes/totalVotes):0;p.score+=p.gain;
+ }
+ G.history.push({q:q.q,answer:q.options[q.answer],votes:G.votes.slice()});
+ anyRight?SFX.right():SFX.wrong();if(anyRight)confetti(90);
+ const dist=G.mode==="vote"?G.votes:q.options.map((_,i)=>Object.values(G.answers).filter(a=>a.choice===i).length);
+ $("app").innerHTML=`
+ <div class="qmeta">السؤال ${G.qi+1} من ${G.questions.length}</div>
+ <div class="qtext">${esc(q.q)}</div>
+ <div class="answers">${q.options.map((o,i)=>`<div class="ans a${i} ${i===q.answer?"right":"dim"}"><span class="shape">${SHAPES[i]}</span><span>${esc(o)} ${i===q.answer?"✅":""}</span><span class="votes">${dist[i]}</span></div>`).join("")}</div>
+ <div class="rowbtns"><button class="btn green big" id="nextBtn">${G.qi+1>=G.questions.length?"🏆 منصة التتويج":"📊 الترتيب الحي"}</button></div>`;
+ $("nextBtn").onclick=()=>{SFX.click();G.qi+1>=G.questions.length?podiumScreen():boardScreen()};
+}
+function boardScreen(){
+ const rows=Core.leaderboard(G.players).slice(0,8);
+ SFX.bonus();
+ $("app").innerHTML=`<div class="bigmsg">📊 الترتيب الحي</div>
+ <div class="board">${rows.map((p,i)=>`<div class="row" style="animation-delay:${i*0.12}s"><span class="rank">${i+1}</span><span>${esc(p.name)} ${p.streak>=2?"🔥×"+p.streak:""}</span>${p.gain?`<span class="gain">+${p.gain}</span>`:""}<span class="pts">${p.score}</span></div>`).join("")}</div>
+ <div class="center"><button class="btn green big" id="nextQ">السؤال التالي ▶</button></div>`;
+ $("nextQ").onclick=()=>{SFX.click();nextQuestion()};
+}
+function podiumScreen(){
+ Sound.stopMusic();SFX.fanfare();setTimeout(()=>SFX.crown(),700);confetti(260);
+ const top=Core.leaderboard(G.players);
+ const p1=top[0],p2=top[1],p3=top[2];
+ const pod=(p,cls,medal)=>p?`<div class="pod ${cls}"><div class="medal">${medal}</div><div class="name">${esc(p.name)}</div><div class="score">${p.score} نقطة</div></div>`:"";
+ $("app").innerHTML=`<div class="bigmsg">🏆 منصة التتويج 🏆</div>
+ <div class="podium">${pod(p2,"p2","🥈")}${pod(p1,"p1","🥇")}${pod(p3,"p3","🥉")}</div>
+ <div class="board">${top.slice(0,10).map((p,i)=>`<div class="row"><span class="rank">${i+1}</span><span>${esc(p.name)}</span><span class="gain">${p.correct}/${p.answered} صحيحة</span><span class="pts">${p.score}</span></div>`).join("")}</div>
+ <div class="rowbtns noprint">
+  <button class="btn blue" id="reportBtn">📋 تقرير النتائج</button>
+  <button class="btn green" id="againBtn">🔁 لعبة جديدة</button>
+ </div>`;
+ $("againBtn").onclick=()=>{SFX.click();setupScreen()};
+ $("reportBtn").onclick=()=>{SFX.click();reportScreen()};
+}
+function reportScreen(){
+ const rows=Core.reportRows(G.players);
+ $("app").innerHTML=`<div class="card"><h2>📋 تقرير نتائج: ${esc(G.title)} — ${esc(G.section)}</h2>
+ <p style="line-height:1.9">الحاضرون ${G.present.length} • الغائبون ${G.absent.length}${G.absent.length?" ("+G.absent.map(esc).join("، ")+")":""} • الأسئلة ${G.questions.length}</p>
+ <table><tr><th>الترتيب</th><th>الاسم</th><th>النقاط</th><th>إجابات صحيحة</th><th>الدقة</th></tr>
+ ${rows.map(r=>`<tr><td>${r.rank}</td><td>${esc(r.name)}</td><td>${r.score}</td><td>${r.correct}/${r.answered}</td><td>${r.accuracy}%</td></tr>`).join("")}</table>
+ <h2 style="margin-top:20px">الأسئلة والإجابات الصحيحة</h2>
+ <table><tr><th>#</th><th>السؤال</th><th>الإجابة الصحيحة</th></tr>
+ ${G.history.map((h,i)=>`<tr><td>${i+1}</td><td>${esc(h.q)}</td><td>${esc(h.answer)}</td></tr>`).join("")}</table>
+ <div class="rowbtns noprint">
+  <button class="btn green" id="csvBtn">⬇️ تنزيل CSV</button>
+  <button class="btn blue" id="printBtn">🖨️ طباعة / PDF</button>
+  <button class="btn gold" id="podBtn">🏆 عودة للتتويج</button>
+  <button class="btn light" id="newBtn">🔁 لعبة جديدة</button>
+ </div></div>`;
+ $("csvBtn").onclick=()=>{const csv="الترتيب,الاسم,النقاط,صحيحة,أجاب,الدقة%\n"+rows.map(r=>[r.rank,'"'+r.name.replace(/"/g,'""')+'"',r.score,r.correct,r.answered,r.accuracy].join(",")).join("\n");
+   download("نتائج-المسابقة.csv","\ufeff"+csv,"text/csv")};
+ $("printBtn").onclick=()=>window.print();
+ $("podBtn").onclick=podiumScreen;
+ $("newBtn").onclick=setupScreen;
+}
+function download(name,text,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function confetti(n){
+ const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const cols=["#e21b3c","#1368ce","#ffc700","#26890c","#7c3aed","#fff"];
+ const ps=Array.from({length:n},(_,i)=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,
+   w:7+Math.random()*8,h:10+Math.random()*12,vy:2.5+Math.random()*4,vx:-2+Math.random()*4,
+   a:ENG.ca_confetti_angle?ENG.ca_confetti_angle(nextSeed(),i):Math.random()*360,col:cols[i%cols.length]}));
+ let frames=0;(function tick(){x.clearRect(0,0,c.width,c.height);
+   ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin((frames+p.a)/18)*1.6;p.a+=6;
+     x.save();x.translate(p.x,p.y);x.rotate(p.a*Math.PI/180);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+   if(++frames<190)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();
+}
+const PROMPT=`أنت خبير تربوي. سأرفق صور صفحات من الكتاب المدرسي. أنشئ 15 سؤال اختيار من متعدد من الدرس المرفق فقط، بمستويات بلوم متنوعة، لكل سؤال 4 خيارات واحدة منها صحيحة، وخيارات خاطئة معقولة، ولغة عربية سليمة مناسبة للصف.
+أعد النتيجة JSON فقط دون أي شرح، بهذه الصيغة بالضبط:
+{"title":"عنوان الدرس","questions":[{"q":"نص السؤال؟","options":["خيار1","خيار2","خيار3","خيار4"],"answer":0}]}
+حيث answer رقم الخيار الصحيح بدءًا من صفر.`;
+const TEMPLATE=JSON.stringify({title:"عنوان الدرس",questions:[{q:"نص السؤال؟",options:["خيار1","خيار2","خيار3","خيار4"],answer:0}]},null,2);
+function openFactory(){$("promptText").value=PROMPT;$("factoryModal").classList.add("open")}
+function factoryMsg(t,ok){const m=$("factoryMsg");m.classList.remove("hidden");m.textContent=t;
+ m.style.background=ok?"#e7f8e7":"#ffe9ec";m.style.borderColor=ok?"#8ed48e":"#ffb3c0"}
+function doImport(text){try{const parsed=Core.parseQuestions(text);window.__imported=parsed;
+  factoryMsg("✅ تم استيراد "+parsed.questions.length+" سؤالًا: "+parsed.title+" — أغلق وابدأ اللعبة",true);SFX.right();
+  const opt=$("impOpt");if(opt){opt.disabled=false;opt.textContent="أسئلة مستوردة: "+parsed.title+" ("+parsed.questions.length+")";$("qSource").value="imported"}}
+ catch(e){factoryMsg("❌ "+e.message+" — بقيت الأسئلة السابقة كما هي",false);SFX.wrong()}}
+$("closeFactory").onclick=()=>$("factoryModal").classList.remove("open");
+$("copyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);factoryMsg("✅ نُسخ البرومبت، الصقه في الذكاء الاصطناعي وأرفق صفحات الكتاب",true)}
+ catch(e){$("promptText").select();document.execCommand("copy");factoryMsg("✅ نُسخ البرومبت",true)}SFX.select()};
+$("dlTemplate").onclick=()=>{download("قالب-الأسئلة.json",TEMPLATE,"application/json");SFX.click()};
+$("importPaste").onclick=()=>doImport($("pasteQuestions").value);
+$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(doImport).catch(()=>factoryMsg("❌ تعذر قراءة الملف",false))};
+setupScreen();
+</script>
+</body>
+</html>
