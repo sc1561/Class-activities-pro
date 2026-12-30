@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="theme-color" content="#46178f">
+<!-- مسابقاتي: تحسين احترافي شامل لكل الشاشات v2026-12-30 -->
 <title>مسابقاتي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -309,6 +313,76 @@ th{background:#f0e9ff;color:var(--purple)}
 .joined .chip{font-size:16px;padding:8px 14px}
 .joinlink{direction:ltr;background:#f0e9ff;border-radius:12px;padding:10px;font-weight:800;word-break:break-all;color:var(--purple)}
 .waitface{font-size:90px;animation:floaty 2.4s ease-in-out infinite;display:block}
+
+/* ===== طبقة التحسين الاحترافي الشامل لكل الشاشات ===== */
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif}
+.wrap{max-width:1100px}
+.card,.joinbox{border:1px solid rgba(255,255,255,.65);box-shadow:0 24px 55px rgba(15,2,50,.55),inset 0 1px 0 #fff;position:relative}
+.card::before,.joinbox::before{content:"";position:absolute;top:0;inset-inline:18px;height:5px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,#00c2ff,#ffc700,#ff5c8a,#7c3aed)}
+.card h2,.joinbox h2{line-height:1.5;overflow-wrap:anywhere}
+p{overflow-wrap:anywhere}
+.mode,.optcard,.how,.item,.mcard{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:100%}
+.mode p,.optcard small,.how,.item p{overflow-wrap:anywhere}
+.grid,.modes,.bigchoices,.howgrid,.shop,.matchgrid{align-items:stretch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.45;overflow-wrap:anywhere}
+.rowbtns .btn{flex:1 1 200px}
+.actionbar{display:flex;gap:10px}
+.actionbar .btn{flex:1 1 0;min-width:0}
+.qtext,.bigmsg,.explain,.note,.assistant{overflow-wrap:anywhere}
+.ans{overflow-wrap:anywhere;word-break:break-word}
+.ans>span:last-child{min-width:0}
+.row .who,.row b{min-width:0;overflow-wrap:anywhere}
+.chip,.team{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.pod .name{overflow-wrap:anywhere}
+.lane .who{overflow-wrap:anywhere;line-height:1.4}
+.pollbar .lab{overflow-wrap:anywhere;line-height:1.45}
+.cloud span{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.face{overflow-y:auto}
+.kpi{align-items:stretch}
+.kpi div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:104px;border:2px solid #e9e2ff}
+.kpi b{font-size:clamp(24px,5vw,34px);line-height:1.35;overflow-wrap:anywhere}
+.kpi .champion{grid-column:span 2;background:linear-gradient(160deg,#fff8db,#ffe9a8);border-color:var(--gold)}
+.kpi .champion b{font-size:clamp(22px,4.6vw,30px)}
+/* التقرير: بطاقات بدل جدول ينكسر */
+.reportrows{display:flex;flex-direction:column;gap:11px;margin:14px 0}
+.reportrow{background:#faf8ff;border:2px solid #e9e2ff;border-radius:19px;padding:14px 16px}
+.reportrow.first{background:linear-gradient(160deg,#fff8db,#fff3c4);border-color:var(--gold)}
+.reportrow .rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.reportrow .rank{width:46px;height:46px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:0 0 auto}
+.reportrow.first .rank{background:linear-gradient(160deg,#ffb300,#d89e00)}
+.reportrow .rteam{font-size:21px;font-weight:900;color:var(--purple);overflow-wrap:anywhere;min-width:0}
+.reportrow .rscore{margin-inline-start:auto;font-size:24px;font-weight:900;color:var(--ink);white-space:nowrap}
+.reportrow .rstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.reportrow .rstats span{background:#efe7ff;color:#3c2a63;border-radius:999px;padding:5px 14px;font-weight:900;font-size:15px}
+.reportrow .members{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.reportrow .members span{background:#fff;border:1.5px solid #e5e0ff;border-radius:999px;padding:4px 12px;font-size:14.5px;font-weight:700;color:#444;overflow-wrap:anywhere}
+.tablewrap table{min-width:0}
+th,td{overflow-wrap:anywhere;vertical-align:top}
+.modal .box{max-height:92dvh;overflow-y:auto}
+#factoryModal .rowbtns .btn{flex:1 1 180px}
+.pinin{width:100%}
+.joinlink{font-size:15px;line-height:1.7}
+.sumrow span,.sumrow b{overflow-wrap:anywhere}
+.name{overflow-wrap:anywhere}
+@media(max-width:640px){
+ header.top{padding-inline-end:52px}
+ .card,.joinbox{padding:17px 13px 15px}
+ .kpi div{min-height:88px;padding:12px 8px}
+ .kpi .champion{grid-column:span 2}
+ .reportrow{padding:12px 13px}
+ .reportrow .rteam{font-size:19px}
+ .reportrow .rscore{font-size:21px}
+ .rowbtns{gap:9px;margin:14px 0}
+ .rowbtns .btn{flex:1 1 140px;padding:13px 10px}
+ .modal .box{max-height:94dvh}
+ .lane .who{flex-basis:76px}
+ .pollbar .lab{flex-basis:84px}
+ .ans{min-height:88px}
+ .pod .name{font-size:15.5px}
+ .chip{font-size:14.5px}
+}
+@media print{.reportrow{break-inside:avoid;border-color:#bbb}.kpi .champion{background:#fff}}
 </style>
 </head>
 <body>
@@ -2370,14 +2444,14 @@ function reportScreen(){
    <div><b>${G.present.length}</b><span>حاضر</span></div>
    <div><b>${G.absentList.length}</b><span>غائب</span></div>
    <div><b>${totalQ}</b><span>سؤال</span></div>
-   <div><b>${rows.length?rows[0].name:"—"}</b><span>البطل</span></div>
+   <div class="champion"><b>🏆 ${rows.length?esc(rows[0].name):"—"}</b><span>البطل</span></div>
   </div>
-  <div class="tablewrap"><table><tr><th>الترتيب</th><th>الفريق</th><th>النقاط</th><th>صحيحة</th><th>الدقة</th><th>أعضاء الفريق</th></tr>
-  ${rows.map(r=>{const p=G.players.find(x=>x.name===r.name);return `<tr>
-   <td>${r.rank}</td><td><b>${esc(r.name)}</b></td><td>${r.score}</td>
-   <td>${r.correct}/${r.answered}</td><td>${r.accuracy}%</td>
-   <td style="font-size:14px;line-height:1.7">${p.members.map(esc).join("، ")}</td></tr>`}).join("")}
-  </table></div>
+  <div class="reportrows">
+  ${rows.map(r=>{const p=G.players.find(x=>x.name===r.name);const medal=r.rank===1?"🥇":r.rank===2?"🥈":r.rank===3?"🥉":r.rank;return `<div class="reportrow${r.rank===1?" first":""}">
+   <div class="rhead"><span class="rank">${medal}</span><span class="rteam">${esc(r.name)}</span><span class="rscore">${r.score} نقطة</span></div>
+   <div class="rstats"><span>✅ صحيحة ${r.correct}/${r.answered}</span><span>🎯 الدقة ${r.accuracy}%</span><span>👥 ${p.members.length} طالبًا</span></div>
+   <div class="members">${p.members.map(m=>`<span>${esc(m)}</span>`).join("")}</div></div>`}).join("")}
+  </div>
   ${G.absentList.length?`<div class="note">🚫 الغائبون: ${G.absentList.map(esc).join("، ")}</div>`:""}
   <div class="rowbtns noprint">
    <button class="btn blue" id="csvBtn">⬇️ تنزيل CSV</button>
