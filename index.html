@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قِمّة الزهراوي — مدرسة أبو القاسم الزهراوي</title>
+<title>مسابقاتي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--purple:#46178f;--gold:#ffc700;--ink:#221243}
@@ -155,6 +155,32 @@ th{background:#f0e9ff;color:var(--purple)}
 .kpi b{display:block;font-size:32px;color:var(--purple)}
 .kpi span{font-weight:800;color:#555}
 .explain{background:#eef6ff;border:2px solid #bcd8ff;border-radius:15px;padding:15px;line-height:1.85;color:#173a5e;margin:14px 0;font-size:18px}
+
+.flowbar{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0;font-weight:900}
+.flowbar .st{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 18px}
+.flowbar .st.on{background:var(--gold);color:#3a2a00;border-color:#fff;transform:scale(1.06)}
+.flowbar .arr{color:#ffe9a8;font-size:22px}
+.previewHero{text-align:center;padding:8px 0 4px}
+.previewHero .bigic{font-size:92px;display:block;animation:floaty 2.6s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+.previewHero h2{font-size:clamp(30px,5.4vw,46px)}
+.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:16px 0}
+.how{background:#f6f1ff;border-radius:18px;padding:17px;line-height:1.75;color:#3c2a63}
+.how b{color:var(--purple);display:block;font-size:18px;margin-bottom:5px}
+.how .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;align-items:center;justify-content:center;font-weight:900;margin-bottom:8px}
+.demoBox{background:linear-gradient(160deg,#2a0a5e,#46178f 60%,#7c1d9e);border-radius:22px;padding:22px;color:#fff;margin:16px 0;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+.demoBox .qtext{font-size:clamp(21px,3.6vw,32px);padding:18px}
+.assistant{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(160deg,#fff8db,#f0e9ff);border:2px solid #ffe08a;border-radius:20px;padding:17px;margin:14px 0;line-height:1.85;color:#3c2a63;font-size:18px}
+.assistant .face{font-size:44px;flex:0 0 auto;animation:floaty 3s ease-in-out infinite}
+.choices{display:flex;flex-wrap:wrap;gap:11px;margin:14px 0}
+.choice{border:3px solid #e5e0ff;background:#faf8ff;color:var(--ink);border-radius:17px;padding:15px 20px;font-family:inherit;font-weight:900;font-size:18px;cursor:pointer;transition:.15s;line-height:1.5;text-align:right}
+.choice small{display:block;font-weight:700;color:#666;font-size:14px}
+.choice:hover{transform:translateY(-3px)}
+.choice.sel{border-color:var(--gold);background:#fff8db;transform:scale(1.04);box-shadow:0 12px 26px rgba(70,23,143,.3)}
+.wizprog{height:16px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.wizprog>i{display:block;height:100%;background:linear-gradient(90deg,#00c2ff,#ffc700,#ff5c8a);border-radius:99px;transition:width .5s cubic-bezier(.2,1.2,.4,1)}
+.sumrow{display:flex;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid #eee;font-size:18px;font-weight:800;color:#444}
+.sumrow b{color:var(--purple)}
+.skipnote{color:#ffe9a8;font-weight:800;text-align:center}
 @media(max-width:640px){.answers{grid-template-columns:1fr}.ans{min-height:88px;padding:18px}.timer{width:70px;height:70px;font-size:29px}.lane .who{flex-basis:96px;font-size:15px}.pollbar .lab{flex-basis:110px}}
 @media print{body{background:#fff;color:#000}body::before,#muteBtn,#stars,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
 </style>
@@ -166,7 +192,7 @@ th{background:#f0e9ff;color:var(--purple)}
 <div class="wrap">
 <header class="top">
 <img src="assets/media/images/school-logo.svg" alt="شعار المدرسة" onerror="this.style.display='none'">
-<div><h1>⛰️ قِمّة الزهراوي</h1><div class="sub">مدرسة أبو القاسم الزهراوي للتعليم الأساسي (5-9) • ساحة التحدي الحية: عشرة أنماط لعب عالمية في منصة واحدة</div></div>
+<div><h1>🏆 مسابقاتي</h1><div class="sub">اختر نشاطك، عاينه، ثم أعدّ لعبتك في ثوانٍ — عشرة أنماط لعب عالمية في منصة واحدة</div></div>
 </header>
 <div id="app"></div>
 </div>
@@ -1310,56 +1336,158 @@ const MODES=[
  {id:"flash",ic:"🃏",name:"بطاقات الإتقان",tag:"أسلوب Wayground",desc:"بطاقات تنقلب، وفرز ما أتقنه الصف عما يحتاج مراجعة"}];
 const QUIZ_MODES=["live","gold","race","economy","climb","practice"];
 
+
+const PREVIEW={
+ live:{goal:"مسابقة سرعة حيّة: كل فريق يجيب أسرع ليجمع نقاطًا أكثر.",how:["تظهر ردهة برمز انضمام والفرق جاهزة بأسماء الشعبة.","يظهر السؤال بأربعة أشكال ملوّنة ومؤقّت دائري.","تختار الفريق ثم إجابته، والنقاط حسب السرعة حتى 1000.","ترتيب حيّ بين الأسئلة، وفي النهاية منصة تتويج وتقرير."],teacher:"اعرض السؤال، واسأل كل فريق عن إجابته، واضغط الفريق ثم الشكل.",win:"يفوز صاحب أعلى نقاط في منصة التتويج."},
+ gold:{goal:"إجابة صحيحة تفتح صندوق كنز مفاجئًا.",how:["الفرق تجيب عن الأسئلة كالمسابقة الحية.","كل إجابة صحيحة تفتح صندوقًا: ذهب أو سرقة أو تبادل أو مضاعفة أو درع.","الحظ يقلب الترتيب حتى آخر سؤال."],teacher:"شجّع الفريق الفائز بالسؤال على اختيار صندوقه بنفسه.",win:"يفوز صاحب أكبر كنز ذهب."},
+ race:{goal:"سباق سيارات: كل إجابة صحيحة تدفع سيارة الفريق للأمام.",how:["تظهر حلبة سباق وسيارة لكل فريق.","الإجابة الصحيحة السريعة تقدّم السيارة أكثر.","الكل يرى التقدّم لحظيًا نحو خط النهاية."],teacher:"علّق على السباق كمعلّق رياضي لرفع الحماس.",win:"يفوز أول فريق يصل خط النهاية أو الأقرب إليه."},
+ economy:{goal:"اكسب عملات من إجاباتك واشترِ ترقيات ذكية.",how:["كل إجابة صحيحة تكسب عملات.","كل ثلاث أسئلة يفتح متجر: مضاعف، درع، وقت إضافي، استثمار.","القرارات الذكية تصنع الفارق."],teacher:"اترك الفرق تناقش مشترياتها قبل الشراء.",win:"يفوز صاحب أعلى رصيد في النهاية."},
+ climb:{goal:"تسلّق جبلًا بإجاباتك، وخاطر لصعود مضاعف.",how:["متسلّق كل فريق يصعد مع كل إجابة صحيحة.","بعد السؤال: صعود آمن أو مخاطرة مضاعفة قد تُسقطك.","الجبل مرئي والكل يتابع الارتفاع."],teacher:"اسأل الفريق: أمان أم مخاطرة؟ ودعهم يقررون.",win:"يفوز من يبلغ أعلى ارتفاع."},
+ practice:{goal:"تدريب هادئ بلا ضغط سرعة، مع شرح وجولة إنقاذ.",how:["سؤال بسؤال دون مؤقّت ضاغط.","بعد كل سؤال شرح فوري لسبب الإجابة.","الأسئلة الخاطئة تعود في جولة إنقاذ."],teacher:"ناقش الشرح مع الصف قبل الانتقال.",win:"الهدف إتقان الدرس، ويظهر تقرير بما أُتقن."},
+ wheel:{goal:"عجلة دوّارة تختار الطالب، وبطاقات مطابقة.",how:["أدر العجلة فتقف عند اسم طالب من الشعبة.","ثم بطاقات: طابِق كل سؤال بإجابته.","مؤقّت ومحاولات محسوبة."],teacher:"ادعُ الطالب المختار للإجابة أمام الصف.",win:"يفوز من يطابق كل البطاقات بأقل محاولات."},
+ cloud:{goal:"سحابة كلمات حية وتصويت صفّي فوري.",how:["اكتب كلمات الطلاب فتكبر في السحابة بالتكرار.","ثم تصويت بأشرطة ونسب متحركة.","مثالي لبداية درس أو قياس رأي."],teacher:"اجمع كلمات الصف بصوت عالٍ وأدخلها تباعًا.",win:"لا فائز واحد؛ النتيجة صورة حيّة لأفكار الصف."},
+ memory:{goal:"بطاقات ذاكرة مقلوبة وترتيب حروف.",how:["اقلب بطاقتين وابحث عن زوج سؤال وإجابته.","ثم رتّب حروف الكلمة الصحيحة.","يقوّي الذاكرة والتهجئة معًا."],teacher:"دع طالبًا يختار البطاقة التالية كل مرة.",win:"يفوز من يجمع الأزواج ويرتّب الكلمة أسرع."},
+ flash:{goal:"بطاقات إتقان تنقلب، وفرز ما أُتقن عمّا يحتاج مراجعة.",how:["تظهر بطاقة سؤال، اضغطها فتنقلب للإجابة.","صنّفها: أتقنّاها أو تحتاج مراجعة.","في النهاية قائمة واضحة بما يحتاج إعادة."],teacher:"اسأل الصف قبل قلب البطاقة، ثم صوّتوا على التصنيف.",win:"الهدف قائمة مراجعة دقيقة لدرس اليوم."}};
+let cfg={section:Object.keys(STUDENTS)[0],teamCount:4,qCount:10,qTime:20,qSource:"bank"};
+let wizStep=0,inWizard=false;
+function flowBar(stage){
+ const st=["١ اختر النشاط","٢ عاين وتدرّب","٣ إعداد ذكي","٤ العب"];
+ return `<div class="flowbar">${st.map((t,i)=>`${i?'<span class="arr">◀</span>':""}<span class="st ${i===stage?"on":""}">${t}</span>`).join("")}</div>`;
+}
 function setupScreen(){
- Sound.stopMusic();
+ Sound.stopMusic();inWizard=false;
  const sections=Object.keys(STUDENTS);
  const total=sections.reduce((a,s)=>a+STUDENTS[s].length,0);
- $("app").innerHTML=`
- <div class="card"><h2>🎮 اختر نمط اللعب</h2>
-  <div class="modes" id="modes">${MODES.map(m=>`
-   <div class="mode ${m.id===selMode?"sel":""}" data-m="${m.id}"><span class="ic">${m.ic}</span><b>${m.name}</b><p>${m.desc}</p><span class="tag">${m.tag}</span></div>`).join("")}
-  </div></div>
- <div class="card"><h2>⚙️ إعداد اللعبة</h2>
-  <div class="grid">
-   <div><label>الشعبة (الأسماء جاهزة — ${total} طالبًا في ${sections.length} شعبة)</label>
-    <select id="section">${sections.map(s=>`<option value="${esc(s)}">${esc(s)} — ${STUDENTS[s].length} طالبًا</option>`).join("")}</select></div>
-   <div><label>عدد الفرق</label><select id="teamCount">${[2,3,4,5,6,8].map(n=>`<option ${n===4?"selected":""}>${n}</option>`).join("")}</select></div>
-   <div><label>عدد الأسئلة</label><select id="qCount">${[5,10,15,20,30].map(n=>`<option ${n===10?"selected":""}>${n}</option>`).join("")}</select></div>
-   <div><label>وقت كل سؤال (ثانية)</label><select id="qTime">${[10,20,30,45,60].map(n=>`<option ${n===20?"selected":""}>${n}</option>`).join("")}</select></div>
-   <div><label>مصدر الأسئلة</label><select id="qSource"><option value="bank">بنك الأسئلة الجاهز (${BANK.length} سؤالًا)</option><option value="imported" id="impOpt" ${window.__imported?"":"disabled"}>أسئلة مستوردة${window.__imported?" — "+esc(window.__imported.title)+" ("+window.__imported.questions.length+")":""}</option></select></div>
-   <div><label>أدوات المعلم</label><button class="btn blue" id="openFactory" style="width:100%">🤖 مصنع الأسئلة بالذكاء</button></div>
-  </div>
-  <label>الحضور والغياب — اضغط اسم الغائب فيُستبعد من اللعبة كلها</label>
-  <div class="names" id="namesBox"></div>
-  <div class="rowbtns"><button class="btn big green" id="startBtn">🚀 ابدأ اللعبة</button></div>
- </div>`;
- document.querySelectorAll(".mode").forEach(el=>el.onclick=()=>{selMode=el.dataset.m;SFX.select();
-   document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("sel",x.dataset.m===selMode))});
- const renderNames=()=>{const sec=$("section").value;
-  $("namesBox").innerHTML=STUDENTS[sec].map(n=>`<div class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</div>`).join("");
-  document.querySelectorAll(".name").forEach(el=>el.onclick=()=>{const n=el.dataset.n;
-   absent.has(n)?absent.delete(n):absent.add(n);SFX.click();renderNames()})};
- $("section").onchange=()=>{absent.clear();renderNames()};
- renderNames();
- $("openFactory").onclick=()=>{SFX.click();openFactory()};
- $("startBtn").onclick=startGame;
+ $("app").innerHTML=`${flowBar(0)}
+ <div class="card"><h2>🎮 اختر نشاطك</h2>
+  <p style="color:#555;line-height:1.8;margin-bottom:12px">اضغط أي نشاط لترى معاينة تدريبية كاملة قبل الإعداد — أو تخطَّها إن كنت تعرفه. الأسماء جاهزة: ${total} طالبًا في ${sections.length} شعبة.</p>
+  <div class="modes">${MODES.map(m=>`
+   <div class="mode" data-m="${m.id}"><span class="ic">${m.ic}</span><b>${m.name}</b><p>${m.desc}</p><span class="tag">${m.tag}</span></div>`).join("")}
+  </div></div>`;
+ document.querySelectorAll(".mode").forEach(el=>el.onclick=()=>{
+   selMode=el.dataset.m;SFX.select();
+   let skip=false;try{skip=localStorage.getItem("musabaqati_skip_preview")==="1"}catch(e){}
+   if(skip)wizardScreen(0);else previewScreen();
+ });
 }
+function previewScreen(){
+ Sound.stopMusic();inWizard=false;
+ const m=MODES.find(x=>x.id===selMode),pv=PREVIEW[selMode];
+ const demo=BANK[0];
+ $("app").innerHTML=`${flowBar(1)}
+ <div class="card"><div class="previewHero"><span class="bigic">${m.ic}</span>
+  <h2>${m.name}</h2><p style="color:#555;font-size:19px;line-height:1.85;max-width:760px;margin:0 auto">${pv.goal}</p></div>
+  <div class="howgrid">${pv.how.map((h,i)=>`<div class="how"><span class="n">${i+1}</span><b>الخطوة ${i+1}</b>${h}</div>`).join("")}</div>
+  <div class="howgrid">
+   <div class="how"><b>👩‍🏫 دورك كمعلّم</b>${pv.teacher}</div>
+   <div class="how"><b>🏁 كيف تنتهي؟</b>${pv.win}</div>
+   <div class="how"><b>👥 بدون أجهزة طلاب</b>الأسماء والفرق جاهزة من شعبتك، وأنت تقود كل شيء من شاشة واحدة.</div>
+  </div>
+  <div class="demoBox"><div class="qmeta">🎬 جرّب بنفسك الآن — هكذا سيظهر السؤال لطلابك</div>
+   <div class="qtext">${esc(demo.q)}</div>
+   <div class="answers">${demo.options.map((o,i)=>`<button class="ans a${i}" data-demo="${i}"><span class="shape">${SHAPES[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+   <div class="qmeta" id="demoMsg">اضغط إجابة لتجربة الشعور الحقيقي 👆</div>
+  </div>
+  <label style="text-align:center"><input type="checkbox" id="skipNext" style="width:auto;transform:scale(1.4);margin-inline-end:8px">لا تُظهر المعاينة مرة أخرى</label>
+  <div class="rowbtns">
+   <button class="btn big green" id="pvGo">✨ فهمت، هيّا نُعدّ اللعبة</button>
+   <button class="btn big gold" id="pvSkip">⏭️ تخطَّ المعاينة</button>
+   <button class="btn gray" id="pvBack">رجوع للأنشطة</button>
+  </div></div>`;
+ const go=()=>{try{if($("skipNext").checked)localStorage.setItem("musabaqati_skip_preview","1")}catch(e){}SFX.horn();wizardScreen(0)};
+ $("pvGo").onclick=go;$("pvSkip").onclick=go;
+ $("pvBack").onclick=()=>{SFX.click();setupScreen()};
+ document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
+   const i=Number(b.dataset.demo),ok=i===demo.answer;
+   document.querySelectorAll("[data-demo]").forEach((x,j)=>{x.classList.toggle("dim",j!==demo.answer);x.classList.toggle("right",j===demo.answer)});
+   $("demoMsg").textContent=ok?"🎉 صحيح! هكذا يحتفل الصف، وتُحسب النقاط حسب السرعة.":"💡 ليست هذه — الإجابة المضيئة هي الصحيحة، وهكذا يتعلم الصف فورًا.";
+   ok?SFX.right():SFX.wrong();
+ });
+}
+function wizardSteps(){
+ const quiz=QUIZ_MODES.includes(selMode);
+ const steps=["section","source","pace"];
+ if(quiz)steps.push("teams");
+ steps.push("attendance","summary");
+ return steps;
+}
+function wizardScreen(step){
+ inWizard=true;wizStep=Math.max(0,Math.min(step,wizardSteps().length-1));
+ Sound.stopMusic();
+ const steps=wizardSteps(),key=steps[wizStep],m=MODES.find(x=>x.id===selMode);
+ const sections=Object.keys(STUDENTS);
+ const present=STUDENTS[cfg.section].filter(n=>!absent.has(n));
+ const head=`${flowBar(2)}<div class="wizprog"><i style="width:${(wizStep+1)/steps.length*100}%"></i></div>
+ <div class="qmeta">${m.ic} ${m.name} • خطوة ${wizStep+1} من ${steps.length}</div>`;
+ let body="";
+ if(key==="section"){
+  body=`<div class="assistant"><span class="face">🤖</span><div>أهلًا! أنا مساعد الإعداد. سأسألك أسئلة قصيرة وأجهّز لعبتك. <b>أي شعبة ستلعب اليوم؟</b> الأسماء جاهزة عندي كلها.</div></div>
+  <div class="choices">${sections.map(s=>`<button class="choice ${s===cfg.section?"sel":""}" data-sec="${esc(s)}">${esc(s)}<small>${STUDENTS[s].length} طالبًا</small></button>`).join("")}</div>`;
+ }else if(key==="source"){
+  const imp=window.__imported;
+  body=`<div class="assistant"><span class="face">🤖</span><div><b>من أين آخذ الأسئلة؟</b> أنصحك بأسئلة درسك: انسخ البرومبت، الصقه في أي ذكاء اصطناعي مع صور صفحات الكتاب، ثم الصق النتيجة هنا — تدخل فورًا في اللعبة.</div></div>
+  <div class="choices">
+   <button class="choice ${cfg.qSource==="bank"?"sel":""}" data-src="bank">📚 بنك جاهز<small>${BANK.length} سؤالًا — ابدأ فورًا</small></button>
+   <button class="choice ${cfg.qSource==="imported"?"sel":""}" data-src="imported" ${imp?"":"disabled style='opacity:.45'"}>✨ أسئلة درسي${imp?`<small>${esc(imp.title)} — ${imp.questions.length} سؤالًا</small>`:"<small>لم تُستورد بعد</small>"}</button>
+  </div>
+  <div class="rowbtns"><button class="btn big blue" id="wizFactory">🤖 اصنع أسئلة درسي بالذكاء</button></div>
+  <p class="skipnote" style="color:#777">يعمل مع أي منصة ذكاء بالبرومبت والاستيراد — دون مفاتيح أو حسابات داخل المنصة.</p>`;
+ }else if(key==="pace"){
+  body=`<div class="assistant"><span class="face">🤖</span><div><b>كم سؤالًا وكم وقتًا لكل سؤال؟</b> لحصة نموذجية أنصح بـ10 أسئلة و20 ثانية — إيقاع سريع دون استعجال.</div></div>
+  <label>عدد الأسئلة</label><div class="choices">${[5,10,15,20,30].map(n=>`<button class="choice ${n===cfg.qCount?"sel":""}" data-qc="${n}">${n} أسئلة${n===10?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>
+  <label>وقت كل سؤال</label><div class="choices">${[10,20,30,45,60].map(n=>`<button class="choice ${n===cfg.qTime?"sel":""}" data-qt="${n}">${n} ثانية${n===20?"<small>⭐ أنصح به</small>":""}</button>`).join("")}</div>`;
+ }else if(key==="teams"){
+  body=`<div class="assistant"><span class="face">🤖</span><div><b>كم فريقًا؟</b> سأوزّع ${present.length} حاضرًا على فرق متوازنة تلقائيًا. أربعة فرق توازن جميل بين الحماس والإدارة.</div></div>
+  <div class="choices">${[2,3,4,5,6,8].map(n=>`<button class="choice ${n===cfg.teamCount?"sel":""}" data-tc="${n}">${n} فرق<small>نحو ${Math.ceil(present.length/n)} في كل فريق${n===4?" ⭐":""}</small></button>`).join("")}</div>`;
+ }else if(key==="attendance"){
+  body=`<div class="assistant"><span class="face">🤖</span><div><b>من الغائب اليوم في ${esc(cfg.section)}؟</b> اضغط اسم الغائب فقط، وسأستبعده من اللعبة كلها. الحاضرون الآن: <b>${present.length}</b></div></div>
+  <div class="names" id="namesBox"></div>`;
+ }else{
+  const src=cfg.qSource==="imported"&&window.__imported?("أسئلة درسي: "+window.__imported.title):("البنك الجاهز ("+BANK.length+" سؤالًا)");
+  body=`<div class="assistant"><span class="face">🤖</span><div>🎉 <b>كل شيء جاهز!</b> راجع الملخص واضغط ابدأ، وستظهر ردهة الانضمام لطلابك.</div></div>
+  <div class="sumrow"><span>النشاط</span><b>${m.ic} ${m.name}</b></div>
+  <div class="sumrow"><span>الشعبة</span><b>${esc(cfg.section)} — ${present.length} حاضرًا${absent.size?" • "+absent.size+" غائب":""}</b></div>
+  <div class="sumrow"><span>الأسئلة</span><b>${cfg.qCount} سؤالًا • ${cfg.qTime} ثانية لكل سؤال</b></div>
+  <div class="sumrow"><span>المصدر</span><b>${esc(src)}</b></div>
+  ${QUIZ_MODES.includes(selMode)?`<div class="sumrow"><span>الفرق</span><b>${cfg.teamCount} فرق متوازنة تلقائيًا</b></div>`:""}`;
+ }
+ const last=wizStep===steps.length-1;
+ $("app").innerHTML=`${head}<div class="card"><h2>✨ إعداد ذكي — ${m.name}</h2>${body}
+  <div class="rowbtns">
+   ${wizStep>0?`<button class="btn gray" id="wizBack">◀ السابق</button>`:`<button class="btn gray" id="wizBack">◀ الأنشطة</button>`}
+   ${last?`<button class="btn big green" id="wizStart">🚀 ابدأ اللعبة الآن</button>`:`<button class="btn big green" id="wizNext">التالي ▶</button>`}
+  </div></div>`;
+ const rerender=()=>wizardScreen(wizStep);
+ document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{cfg.section=b.dataset.sec;absent.clear();SFX.select();rerender()});
+ document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{if(b.disabled)return;cfg.qSource=b.dataset.src;SFX.select();rerender()});
+ document.querySelectorAll("[data-qc]").forEach(b=>b.onclick=()=>{cfg.qCount=Number(b.dataset.qc);SFX.select();rerender()});
+ document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{cfg.qTime=Number(b.dataset.qt);SFX.select();rerender()});
+ document.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{cfg.teamCount=Number(b.dataset.tc);SFX.select();rerender()});
+ const wf=$("wizFactory");if(wf)wf.onclick=()=>{SFX.click();openFactory()};
+ const nb=$("namesBox");
+ if(nb){const renderNames=()=>{nb.innerHTML=STUDENTS[cfg.section].map(n=>`<div class="name ${absent.has(n)?"absent":""}" data-n="${esc(n)}">${absent.has(n)?"🚫 ":"✅ "}${esc(n)}</div>`).join("");
+   nb.querySelectorAll(".name").forEach(el=>el.onclick=()=>{const n=el.dataset.n;absent.has(n)?absent.delete(n):absent.add(n);SFX.click();wizardScreen(wizStep)})};renderNames()}
+ $("wizBack").onclick=()=>{SFX.click();wizStep>0?wizardScreen(wizStep-1):setupScreen()};
+ const nx=$("wizNext");if(nx)nx.onclick=()=>{SFX.select();wizardScreen(wizStep+1)};
+ const st=$("wizStart");if(st)st.onclick=startGame;
+}
+
 function currentQuestions(){
- let qs=($("qSource")&&$("qSource").value==="imported"&&window.__imported)?window.__imported.questions.slice():BANK.slice();
+ let qs=(cfg.qSource==="imported"&&window.__imported)?window.__imported.questions.slice():BANK.slice();
  return shuffle(qs);
 }
 function startGame(){
  SFX.horn();
- const sec=$("section").value;
+ const sec=cfg.section;
  const present=STUDENTS[sec].filter(n=>!absent.has(n));
  if(present.length<2){alert("يحتاج حاضرين اثنين على الأقل");return}
- const teamCount=Math.min(Number($("teamCount").value),present.length);
+ const teamCount=Math.min(cfg.teamCount,present.length);
  const groups=Core.makeTeams(present,teamCount,nextSeed(),ENG);
  const players=groups.map((members,i)=>({name:TEAM_ICONS[i]+" "+TEAM_NAMES[i],members,color:TEAM_COLORS[i],
    score:0,coins:0,correct:0,answered:0,streak:0,bestStreak:0,shield:false,owned:{},pos:0,height:0,gain:0}));
  G={mode:selMode,section:sec,present,absentList:[...absent],players,
-   questions:currentQuestions().slice(0,Number($("qCount").value)),
-   qTime:Number($("qTime").value),qi:0,pin:Core.pin(nextSeed()),results:[],log:[]};
+   questions:currentQuestions().slice(0,cfg.qCount),
+   qTime:cfg.qTime,qi:0,pin:Core.pin(nextSeed()),results:[],log:[]};
  if(G.mode==="cloud")return cloudScreen();
  if(G.mode==="wheel")return wheelScreen();
  if(G.mode==="memory")return memoryScreen();
@@ -1369,7 +1497,7 @@ function startGame(){
 function lobbyScreen(){
  Sound.startMusic();
  $("app").innerHTML=`
-  <div class="pin"><small>رمز الانضمام إلى قِمّة الزهراوي</small>${G.pin}</div>
+  <div class="pin"><small>رمز الانضمام إلى مسابقاتي</small>${G.pin}</div>
   <div class="qmeta">${MODES.find(m=>m.id===G.mode).ic} ${MODES.find(m=>m.id===G.mode).name} • ${esc(G.section)} • ${G.present.length} حاضرًا</div>
   <div class="lobby">${G.players.map((p,i)=>`<div class="chip" style="animation-delay:${i*.18}s;background:${p.color};color:#fff">${esc(p.name)} • ${p.members.length}</div>`).join("")}</div>
   <div class="card"><h2>👥 الفرق</h2><div class="grid">
@@ -1615,7 +1743,7 @@ function podiumScreen(){
  const cls=top.length===3?["p2","p1","p3"]:["p1","p2","p3"];
  const medals=top.length===3?["🥈","🥇","🥉"]:["🥇","🥈","🥉"];
  $("app").innerHTML=`
-  <div class="bigmsg">🏆 منصة تتويج قِمّة الزهراوي</div>
+  <div class="bigmsg">🏆 منصة تتويج مسابقاتي</div>
   <div class="qmeta">${modeMeta().ic} ${modeMeta().name} • ${esc(G.section)}</div>
   ${extraVisual()}
   <div class="podium">${order.map((p,i)=>`
@@ -1633,7 +1761,7 @@ function reportScreen(){
  const rows=Core.reportRows(G.players);
  const totalQ=G.questions.length;
  $("app").innerHTML=`
-  <div class="card"><h2>📋 تقرير قِمّة الزهراوي — ${esc(G.section)}</h2>
+  <div class="card"><h2>📋 تقرير مسابقاتي — ${esc(G.section)}</h2>
   <div class="kpi">
    <div><b>${G.present.length}</b><span>حاضر</span></div>
    <div><b>${G.absentList.length}</b><span>غائب</span></div>
@@ -1911,15 +2039,15 @@ function openFactory(){$("promptText").value=PROMPT;$("factoryModal").classList.
 function factoryMsg(t,ok){const m=$("factoryMsg");m.classList.remove("hidden");m.textContent=t;
  m.style.background=ok?"#dcfce7":"#ffe9ec";m.style.borderColor=ok?"#86efac":"#fda4af"}
 function doImport(text){try{const parsed=Core.parseQuestions(text);window.__imported=parsed;
-  factoryMsg("✅ تم استيراد "+parsed.questions.length+" سؤالًا من «"+parsed.title+"». أغلق واختر «أسئلة مستوردة» كمصدر.",true);
-  SFX.right();setupScreen();openFactory();
+  cfg.qSource="imported";factoryMsg("✅ تم استيراد "+parsed.questions.length+" سؤالًا من «"+parsed.title+"». اخترناها لك مصدرًا — أغلق وتابع الإعداد.",true);
+  SFX.right();if(inWizard)wizardScreen(wizStep);openFactory();
  }catch(e){factoryMsg("❌ "+e.message+" — تأكد أن النتيجة JSON كما في القالب.",false);SFX.wrong()}}
 $("closeFactory").onclick=()=>{SFX.click();$("factoryModal").classList.remove("open")};
 $("copyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);
   factoryMsg("📋 نُسخ البرومبت. الصقه في الذكاء الاصطناعي وأرفق صور صفحات الكتاب.",true)}
  catch(e){$("promptText").select();document.execCommand("copy");
   factoryMsg("📋 نُسخ البرومبت.",true)}SFX.select()};
-$("dlTemplate").onclick=()=>{download("qimmat-alzahrawi-template.json",
+$("dlTemplate").onclick=()=>{download("musabaqati-template.json",
  JSON.stringify({title:"عنوان الدرس",questions:[{q:"نص السؤال؟",options:["خيار1","خيار2","خيار3","خيار4"],answer:0,why:"شرح الإجابة"}]},null,2),
  "application/json");SFX.click()};
 $("importPaste").onclick=()=>doImport($("pasteQuestions").value);
