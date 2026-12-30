@@ -1783,6 +1783,64 @@ function onTap(el,fn){
  el.addEventListener("pointercancel",()=>{tap=null});
  el.addEventListener("click",run);
 }
+/* ===== نسخ البرومبت: تغذية فورية + بدائل مضمونة =====
+   بعض المتصفحات الداخلية لا تطلق pointerup/click بثقة أو تحظر الحافظة،
+   فالزر يعطي تغذية مرئية فورية عند أي حدث لمس، وتوجد بدائل لا تعتمد
+   على الحافظة أصلًا: تنزيل ملف نصي، وصفحة نسخ يدوي بتحديد كامل. */
+let __copyBusy=0;
+function promptTextNow(){const t=document.getElementById("wizPrompt");return t?t.value:(typeof buildPrompt==="function"?buildPrompt():"")}
+function wizMsgNow(t,ok){const el=document.getElementById("wizMsg");if(!el)return;el.classList.remove("hidden");el.textContent=t;
+ el.style.background=ok?"#dcfce7":"#ffe9ec";el.style.borderColor=ok?"#86efac":"#fda4af";
+ try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
+async function copyPromptTap(btn){
+ const now=Date.now();if(now-__copyBusy<900)return false;__copyBusy=now;
+ if(btn){btn.textContent="⏳ جارٍ النسخ…";btn.style.filter="brightness(1.35)"}
+ const txt=promptTextNow();
+ let r={ok:false};
+ try{r=await copyTextRobust(txt,document.getElementById("wizPrompt"))}catch(e){}
+ if(btn){btn.style.filter="";
+  btn.textContent=r.ok?"✅ تم النسخ! الصقه في نموذج الذكاء":"👆 اضغط «فتح للنسخ اليدوي» أو «تنزيل البرومبت» أسفله";
+  setTimeout(()=>{if(btn.isConnected)btn.textContent="📋 نسخ البرومبت الآن"},5000)}
+ if(r.ok){wizMsgNow("📋 نُسخ البرومبت. الصقه في أحد نماذج الذكاء الاصطناعي وأرفق صور صفحات الكتاب، ثم ارجع بالنتيجة نصًّا أو ملفًا.",true);try{SFX.select()}catch(e){}}
+ else{wizMsgNow("⚠️ متصفحك حظر النسخ التلقائي. استخدم أحد الزرين أسفل زر النسخ: «فتح البرومبت للنسخ اليدوي» أو «تنزيل البرومبت كملف نصي».",false);try{SFX.wrong()}catch(e){}}
+ return false;
+}
+function downloadPromptTap(btn){
+ const now=Date.now();if(now-__copyBusy<900)return false;__copyBusy=now;
+ const txt=promptTextNow();
+ if(btn)btn.textContent="⏳ جارٍ تجهيز الملف…";
+ try{
+  const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="musabaqati-prompt.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  if(btn){btn.textContent="✅ نُزّل ملف البرومبت";setTimeout(()=>{if(btn.isConnected)btn.textContent="⬇️ تنزيل البرومبت كملف نصي"},5000)}
+  wizMsgNow("⬇️ نُزّل ملف musabaqati-prompt.txt — افتحه وانسخ محتواه، أو أرفقه كما هو في نموذج الذكاء مع صور صفحات الكتاب.",true);
+ }catch(e){
+  if(btn)btn.textContent="⬇️ تنزيل البرومبت كملف نصي";
+  openPromptManual();
+ }
+ return false;
+}
+function openPromptManual(){
+ const old=document.getElementById("promptManual");if(old)old.remove();
+ const d=document.createElement("div");d.id="promptManual";
+ d.style.cssText="position:fixed;inset:0;z-index:999;background:rgba(10,4,35,.92);padding:16px;overflow:auto";
+ d.innerHTML='<div style="max-width:720px;margin:0 auto;background:#fff;border-radius:20px;padding:18px;color:#221243">'
+  +'<h2 style="margin:0 0 8px;color:#46178f">📋 البرومبت — نسخ يدوي</h2>'
+  +'<p style="font-weight:700;margin:0 0 12px">النص محدَّد كاملًا أسفله: اضغط عليه مطوّلًا واختر «نسخ»، أو اضغط زر التحديد ثم انسخ.</p>'
+  +'<textarea id="promptManualText" readonly style="width:100%;height:46vh;font-size:16px;line-height:1.7;padding:12px;border:2px solid #b79cff;border-radius:14px"></textarea>'
+  +'<button type="button" class="btn big" id="promptManualSel" style="width:100%;margin-top:12px">👆 تحديد النص كاملًا</button>'
+  +'<button type="button" class="btn big gray" id="promptManualClose" style="width:100%;margin-top:10px">✖ إغلاق</button></div>';
+ document.body.appendChild(d);
+ const ta=document.getElementById("promptManualText");ta.value=promptTextNow();
+ const sel=()=>{try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length)}catch(e){}};
+ sel();
+ document.getElementById("promptManualSel").onclick=sel;
+ document.getElementById("promptManualClose").onclick=()=>d.remove();
+ return false;
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let G=null,absent=new Set(),selMode="live";
 const MODES=[
@@ -2180,7 +2238,12 @@ function wizardScreen(step){
     <div class="pstep"><span class="pnum">٢</span><span class="oic">🤖</span><span>الصقه في نموذج ذكاء اصطناعي<small>Astra أو غيره — وأرفق صور صفحات الكتاب</small></span></div>
     <div class="pstep"><span class="pnum">٣</span><span class="oic">📥</span><span>ارجع هنا بالنتيجة<small>الصق النص أو ارفع ملف الأسئلة</small></span></div>
    </div>
-   <button class="btn big copybig" id="wizCopy">📋 نسخ البرومبت الآن</button>
+   <button type="button" class="btn big copybig" id="wizCopy" onclick="return copyPromptTap(this)" ontouchend="return copyPromptTap(this)">📋 نسخ البرومبت الآن</button>
+   <div class="importstack">
+    <button type="button" class="btn big gold" id="wizOpenManual" onclick="return openPromptManual()" ontouchend="return openPromptManual()">👁️ فتح البرومبت للنسخ اليدوي</button>
+    <button type="button" class="btn big blue" id="wizDownloadPrompt" onclick="return downloadPromptTap(this)" ontouchend="return downloadPromptTap(this)">⬇️ تنزيل البرومبت كملف نصي</button>
+   </div>
+   <p class="qsub" style="text-align:center;opacity:.75">إصدار النسخ ٢ — إن لم ترَ هذا السطر فصفحتك مخزنة قديمة، أعد فتح الرابط</p>
    <div class="promptlabel"><span>👀 معاينة البرومبت</span><small>يطلب نتيجتين: نصًّا وملفًا</small></div>
    <textarea id="wizPrompt" readonly aria-label="نص البرومبت">${esc(buildPrompt())}</textarea>
    <div class="promptlabel"><span>📥 النتيجة الأولى: الصق النص هنا</span></div>
@@ -2268,14 +2331,7 @@ function wizardScreen(step){
    wizMsg("✅ تم استيراد "+parsed.questions.length+" سؤالًا من «"+parsed.title+"» — ننتقل للملخص…",true);SFX.right();
    setTimeout(()=>wizardScreen(wizStep+1),900);
   }catch(e){wizMsg("❌ "+e.message+" — تأكد أن النتيجة JSON كما طلب البرومبت.",false);SFX.wrong()}};
- const wc=$("wizCopy");
- if(wc)onTap(wc,async()=>{const txt=buildPrompt();wc.textContent="⏳ جارٍ النسخ…";
-   const r=await copyTextRobust(txt,$("wizPrompt"));
-   if(r.ok){wc.textContent="✅ تم النسخ! الصقه في نموذج الذكاء";
-     wizMsg("📋 نُسخ البرومبت. الصقه في أحد نماذج الذكاء الاصطناعي وأرفق صور صفحات الكتاب، ثم ارجع بالنتيجة نصًّا أو ملفًا.",true);SFX.select()}
-   else{wc.textContent="👆 حدّدتُ البرومبت — اضغط مطوّلًا واختر «نسخ»";
-     wizMsg("⚠️ متصفحك حظر النسخ التلقائي، فحدّدتُ نص البرومبت في المعاينة أسفله: اضغط عليه مطوّلًا واختر «نسخ»، ثم الصقه في نموذج الذكاء.",false);SFX.wrong()}
-   setTimeout(()=>{if(wc.isConnected)wc.textContent="📋 نسخ البرومبت الآن"},4200)});
+ /* زر النسخ يعمل بمعالجات مضمّنة onclick/ontouchend وبدائل تنزيل/يدوي */
  const wp=$("wizImportPaste");if(wp)wp.onclick=()=>wizImport($("wizPaste").value);
  const wf2=$("wizImportFileBtn");if(wf2)wf2.onclick=()=>pickQuestionsFile(t=>wizImport(t),()=>wizMsg("❌ تعذّرت قراءة الملف، جرّب مجددًا.",false));
  $("wizBack").onclick=()=>{SFX.click();wizStep>0?wizardScreen(wizStep-1):setupScreen()};
