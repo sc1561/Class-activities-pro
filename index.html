@@ -287,6 +287,14 @@ th{background:#f0e9ff;color:var(--purple)}
  label{margin:8px 0 5px}
 }
 @media print{body{background:#fff;color:#000}body::before,#muteBtn,#stars,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
+
+.joinbox{background:rgba(255,255,255,.97);color:var(--ink);border-radius:24px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);margin:16px 0;text-align:center}
+.joinbox h2{color:var(--purple);margin-bottom:8px}
+.pinin{font-size:44px!important;font-weight:900;text-align:center;letter-spacing:10px;direction:ltr;max-width:340px;margin:10px auto}
+.joined{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.joined .chip{font-size:16px;padding:8px 14px}
+.joinlink{direction:ltr;background:#f0e9ff;border-radius:12px;padding:10px;font-weight:800;word-break:break-all;color:var(--purple)}
+.waitface{font-size:90px;animation:floaty 2.4s ease-in-out infinite;display:block}
 </style>
 </head>
 <body>
@@ -1657,6 +1665,149 @@ function flowBar(stage){
  const st=["١ اختر النشاط","٢ عاين وتدرّب","٣ إعداد ذكي","٤ العب"];
  return `<div class="flowbar">${st.map((t,i)=>`${i?'<span class="arr">◀</span>':""}<span class="st ${i===stage?"on":""}">${t}</span>`).join("")}</div>`;
 }
+
+/* ===== انضمام الطلاب بالرمز (المرحلة الأولى) =====
+   الخادم: Firebase Realtime Database (خطة Spark المجانية: 100 اتصال متزامن).
+   خطوة التفعيل الوحيدة: ضع رابط قاعدة البيانات في databaseURL أدناه.
+   هذا الرابط عام وليس مفتاحًا سريًا؛ الحماية بقواعد الأمان في database.rules.json */
+const LIVE_CONFIG={databaseURL:""};
+const Live={
+ enabled(){return /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/i.test(LIVE_CONFIG.databaseURL||"")},
+ base(){return LIVE_CONFIG.databaseURL.replace(/\/$/,"")},
+ async req(method,path,data){
+  const r=await fetch(this.base()+path+".json",{method,headers:{"Content-Type":"application/json"},
+   body:data===undefined?undefined:JSON.stringify(data)});
+  if(!r.ok)throw new Error("live "+r.status);
+  return r.json();
+ },
+ getRoom(pin){return this.req("GET","/rooms/"+pin)},
+ createRoom(pin,room){return this.req("PUT","/rooms/"+pin,room)},
+ setState(pin,state){return this.req("PATCH","/rooms/"+pin,{state})},
+ join(pin,idx,name){return this.req("PUT","/rooms/"+pin+"/players/"+idx,
+   {name,joinedAt:Date.now(),online:true})},
+ listen(pin,onData){
+  let closed=false,poll=null,es=null,last="";
+  const deliver=v=>{const k=JSON.stringify(v||null);if(k!==last){last=k;onData(v)}};
+  const doPoll=async()=>{try{deliver(await this.getRoom(pin))}catch(e){}};
+  if(typeof EventSource!=="undefined"){
+   try{
+    es=new EventSource(this.base()+"/rooms/"+pin+".json");
+    let cur=null;
+    const apply=(path,data)=>{
+     if(path==="/"){cur=data}
+     else if(cur){const parts=path.split("/").filter(Boolean);let o=cur;
+      for(let i=0;i<parts.length-1;i++){o[parts[i]]=o[parts[i]]||{};o=o[parts[i]]}
+      if(data===null)delete o[parts[parts.length-1]];else o[parts[parts.length-1]]=data}
+     deliver(cur);
+    };
+    es.addEventListener("put",e=>{try{const d=JSON.parse(e.data);apply(d.path,d.data)}catch(x){}});
+    es.addEventListener("patch",e=>{try{const d=JSON.parse(e.data);
+      if(cur&&d.data)Object.assign(cur,d.data);deliver(cur)}catch(x){}});
+    es.onerror=()=>{if(!closed&&!poll){poll=setInterval(doPoll,2000);doPoll()}};
+   }catch(e){poll=setInterval(doPoll,2000);doPoll()}
+  }else{poll=setInterval(doPoll,2000);doPoll()}
+  return()=>{closed=true;if(es)es.close();if(poll)clearInterval(poll)};
+ }
+};
+let liveStop=null,joinedSeen=new Set();
+function studentJoinURL(pin){
+ return location.origin+location.pathname+"?join="+pin;
+}
+function teacherLiveBox(){
+ if(!Live.enabled())return `<div class="joinbox"><h2>🎓 انضمام الطلاب من أجهزة المعمل</h2>
+  <p style="line-height:1.9;color:#555">الواجهة جاهزة، وينقص تفعيل الخادم المجاني مرة واحدة
+  (إنشاء مشروع Firebase وإرسال رابط قاعدة البيانات). حتى ذلك الحين تعمل اللعبة دون أجهزة كما هي.</p>
+  <div class="joinlink">${esc(studentJoinURL(G.pin))}</div></div>`;
+ return `<div class="joinbox"><h2>🎓 وجّه الطلاب لفتح هذا الرابط وإدخال الرمز ${G.pin}</h2>
+  <div class="joinlink">${esc(studentJoinURL(G.pin))}</div>
+  <div class="rowbtns"><button class="btn blue" id="copyJoin">📋 نسخ رابط الطلاب</button></div>
+  <p class="qsub" id="joinedCount">بانتظار انضمام الطلاب… 0 / ${G.present.length}</p>
+  <div class="joined" id="joinedBox"></div></div>`;
+}
+function startTeacherLive(){
+ if(!Live.enabled())return;
+ const pin=G.pin;
+ Live.createRoom(pin,{section:G.section,mode:G.mode,state:"lobby",
+  createdAt:Date.now(),students:G.present,players:{}}).catch(()=>{});
+ joinedSeen=new Set();
+ if(liveStop)liveStop();
+ liveStop=Live.listen(pin,room=>{
+  const box=$("joinedBox"),cnt=$("joinedCount");if(!box||!cnt)return;
+  const players=room&&room.players?Object.values(room.players).filter(Boolean):[];
+  players.forEach(pl=>{if(!joinedSeen.has(pl.name)){joinedSeen.add(pl.name);SFX.select()}});
+  cnt.textContent="انضم الآن: "+players.length+" / "+G.present.length+" طالبًا 🎉";
+  box.innerHTML=players.map(pl=>`<span class="chip">✅ ${esc(pl.name)}</span>`).join("");
+ });
+ const cp=$("copyJoin");
+ if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(studentJoinURL(pin))}catch(e){}
+  cp.textContent="✅ نُسخ الرابط";SFX.select()};
+}
+function studentScreen(prefill){
+ Sound.stopMusic();if(liveStop){liveStop();liveStop=null}
+ $ ("app").innerHTML=`<div class="card center">
+  <span class="waitface">🎓</span><h2>انضم إلى مسابقة معلمك</h2>
+  <p style="color:#555;line-height:1.9">اكتب رمز الانضمام المكوّن من 6 أرقام كما يظهر على شاشة المعلم.</p>
+  <input class="pinin" id="pinIn" inputmode="numeric" autocomplete="off" maxlength="6"
+   placeholder="000000" value="${esc(prefill||"")}">
+  <div class="rowbtns"><button class="btn big green" id="pinGo">🚀 دخول</button>
+  <button class="btn gray" id="pinHome">أنا المعلم</button></div>
+  <div id="pinMsg" class="note hidden"></div></div>`;
+ const msg=t=>{const m=$("pinMsg");m.classList.remove("hidden");m.textContent=t};
+ $("pinHome").onclick=()=>{SFX.click();setupScreen()};
+ const go=async()=>{
+  const pin=$("pinIn").value.trim();
+  if(!/^\d{6}$/.test(pin)){msg("⚠️ الرمز 6 أرقام بالضبط.");SFX.wrong();return}
+  if(!Live.enabled()){msg("⏳ انضمام الطلاب لم يُفعَّل بعد على هذه النسخة — أخبر معلمك.");return}
+  msg("جارٍ البحث عن اللعبة…");
+  try{
+   const room=await Live.getRoom(pin);
+   if(!room||!room.students){msg("❌ لم أجد لعبة بهذا الرمز. تأكد من الرقم على شاشة المعلم.");SFX.wrong();return}
+   studentPickName(pin,room);
+  }catch(e){msg("❌ تعذّر الاتصال. تحقق من الإنترنت وحاول مجددًا.");SFX.wrong()}
+ };
+ $("pinGo").onclick=go;
+ $("pinIn").onkeydown=e=>{if(e.key==="Enter")go()};
+ if(prefill&&/^\d{6}$/.test(prefill))go();
+}
+function studentPickName(pin,room){
+ const taken=new Set(room.players?Object.keys(room.players):[]);
+ const names=room.students||[];
+ $ ("app").innerHTML=`<div class="card">
+  <h2 class="center">👋 أهلًا بك في ${esc(room.section||"")}</h2>
+  <p class="center" style="color:#555;line-height:1.9">اختر اسمك من القائمة:</p>
+  <input type="text" id="nameSearch" placeholder="🔎 ابحث عن اسمك…" style="margin:12px 0">
+  <div class="names" id="pickNames" style="max-height:none"></div>
+  <div id="pickMsg" class="note hidden"></div></div>`;
+ const draw=q=>{
+  $("pickNames").innerHTML=names.map((n,i)=>{
+   if(q&&!n.includes(q))return "";
+   const isTaken=taken.has(String(i));
+   return `<button class="name" data-i="${i}" ${isTaken?"disabled style='opacity:.4'":""}>${isTaken?"✅ انضم: ":"🎓 "}${esc(n)}</button>`;
+  }).join("")||"<p class='center'>لا اسم يطابق البحث</p>";
+  document.querySelectorAll("#pickNames .name:not([disabled])").forEach(el=>el.onclick=async()=>{
+   const i=Number(el.dataset.i);
+   try{await Live.join(pin,i,names[i]);SFX.right();studentWaiting(pin,names[i])}
+   catch(e){const m=$("pickMsg");m.classList.remove("hidden");
+    m.textContent="❌ تعذّر الانضمام، حاول مجددًا.";SFX.wrong()}
+  });
+ };
+ draw("");
+ $("nameSearch").oninput=e=>draw(e.target.value.trim());
+}
+function studentWaiting(pin,name){
+ $ ("app").innerHTML=`<div class="card center">
+  <span class="waitface">🎉</span><h2>انضممت يا ${esc(name)}!</h2>
+  <p class="bigmsg" id="waitMsg" style="color:var(--purple)">بانتظار بدء المعلم… 👀</p>
+  <p style="color:#555;line-height:1.9">ابقَ على هذه الشاشة، وستتحدث تلقائيًا عند بدء اللعبة.</p></div>`;
+ if(liveStop)liveStop();
+ liveStop=Live.listen(pin,room=>{
+  const m=$("waitMsg");if(!m)return;
+  if(room&&room.state==="started"){m.textContent="🚀 بدأت اللعبة! انظر إلى شاشة المعلم";SFX.horn()}
+  else if(room&&room.state==="ended"){m.textContent="🏁 انتهت اللعبة، أحسنت!"}
+ });
+}
+/* ===== نهاية انضمام الطلاب ===== */
+
 function setupScreen(){
  Sound.stopMusic();inWizard=false;
  const sections=Object.keys(STUDENTS);
@@ -1666,7 +1817,9 @@ function setupScreen(){
   <p style="color:#555;line-height:1.8;margin-bottom:12px">اضغط أي نشاط لترى معاينة تدريبية كاملة قبل الإعداد — أو تخطَّها إن كنت تعرفه. الأسماء جاهزة: ${total} طالبًا في ${sections.length} شعبة.</p>
   <div class="modes">${MODES.map(m=>`
    <button type="button" class="mode" data-m="${m.id}"><span class="ic">${m.ic}</span><b>${m.name}</b><p>${m.desc}</p><span class="tag">${m.tag}</span></button>`).join("")}
-  </div></div>`;
+  </div>
+  <div class="rowbtns"><button class="btn big blue" id="studentBtn">🎓 أنا طالب — ادخل برمز الانضمام</button></div></div>`;
+ const sb=$("studentBtn");if(sb)sb.onclick=()=>{SFX.select();studentScreen("")};
  document.querySelectorAll(".mode").forEach(el=>el.onclick=()=>{
    selMode=el.dataset.m;SFX.select();
    let skip=false;try{skip=localStorage.getItem("musabaqati_skip_preview")==="1"}catch(e){}
@@ -1905,13 +2058,19 @@ function lobbyScreen(){
  $("app").innerHTML=`
   <div class="pin"><small>رمز الانضمام إلى مسابقاتي</small>${G.pin}</div>
   <div class="qmeta">${MODES.find(m=>m.id===G.mode).ic} ${MODES.find(m=>m.id===G.mode).name} • ${esc(G.section)} • ${G.present.length} حاضرًا</div>
+  ${teacherLiveBox()}
   <div class="lobby">${G.players.map((p,i)=>`<div class="chip" style="animation-delay:${i*.18}s;background:${p.color};color:#fff">${esc(p.name)} • ${p.members.length}</div>`).join("")}</div>
   <div class="card"><h2>👥 الفرق</h2><div class="grid">
    ${G.players.map(p=>`<div><b style="color:${p.color}">${esc(p.name)}</b><p style="line-height:1.9;color:#444">${p.members.map(esc).join("، ")}</p></div>`).join("")}
   </div><div class="rowbtns"><button class="btn big green" id="goBtn">▶️ ابدأ الآن</button>
   <button class="btn gray" id="backBtn">رجوع</button></div></div>`;
- $("goBtn").onclick=()=>{SFX.horn();countdownScreen(()=>questionScreen())};
- $("backBtn").onclick=()=>{SFX.click();setupScreen()};
+ startTeacherLive();
+ $("goBtn").onclick=()=>{SFX.horn();
+  if(Live.enabled())Live.setState(G.pin,"started").catch(()=>{});
+  if(liveStop){liveStop();liveStop=null}
+  countdownScreen(()=>questionScreen())};
+ $("backBtn").onclick=()=>{SFX.click();
+  if(liveStop){liveStop();liveStop=null}setupScreen()};
 }
 function countdownScreen(done){
  let n=3;Sound.stopMusic();
@@ -2475,7 +2634,11 @@ $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
   x.globalAlpha=1;requestAnimationFrame(tick)})();
 })();
 
-setupScreen();
+(function initRoute(){
+ const q=new URLSearchParams(location.search);
+ if(q.has("join"))studentScreen((q.get("join")||"").replace(/\D/g,"").slice(0,6));
+ else setupScreen();
+})();
 </script>
 </body>
 </html>
