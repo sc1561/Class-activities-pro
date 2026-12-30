@@ -1,0 +1,124 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنشطة مبتكرة — برنامج الأنشطة الصفية التفاعلية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="../assets/js/blood-engine.js"></script>
+<style>
+body{margin:0;padding:18px;font-family:Cairo,Tahoma,sans-serif}
+.wrap{max-width:1100px;margin:auto;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{padding:20px}
+.card h2{margin:0 0 6px;font-size:23px}.why{opacity:.85;font-size:14px;line-height:1.7}
+.out{font-size:20px;font-weight:800;min-height:44px;margin:12px 0;line-height:1.7}
+button{padding:11px 18px;font-size:16px;cursor:pointer;margin:4px}
+textarea,input,select{width:100%;padding:11px;font-size:16px;box-sizing:border-box;margin:6px 0}
+.big{font-size:54px;font-weight:900;text-align:center}
+a.home{display:inline-block;margin-bottom:14px;font-weight:900;font-size:18px}
+canvas{width:100%;height:90px;display:block}
+</style></head><body><div class="wrap">
+<a class="home" href="../index.html">🏠 الرئيسية</a>
+<h1>🧠✨ أنشطة مبتكرة جديدة</h1>
+<p>دراسة تربوية: تقويم تكويني، تعلّم تعاوني، تفكير ناقد — بمحرك Blood 🩸 والمؤثرات الصوتية 🔊</p>
+<canvas id="particles" width="1000" height="90"></canvas>
+<div class="grid">
+
+<section class="card"><h2>🎫 بطاقة الخروج + إشارة المرور</h2>
+<p class="why">تقويم تكويني ختامي: سؤال واحد يكشف الفهم قبل نهاية الحصة، وتقييم ذاتي بالألوان.</p>
+<button onclick="exitTicket()">ولّد بطاقة خروج</button>
+<div class="out" id="exitOut">اضغط لتوليد سؤال ختامي…</div>
+<button onclick="traffic('🟢 فهمت تمامًا')">🟢 فهمت</button>
+<button onclick="traffic('🟡 أحتاج مثالًا آخر')">🟡 تقريبًا</button>
+<button onclick="traffic('🔴 أحتاج مساعدة')">🔴 لم أفهم</button>
+<div class="out" id="trafficOut"></div></section>
+
+<section class="card"><h2>🤝 فكّر – زاوج – شارك</h2>
+<p class="why">تعلّم تعاوني منظم بمراحل زمنية، وإزاحة شريك من Blood لا تزاوج الطالب نفسه.</p>
+<div class="big" id="tpsStage">جاهز؟</div><div class="big" id="tpsTime"></div>
+<button onclick="tps()">ابدأ المراحل الثلاث</button>
+<div class="out" id="tpsOut"></div></section>
+
+<section class="card"><h2>🕵️ صيّاد الأخطاء</h2>
+<p class="why">تفكير ناقد: اكتشف الخطأ المقصود وصحّحه وبرّر — أعمق من الإجابة المباشرة.</p>
+<button onclick="errorHunt()">تحدٍّ جديد</button>
+<div class="out" id="errOut"></div>
+<button onclick="errAnswer()">أظهر التصحيح</button>
+<div class="out" id="errAns"></div></section>
+
+<section class="card"><h2>🧭 الزوايا الأربع</h2>
+<p class="why">نقاش حركي: موقف وبرّره، نسب التصويت لحظيًا من Blood.</p>
+<div class="out">«الذكاء الاصطناعي يساعد الطالب أكثر مما يضره» — أين تقف؟</div>
+<div id="corners"></div><div class="out" id="cornerOut"></div></section>
+
+<section class="card"><h2>🎯 التقدير الذكي</h2>
+<p class="why">حسّ عددي: قدّر قبل أن تحسب، والنقاط حسب القرب من Blood.</p>
+<button onclick="estimateNew()">مسألة تقدير</button>
+<div class="out" id="estQ"></div>
+<input id="estIn" type="number" placeholder="تقديرك">
+<button onclick="estimateCheck()">تحقق</button>
+<div class="out" id="estOut"></div></section>
+
+<section class="card"><h2>⚖️ فرق عادلة متوازنة</h2>
+<p class="why">توزيع تعاوني عادل بمفتاح خلط Blood — الصق أسماء الشعبة، اسم في كل سطر.</p>
+<textarea id="names" rows="5" placeholder="الصق الأسماء هنا…"></textarea>
+<select id="teams"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+<button onclick="makeTeams()">وزّع الفرق</button>
+<div class="out" id="teamOut"></div></section>
+
+<section class="card"><h2>❓ عجلة الأسئلة السقراطية</h2>
+<p class="why">أسئلة مفتوحة تنمّي التحليل والتبرير بدل الحفظ.</p>
+<button onclick="socratic()">سؤال سقراطي</button>
+<div class="out" id="socOut"></div></section>
+
+<section class="card"><h2>🗺️ خريطة مفاهيم سريعة</h2>
+<p class="why">تنظيم المعرفة: مفهوم مركزي وفروع يضيفها الطلاب.</p>
+<input id="concept" placeholder="المفهوم المركزي (مثال: الشبكات)">
+<input id="branch" placeholder="فرع جديد ثم إضافة">
+<button onclick="addBranch()">إضافة فرع</button>
+<div class="out" id="mapOut"></div></section>
+
+</div></div>
+<script>
+const E=()=>window.BloodEngine.engine, S=()=>window.BloodSounds||{};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const exits=["ما أهم فكرة تعلمتها اليوم؟ ولماذا؟","اشرح درس اليوم لزميل غائب في جملتين.","ما السؤال الذي ما زال يدور في ذهنك؟","أعطِ مثالًا من حياتك على فكرة اليوم.","ما الخطأ الشائع في درس اليوم وكيف تتجنبه؟","رتّب أفكار اليوم من الأهم إلى الأقل وبرّر."];
+function exitTicket(){exitOut.textContent="🎫 "+pick(exits);S().flip&&S().flip()}
+function traffic(t){trafficOut.textContent=t;S().vote&&S().vote()}
+let tpsTimer=null;
+function tps(){clearInterval(tpsTimer);const stages=[["🤔 فكّر وحدك",30],["🤝 زاوج مع شريكك",60],["📣 شارك الصف",60]];let i=0;
+ tpsOut.textContent="إزاحة الشريك اليوم: +"+E().ca_pair_offset(Date.now()>>>0,30)+" مقاعد";
+ function stage(){if(i>=stages.length){tpsStage.textContent="🎉 أحسنتم!";tpsTime.textContent="";S().win&&S().win();return}
+  let left=stages[i][1];tpsStage.textContent=stages[i][0];tpsTime.textContent=left;S().countdown&&S().countdown();
+  tpsTimer=setInterval(()=>{left--;tpsTime.textContent=left;if(left<=3&&left>0)S().tick&&S().tick();
+   if(left<=0){clearInterval(tpsTimer);S().countdownEnd&&S().countdownEnd();i++;stage()}},1000)}
+ stage()}
+const errors=[["٧ × ٨ = ٥٤","٧ × ٨ = ٥٦"],["عاصمة عُمان صلالة","عاصمة عُمان مسقط"],["الماء H3O","الماء H2O"],["١٥ + ٢٧ = ٤٣","١٥ + ٢٧ = ٤٢"],["الشمس تدور حول الأرض","الأرض تدور حول الشمس"],["٩² = ١٨","٩² = ٨١"]];
+let curErr=null;
+function errorHunt(){curErr=pick(errors);errOut.textContent="🔍 "+curErr[0];errAns.textContent="";S().draw&&S().draw()}
+function errAnswer(){if(curErr){errAns.textContent="✅ "+curErr[1];S().correct&&S().correct()}}
+const cornerNames=["أوافق بقوة","أوافق","لا أوافق","لا أوافق بقوة"];let votes=[0,0,0,0];
+corners.innerHTML=cornerNames.map((n,i)=>`<button onclick="corner(${i})">${n}</button>`).join("");
+function corner(i){votes[i]++;const tot=votes.reduce((a,b)=>a+b,0);
+ cornerOut.innerHTML=cornerNames.map((n,j)=>`${n}: ${votes[j]} (${Math.round(E().ca_vote_permille(votes[j],tot)/10)}٪)`).join("<br>");S().vote&&S().vote()}
+let estAns=0;
+function estimateNew(){const a=20+Math.floor(Math.random()*70),b=20+Math.floor(Math.random()*70);
+ estAns=a*b;estQ.textContent=`قدّر: ${a} × ${b} ≈ ؟`;estOut.textContent="";S().flip&&S().flip()}
+function estimateCheck(){const g=+estIn.value||0,sc=E().ca_estimate_score(g,estAns);
+ estOut.textContent=`الإجابة ${estAns} — نقاطك ${sc}/100 ${sc>=75?"🎉 تقدير ممتاز":sc>=50?"👍 قريب":"💪 حاول مجددًا"}`;
+ sc>=50?S().correct&&S().correct():S().wrong&&S().wrong()}
+function makeTeams(){const list=names.value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ if(list.length<2){teamOut.textContent="الصق اسمين على الأقل";return}
+ const t=+teams.value,seed=Date.now()>>>0,groups=Array.from({length:t},()=>[]);
+ list.forEach((n,i)=>groups[E().ca_team(seed,i,t)].push(n));
+ teamOut.innerHTML=groups.map((g,i)=>`🏆 فريق ${i+1}: ${g.join("، ")}`).join("<br>");S().win&&S().win()}
+const soc=["لماذا تعتقد ذلك؟ ما دليلك؟","ماذا لو حدث العكس؟","كيف يرتبط هذا بما تعلمته سابقًا؟","ما الافتراض الخفي هنا؟","من المستفيد ومن المتضرر؟","كيف تختبر صحة هذه الفكرة؟"];
+function socratic(){socOut.textContent="❓ "+pick(soc);S().story&&S().story()}
+let branches=[];
+function addBranch(){if(branch.value.trim())branches.push(branch.value.trim());branch.value="";
+ mapOut.innerHTML=`<b>${concept.value||"المفهوم"}</b><br>`+branches.map(b=>"↳ "+b).join("<br>");S().click&&S().click()}
+// جسيمات Blood
+(function(){const c=document.getElementById("particles"),x=c.getContext("2d");let t=0;
+ (function draw(){t+=0.03;x.clearRect(0,0,c.width,c.height);
+  for(let i=0;i<70;i++){const px=(i*47)%c.width,py=45+E().ca_particle(99,i,t)*34;
+   x.beginPath();x.arc(px,py,2.5,0,7);x.fillStyle=i%3?"#f5c451":"#fb7185";x.fill()}
+  requestAnimationFrame(draw)})()})();
+</script></body></html>

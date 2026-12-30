@@ -2,5 +2,5 @@ Package {
     name: "classact_blood"
     version: "1.0.0"
     entry: "classact_blood.main"
-    ffi: Ffi { symbols: ["ca_rng", "ca_pick", "ca_shuffle_key", "ca_score", "ca_timer_permille", "ca_timer_level", "ca_vote_permille", "ca_dice", "ca_move", "ca_hash", "ca_wave", "ca_grade_permille", "ca_streak_bonus"] }
+    ffi: Ffi { symbols: ["ca_rng", "ca_pick", "ca_shuffle_key", "ca_score", "ca_timer_permille", "ca_timer_level", "ca_vote_permille", "ca_dice", "ca_move", "ca_hash", "ca_wave", "ca_grade_permille", "ca_streak_bonus", "ca_team", "ca_pair_offset", "ca_mastery", "ca_estimate_score", "ca_challenge_code", "ca_xp", "ca_badge", "ca_rotation", "ca_particle", "ca_confetti_angle"] }
 }
